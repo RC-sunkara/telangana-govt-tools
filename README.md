@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TG Govt Employees & Pensioners Portal (`telangana-govt-tools`)
+
+Next.js application for Telangana Government Employees & Pensioners (RPS 2020): DA arrears, Promotion & AAS pay fixation, Pension/Commutation/Gratuity, Surrender Leave encashment, and Secretariat service letter generators.
+
+## Live Demo (GitHub Pages)
+
+- **UI Preview**: [https://rc-sunkara.github.io/telangana-govt-tools/](https://rc-sunkara.github.io/telangana-govt-tools/)
+
+> **Note:** GitHub Pages hosts a static export of the frontend UI (`output: "export"`). Server-side API routes (`app/api/razorpay/*`) are excluded during the GitHub Pages build and require a full-stack host (such as Vercel) if used.
+
+---
+
+## Recent Updates
+
+- **3-Year Free AdSense-Only Mode** (`lib/accessControl.ts`): Global free-access configuration (`BILLING_CONFIG.IS_THREE_YEAR_FREE_PROMO`) and `checkUserProAccess` helper.
+- **Career Milestones & Age-61 Superannuation Engine** (`lib/telanganaMilestones.ts`): Calculates 6/12/18/24-year AAS milestone dates, Age-61 retirement date (`calculateTelanganaRetirementDate`), and remaining service duration.
+- **Bilingual Support & 1.8s Respectful Greeting Splash** (`context/LanguageContext.tsx`, `data/uiTranslations.ts`, `lib/timeGreeting.ts`, `components/LoginWelcomeSplash.tsx`): English (`EN`) and Telugu (`TE`) time-aware `🙏🏻` greeting splash.
+- **Telugu / English Voice Input** (`components/VoiceMicButton.tsx`): Web Speech API (`te-IN` / `en-IN`) voice input button.
+- **Google AdSense Unit** (`components/AdSenseUnit.tsx`): Responsive ad slot wrapper using `NEXT_PUBLIC_ADSENSE_CLIENT_ID`.
+- **PWA Manifest** (`public/manifest.json`): TG branding (`TG Govt Employees & Pensioners Portal` / `TG Pay & Rules`).
+- **Supabase Schema Migration** (`supabase/schema.sql`): Adds `date_of_birth` and sets default `FOUNDING_FREE_3YR` 3-year access on `public.employee_profiles`.
+- **Dependencies**: Added `xlsx` and `@supabase/supabase-js` alongside `docx`.
+- **GitHub Pages CI/CD** (`.github/workflows/deploy.yml`, `next.config.ts`, `app/sitemap.ts`): Automated static export build and deployment to GitHub Pages on pushes to `main`.
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and configure as needed:
 
-## Learn More
+- `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_ADSENSE_CLIENT_ID` (for `AdSenseUnit`)
+- `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (for full-stack server deployments)
 
-To learn more about Next.js, take a look at the following resources:
+### Static Export Build (GitHub Pages)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+GITHUB_PAGES=true npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **GitHub Pages**: Automatically deployed via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on push to `main`.
+- **Vercel / Full-Stack**: Deploy directly with standard `npm run build` to retain `app/api/*` route handlers.
