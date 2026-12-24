@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { ALL_IFMS_TUTORIALS } from '@/data/ifmsTutorials';
 
+export const dynamic = 'force-static';
+
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://tgdesk.in').replace(/\/$/, '');
 
 export default function sitemap(): MetadataRoute.Sitemap {
