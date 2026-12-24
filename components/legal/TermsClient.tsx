@@ -21,8 +21,9 @@ export default function TermsClient() {
         {lang === 'te' ? (
           <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
             <p>
-              <strong>TG Govt Service Suite</strong> లోని స్లైడ్ గైడ్‌లు, ట్యాక్స్ Excel, టైపింగ్ మాస్టర్, చెక్‌లిస్ట్‌లు,
-              క్విజ్ & లెటర్ ఫార్మాట్లు కేవలం నేర్చుకోవడానికి మరియు ఆఫీస్ రిఫరెన్స్ కోసమే ఉచితంగా అందిస్తున్నాము.
+              <strong>TG Employee Services Hub (tgdesk.in)</strong> లోని సాలరీ క్యాలిక్యులేటర్, సెలవు దరఖాస్తులు,
+              IFMIS ట్యుటోరియల్స్, PGDCA కోర్సు, టైపింగ్ మాస్టర్, ఆఫీస్ మాన్యువల్స్ &amp; మాక్ టెస్టులు కేవలం
+              నేర్చుకోవడానికి మరియు ఆఫీస్ రిఫరెన్స్ కోసమే ఉచితంగా అందిస్తున్నాము.
             </p>
             <p>
               ప్రభుత్వ GOలు, IFMIS స్క్రీన్లు, HOA కోడ్లు, DA రేట్లు & ట్రెజరీ నిబంధనలు ఎప్పటికప్పుడు మారుతుంటాయి.
@@ -35,9 +36,9 @@ export default function TermsClient() {
         ) : (
           <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
             <p>
-              By using <strong>TG Govt Service Suite</strong>, you agree to use the interactive presentations, tax Excel
-              workbook, Typing Master, checklists, quizzes, and draft letter formats purely for educational and office
-              reference purposes.
+              By using <strong>TG Employee Services Hub (tgdesk.in)</strong>, you agree to use the salary calculator,
+              leave applications, IFMIS tutorials, PGDCA course, Typing Master, office manuals, and practice tests
+              purely for educational and office reference purposes.
             </p>
             <p>
               Government of Telangana (TG) IFMIS screens, rules, Forms, G.O.s, and Treasury instructions are updated

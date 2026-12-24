@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { Inter, Noto_Sans_Telugu } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
@@ -35,14 +36,27 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
 };
 
+const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '';
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const enableAdSense = ADSENSE_CLIENT_ID.startsWith('ca-pub-');
+
   return (
     <html lang="en" className={`${inter.variable} ${notoSansTelugu.variable}`}>
       <body className="min-h-screen flex flex-col neu-surface text-slate-900 font-sans antialiased">
+        {enableAdSense && (
+          <Script
+            id="google-adsense"
+            async
+            strategy="afterInteractive"
+            crossOrigin="anonymous"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+          />
+        )}
         <LanguageProvider>
           <TopNavbar />
           <div className="flex-1">{children}</div>

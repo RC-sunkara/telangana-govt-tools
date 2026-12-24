@@ -23,7 +23,8 @@ export default function DisclaimerClient() {
         {lang === 'te' ? (
           <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
             <p>
-              ఈ సైట్ తెలంగాణ (TG) ఉద్యోగులు, క్లర్కులు & DDOలు IFMIS బిల్లులు, పన్ను లెక్కలు, టైపింగ్ & సర్వీస్ రూల్స్
+              ఈ సైట్ (<strong>TG Employee Services Hub — tgdesk.in</strong>) తెలంగాణ (TG) ఉద్యోగులు, పెన్షనర్లు,
+              క్లర్కులు &amp; DDOలు జీతం లెక్కలు, సెలవు దరఖాస్తులు, IFMIS బిల్లులు, టైపింగ్ &amp; సర్వీస్ రూల్స్
               సులువుగా నేర్చుకోవడానికి చేసిన <strong>స్వతంత్ర ప్రైవేట్ వెబ్‌సైట్</strong>.
             </p>
             <p>
@@ -38,9 +39,10 @@ export default function DisclaimerClient() {
         ) : (
           <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
             <p>
-              This portal is an <strong>independent, private educational resource</strong> created to help Telangana
-              (TG) office staff, clerks, Drawing &amp; Disbursing Officers (DDOs), and learners understand IFMIS bill
-              workflows, office drafting, typing, and service rules.
+              This portal (<strong>TG Employee Services Hub — tgdesk.in</strong>) is an{' '}
+              <strong>independent, private educational resource</strong> created to help Telangana (TG) employees,
+              pensioners, clerks, Drawing &amp; Disbursing Officers (DDOs), and learners calculate salary estimates,
+              draft leave letters, and understand IFMIS workflows, typing, and service rules.
             </p>
             <p>
               It is <strong>not</strong> an official website of the Government of Telangana, Finance Department,

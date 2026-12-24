@@ -25,8 +25,8 @@ export default function PrivacyPolicyClient() {
         </h1>
         <p className="mt-2 text-xs text-slate-500">
           {lang === 'te'
-            ? 'అమలు తేదీ: డిసెంబర్ 2026 • తెలంగాణ (TG) స్వతంత్ర టూల్స్'
-            : 'Effective Date: December 2026 • Telangana (TG) Independent Utility'}
+            ? 'అమలు తేదీ: డిసెంబర్ 2026 • TG Employee Services Hub (tgdesk.in)'
+            : 'Effective Date: December 2026 • TG Employee Services Hub (tgdesk.in)'}
         </p>
 
         {lang === 'te' ? (
@@ -47,14 +47,24 @@ export default function PrivacyPolicyClient() {
               </p>
             </section>
             <section>
-              <h2 className="text-lg font-bold text-slate-900">3. డిసెంబర్ 2029 వరకు పూర్తిగా ఉచితం</h2>
+              <h2 className="text-lg font-bold text-slate-900">3. డిసెంబర్ 2029 వరకు పూర్తిగా ఉచితం &amp; ప్రకటనలు</h2>
               <p className="mt-1">
-                అన్ని IFMIS స్లైడ్ గైడ్‌లు, Excel/Word డౌన్‌లోడ్‌లు, చెక్‌లిస్ట్‌లు & టైపింగ్ మాస్టర్ పూర్తిగా ఉచితం.
-                ఎటువంటి పేమెంట్ గేట్‌వే లేదు; సాధారణ ప్రకటనలు (Google AdSense) మాత్రమే సైట్ నిర్వహణకు సాయం చేస్తాయి.
+                అన్ని క్యాలిక్యులేటర్లు, సెలవు దరఖాస్తులు, IFMIS ట్యుటోరియల్స్, PGDCA కోర్సు, టైపింగ్ మాస్టర్ &amp;
+                ఆఫీస్ మాన్యువల్స్ పూర్తిగా ఉచితం. ఎటువంటి పేమెంట్ గేట్‌వే లేదు; భవిష్యత్తులో సాధారణ ప్రకటనలు
+                (Google AdSense) సైట్ నిర్వహణకు సాయం చేస్తాయి.
               </p>
             </section>
             <section>
-              <h2 className="text-lg font-bold text-slate-900">4. భద్రతా సూచన</h2>
+              <h2 className="text-lg font-bold text-slate-900">4. Google AdSense &amp; కుకీల వివరాలు</h2>
+              <p className="mt-1">
+                ప్రకటనలు చూపించేటప్పుడు Google లాంటి థర్డ్-పార్టీ వెండర్లు మీ మునుపటి వెబ్‌సైట్ సందర్శనల ఆధారంగా
+                కుకీలను ఉపయోగించి తగిన ప్రకటనలను చూపించవచ్చు. వ్యక్తిగత (Personalized) ప్రకటనలను మీరు ఎప్పుడైనా
+                Google Ads Settings (<strong>adssettings.google.com</strong>) లేదా{' '}
+                <strong>aboutads.info</strong> లో ఆఫ్ చేసుకోవచ్చు.
+              </p>
+            </section>
+            <section>
+              <h2 className="text-lg font-bold text-slate-900">5. భద్రతా సూచన</h2>
               <p className="mt-1">
                 మీ నిజమైన IFMIS పాస్‌వర్డ్, OTP లేదా ఆధార్ వివరాలను ఏ ట్యుటోరియల్ సైట్‌లోనూ ఇవ్వకండి. అసలు బిల్లులన్నీ
                 అధికారిక తెలంగాణ పోర్టల్ <strong>ifmis.telangana.gov.in</strong> లో మాత్రమే వేయండి.
@@ -83,12 +93,24 @@ export default function PrivacyPolicyClient() {
             <section>
               <h2 className="text-lg font-bold text-slate-900">3. Free AdSense-Only Mode</h2>
               <p className="mt-1">
-                All tools, tutorials, checklists, typing drills, and A4 Word/Excel downloads are 100% free until December
-                2029 with zero payment gateways. Non-intrusive ads (such as Google AdSense) support free access.
+                All calculators, leave templates, IFMIS tutorials, PGDCA guides, Typing Master, and manuals on{' '}
+                <strong>tgdesk.in</strong> are free until December 2029 with zero payment gateways. Non-intrusive
+                advertising (such as Google AdSense) supports free hosting and maintenance.
               </p>
             </section>
             <section>
-              <h2 className="text-lg font-bold text-slate-900">4. Security Reminder for IFMIS Users</h2>
+              <h2 className="text-lg font-bold text-slate-900">4. Advertising Cookies (Google AdSense)</h2>
+              <p className="mt-1">
+                When ads are enabled, third-party vendors, including Google, use cookies to serve ads based on a
+                user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies
+                enables it and its partners to serve ads to users based on their visits to this site and/or other
+                sites on the Internet. Users may opt out of personalized advertising by visiting Google Ads Settings
+                at <strong>adssettings.google.com</strong> (or opt out of some third-party vendors&apos; cookies at{' '}
+                <strong>aboutads.info</strong>).
+              </p>
+            </section>
+            <section>
+              <h2 className="text-lg font-bold text-slate-900">5. Security Reminder for IFMIS Users</h2>
               <p className="mt-1">
                 Never share real IFMIS passwords, OTPs, or Aadhaar details with any third-party site. Only enter
                 official credentials on the genuine Government of Telangana portal:{' '}
