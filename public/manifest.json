@@ -1,13 +1,13 @@
 {
-  "name": "TG Govt IFMIS Bill Tutorials & Office Portal",
-  "short_name": "TG IFMIS Guide",
-  "description": "Free, anonymous, bilingual (EN/TE) step-by-step IFMIS Telangana bill preparation presentations, treasury checklists, and office letter templates.",
+  "name": "TG Employee Services Hub — TG Desk",
+  "short_name": "TG Desk",
+  "description": "Free, anonymous, bilingual (EN/TE) Telangana employee hub: Salary Calculator, Leave Applications, IFMIS Tutorials, PGDCA Course, Typing Master, Office Manuals & Departmental Tests.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0f172a",
+  "background_color": "#edf1f6",
+  "theme_color": "#edf1f6",
   "orientation": "portrait-primary",
-  "categories": ["education", "productivity", "government"],
+  "categories": ["education", "productivity", "finance"],
   "icons": [
     {
       "src": "/globe.svg",

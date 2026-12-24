@@ -25,8 +25,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL((process.env.NEXT_PUBLIC_SITE_URL || 'https://tgdesk.in').replace(/\/$/, '')),
   title: {
-    default: 'TG Employee Services Hub — Tax, Govt Letters, IFMIS, PGDCA & Books',
+    default: 'TG Employee Services Hub — Salary Calculator, Leave, IFMIS & Manuals',
     template: '%s | TG Employee Services Hub',
   },
   description:
