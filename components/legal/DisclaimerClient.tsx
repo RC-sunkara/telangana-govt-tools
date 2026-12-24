@@ -1,0 +1,60 @@
+'use client';
+
+import { AlertTriangle } from 'lucide-react';
+import BackHomeButton from '@/components/layout/BackHomeButton';
+import { useLanguage } from '@/context/LanguageContext';
+
+export default function DisclaimerClient() {
+  const { lang } = useLanguage();
+
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-10">
+      <BackHomeButton />
+
+      <article className="mt-4 neu-raised rounded-3xl p-6 sm:p-8">
+        <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
+          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+          <span>{lang === 'te' ? 'స్వతంత్ర విద్యా వెబ్‌సైట్' : 'Independent Educational Utility'}</span>
+        </div>
+        <h1 className="mt-4 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          {lang === 'te' ? 'డిస్‌క్లెయిమర్ (గమనిక)' : 'Disclaimer'}
+        </h1>
+
+        {lang === 'te' ? (
+          <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
+            <p>
+              ఈ సైట్ తెలంగాణ (TG) ఉద్యోగులు, క్లర్కులు & DDOలు IFMIS బిల్లులు, పన్ను లెక్కలు, టైపింగ్ & సర్వీస్ రూల్స్
+              సులువుగా నేర్చుకోవడానికి చేసిన <strong>స్వతంత్ర ప్రైవేట్ వెబ్‌సైట్</strong>.
+            </p>
+            <p>
+              ఇది తెలంగాణ ప్రభుత్వం, ఫైనాన్స్ శాఖ, ట్రెజరీ (DTA), PAO, DWA లేదా C-DAC అధికారిక వెబ్‌సైట్{' '}
+              <strong>కాదు</strong>. నిజమైన బిల్లులను ఎల్లప్పుడూ <strong>ifmis.telangana.gov.in</strong> లో మాత్రమే సమర్పించండి.
+            </p>
+            <p>
+              సైట్‌లో చూపించిన ఉదాహరణ పేర్లు, కోడ్‌లు, నంబర్లు అన్నీ నేర్చుకోవడానికి మాత్రమే. దయచేసి మీ అసలు పాస్‌వర్డ్‌లు
+              లేదా రహస్య వివరాలు ఇక్కడ ఎక్కడా టైప్ చేయకండి.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
+            <p>
+              This portal is an <strong>independent, private educational resource</strong> created to help Telangana
+              (TG) office staff, clerks, Drawing &amp; Disbursing Officers (DDOs), and learners understand IFMIS bill
+              workflows, office drafting, typing, and service rules.
+            </p>
+            <p>
+              It is <strong>not</strong> an official website of the Government of Telangana, Finance Department,
+              Directorate of Treasuries &amp; Accounts (DTA), Pay &amp; Accounts Office (PAO), Director of Works Accounts
+              (DWA), or C-DAC. Official IFMIS operations must only be performed on{' '}
+              <strong>ifmis.telangana.gov.in</strong>.
+            </p>
+            <p>
+              All sample names, codes, and figures shown in tutorial schematics are strictly illustrative placeholders.
+              Do not enter real sensitive credentials on this website.
+            </p>
+          </div>
+        )}
+      </article>
+    </main>
+  );
+}

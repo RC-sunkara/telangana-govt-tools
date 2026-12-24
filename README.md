@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TG Employee Services Hub
 
-## Getting Started
+Free, anonymous, bilingual (English & everyday Telangana Telugu) workspace for Telangana government employees and pensioners.
 
-First, run the development server:
+- **Zero Login / 100% Anonymous:** No sign-in, OTP, Employee ID storage, or payment gateway. All calculations and draft letters run locally in the browser.
+- **No external redirects / calm Soft UI** built with Next.js 16 (App Router, Turbopack), React, TypeScript & Tailwind CSS.
+
+## 7-Tab Portal Structure
+
+1. **Salary Calculator** — Authentic RPS 2020 Master Scale (81 stages), monthly payslip & deductions (CPS 10% / GPF, TSGLI, GIS, EHS, PT, IT TDS), Increment / DA / HRA / PRC comparison, Pensioner View (Age 61, Commutation, ₹16L DCRG, 300-day EL, 75+ Additional Quantum), FY 2025–26 & FY 2026–27 Income Tax calculator + 10 required sections, and Office Utilities.
+2. **Leave Applications** — 13 ready A4 Word (`.docx`) templates (CL, OH, EL, Surrender, Medical, HPL, Maternity, Paternity, CCL, SCL, EOL, Passport NOC, SR Entry) with AO Desk Tips.
+3. **IFMIS Tutorials** — 61 official IFMIS Tutorial Videos (in-page player), 16 simple interactive slide guides, and treasury bill checklists.
+4. **PGDCA Course** — Interactive MS Office Ribbon UI mockups (Explorer, Word, Excel, PowerPoint, Access/SQL, Edge/Outlook), module visuals & `.docx` guide.
+5. **Typing Master** — Daily English & Telugu WPM practice arena (`/typing-master`).
+6. **Departmental Tests & Office Manuals** *(Read-Only)* — 40 DTA Treasury & MCRHRD PDFs (online read-only viewer), 17 TGPSC Departmental Test sheets (With/Without Books filter), and 16 Quick-Study Guides.
+7. **Tests & Assignments** — Auto-rotating 30-question PDF mock tests & 5 practical case assignments.
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build check:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run lint
+npm run build
+```
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import `RC-sunkara/telangana-govt-tools` on Vercel (`https://vercel.com/new`).
+2. Framework preset: **Next.js** (auto-detected).
+3. No required environment variables (optionally set `NEXT_PUBLIC_SITE_URL` to your deployed URL).
+4. Click **Deploy**.

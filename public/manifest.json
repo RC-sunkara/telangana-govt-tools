@@ -1,0 +1,18 @@
+{
+  "name": "TG Govt IFMIS Bill Tutorials & Office Portal",
+  "short_name": "TG IFMIS Guide",
+  "description": "Free, anonymous, bilingual (EN/TE) step-by-step IFMIS Telangana bill preparation presentations, treasury checklists, and office letter templates.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "categories": ["education", "productivity", "government"],
+  "icons": [
+    {
+      "src": "/globe.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

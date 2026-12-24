@@ -1,23 +1,23 @@
-import { MetadataRoute } from 'next';
-import { TELANGANA_CALCULATOR_PAGES } from '@/data/telanganaPages';
+import type { MetadataRoute } from 'next';
+import { ALL_IFMS_TUTORIALS } from '@/data/ifmsTutorials';
+
+const BASE_URL = 'https://tggovttools.in';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://yourdomain.in';
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/`, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${BASE_URL}/typing-master`, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${BASE_URL}/pgdca-course`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${BASE_URL}/privacy-policy`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE_URL}/terms`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE_URL}/disclaimer`, changeFrequency: 'yearly', priority: 0.3 },
+  ];
 
-  const calculatorEntries = TELANGANA_CALCULATOR_PAGES.map((page) => ({
-    url: `${baseUrl}/calculators/${page.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.9,
+  const tutorialRoutes: MetadataRoute.Sitemap = ALL_IFMS_TUTORIALS.map((t) => ({
+    url: `${BASE_URL}/tutorials/${t.slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.8,
   }));
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    ...calculatorEntries,
-  ];
+  return [...staticRoutes, ...tutorialRoutes];
 }

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" rx="28" fill="#e6ecf3"/>
+  <rect x="28" y="28" width="904" height="484" rx="24" fill="#eef3f9" stroke="#ffffff" stroke-width="3"/>
+  <text x="64" y="84" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#0f172a">Cyber Security &amp; Safe Govt Internet (PC-162)</text>
+  <text x="64" y="114" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#059669">Verify .gov.in  •  Never Share OTP  •  Strong Passwords  •  Use BCC for Bulk Mail</text>
+
+  <!-- Card 1: Official Domain Shield -->
+  <rect x="64" y="152" width="400" height="150" rx="20" fill="#0f172a"/>
+  <rect x="92" y="182" width="344" height="44" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="116" y="210" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#34d399">https://ifmis.telangana.gov.in</text>
+  <text x="92" y="256" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Always check .gov.in / .nic.in</text>
+  <text x="92" y="280" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">Never enter IFMIS password or DSC PIN on unknown links</text>
+
+  <!-- Card 2: No OTP Sharing -->
+  <rect x="496" y="152" width="400" height="150" rx="20" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+  <circle cx="556" cy="227" r="34" fill="#ef4444"/>
+  <text x="541" y="237" font-family="system-ui, sans-serif" font-size="30" font-weight="900" fill="#ffffff">✕</text>
+  <text x="610" y="206" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#991b1b">NO Phishing &amp; OTP Scams</text>
+  <text x="610" y="234" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#7f1d1d">Never share e-Sign OTP, Aadhaar,</text>
+  <text x="610" y="256" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#7f1d1d">or password over phone / WhatsApp</text>
+
+  <!-- Card 3: Strong Password -->
+  <rect x="64" y="330" width="400" height="148" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="92" y="366" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#0f172a">Strong Password Formula (12+ chars)</text>
+  <rect x="92" y="384" width="344" height="16" rx="8" fill="#e2e8f0"/>
+  <rect x="92" y="384" width="310" height="16" rx="8" fill="#059669"/>
+  <text x="92" y="426" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">ABC  +  abc  +  123  +  @#$</text>
+  <text x="92" y="452" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Lock desk with Win + L whenever stepping away</text>
+
+  <!-- Card 4: BCC Privacy -->
+  <rect x="496" y="330" width="400" height="148" rx="20" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="524" y="366" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#065f46">Bulk Office Email → Use BCC</text>
+  <rect x="524" y="384" width="84" height="28" rx="8" fill="#e2e8f0"/>
+  <text x="546" y="403" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#475569">TO: Self</text>
+  <rect x="620" y="384" width="248" height="28" rx="8" fill="#059669"/>
+  <text x="636" y="403" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">BCC: 80 Staff Emails (Hidden)</text>
+  <text x="524" y="446" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#047857">Protects every employee’s email privacy automatically</text>
+</svg>

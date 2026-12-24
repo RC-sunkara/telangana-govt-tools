@@ -1,101 +1,46 @@
 'use client';
 
 import { useState } from 'react';
-
-declare global {
-  interface Window {
-    Razorpay: new (options: Record<string, unknown>) => { open: () => void };
-  }
-}
+import { Download, Share2 } from 'lucide-react';
 
 interface DocxExportButtonProps {
   buttonLabel: string;
-  amountInPaise: number;
-  receiptNote: string;
-  description: string;
   fileName: string;
-  prefillName?: string;
   whatsappText: string;
   whatsappLabel?: string;
   onGenerateDocx: () => Promise<Blob>;
+  // Optional legacy props ignored for free anonymous mode
+  amountInPaise?: number;
+  receiptNote?: string;
+  description?: string;
+  prefillName?: string;
 }
 
 export default function DocxExportButton({
   buttonLabel,
-  amountInPaise,
-  receiptNote,
-  description,
   fileName,
-  prefillName = '',
   whatsappText,
-  whatsappLabel = 'Share Estimate on WhatsApp',
+  whatsappLabel = 'Share on WhatsApp',
   onGenerateDocx,
 }: DocxExportButtonProps) {
   const [loading, setLoading] = useState(false);
   const [statusError, setStatusError] = useState<string | null>(null);
 
-  const triggerDownload = async () => {
-    const blob = await onGenerateDocx();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  };
-
-  const handlePaidExport = async () => {
+  const handleFreeDownload = async () => {
     setLoading(true);
     setStatusError(null);
     try {
-      const orderRes = await fetch('/api/razorpay/order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amountInPaise, receiptNote }),
-      });
-      const orderData = await orderRes.json();
-      if (!orderRes.ok) throw new Error(orderData.error || 'Unable to create payment order.');
-
-      if (typeof window === 'undefined' || typeof window.Razorpay !== 'function') {
-        throw new Error('Razorpay checkout SDK is still loading. Please try again in a moment.');
-      }
-
-      const options = {
-        key: orderData.keyId,
-        amount: orderData.amount,
-        currency: orderData.currency,
-        name: 'Telangana Govt Service Tools',
-        description,
-        order_id: orderData.orderId,
-        handler: async function (response: {
-          razorpay_order_id: string;
-          razorpay_payment_id: string;
-          razorpay_signature: string;
-        }) {
-          const verifyRes = await fetch('/api/razorpay/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(response),
-          });
-          const verifyData = await verifyRes.json();
-          if (verifyData.verified) {
-            await triggerDownload();
-          } else {
-            setStatusError(
-              `Payment verification failed. Contact support with Payment ID: ${response.razorpay_payment_id}`
-            );
-          }
-        },
-        prefill: { name: prefillName },
-        theme: { color: '#0f172a' },
-      };
-
-      const rzp = new window.Razorpay(options);
-      rzp.open();
+      const blob = await onGenerateDocx();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Unable to initiate payment.';
+      const message = err instanceof Error ? err.message : 'Unable to generate Word document.';
       setStatusError(message);
     } finally {
       setLoading(false);
@@ -103,7 +48,7 @@ export default function DocxExportButton({
   };
 
   const handleWhatsAppShare = () => {
-    window.open(`https://wa.me/?text=${encodeURIComponent(whatsappText)}`, '_blank');
+    window.open(`https://wa.me/?text=${encodeURIComponent(whatsappText)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -111,23 +56,25 @@ export default function DocxExportButton({
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
-          onClick={handlePaidExport}
+          onClick={handleFreeDownload}
           disabled={loading}
-          className="px-5 py-2.5 bg-slate-900 text-white font-semibold rounded-lg hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
         >
-          {loading ? 'Preparing Checkout...' : buttonLabel}
+          <Download className="h-4 w-4" />
+          <span>{loading ? 'Preparing A4 Word File...' : buttonLabel}</span>
         </button>
 
         <button
           type="button"
           onClick={handleWhatsAppShare}
-          className="px-5 py-2.5 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 cursor-pointer"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 cursor-pointer"
         >
-          {whatsappLabel}
+          <Share2 className="h-4 w-4" />
+          <span>{whatsappLabel}</span>
         </button>
       </div>
       {statusError && (
-        <p className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-md px-3 py-2">
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
           {statusError}
         </p>
       )}

@@ -1,42 +1,48 @@
 export interface GovNewsItem {
   id: string;
-  badge: 'TG FINANCE G.O.' | 'DA / DR 40.04%' | 'PENSIONERS' | 'LEAVE / BILLS';
-  headline: string;
-  ctaLabel: string;
+  badge: 'IFMIS E-SIGN' | 'BILL TUTORIALS' | 'ANONYMOUS & FREE' | 'TG TREASURY';
+  headlineEn: string;
+  headlineTe: string;
+  ctaEn: string;
+  ctaTe: string;
   targetUrl: string;
 }
 
 export const GOV_NEWS_TICKER_ITEMS: GovNewsItem[] = [
   {
-    id: 'tg-da-40-04',
-    badge: 'DA / DR 40.04%',
-    headline:
-      'Telangana DA & DR revised to 37.31% (w.e.f. 01.01.2024) and 40.04% (w.e.f. 01.07.2024) via G.O.Ms.No.128 & 130.',
-    ctaLabel: 'Calculate Your DA Arrears →',
-    targetUrl: '/calculators/telangana-da-arrears-calculator-rps-2020',
+    id: 'ifms-esign-2026',
+    badge: 'IFMIS E-SIGN',
+    headlineEn: 'Updated 2026 Flow: Approve bills digitally via DDO Bills (Checker) → C-DAC Aadhaar e-Sign OTP.',
+    headlineTe: 'కొత్త 2026 పద్ధతి: DDO Bills (Checker) ద్వారా ఆమోదించి C-DAC ఆధార్ e-Sign OTP తో బిల్లు పంపండి.',
+    ctaEn: 'Open Presentation',
+    ctaTe: 'స్లైడ్స్ చూడండి',
+    targetUrl: '/tutorials/ifmis-bill-processing-with-esign',
   },
   {
-    id: 'tg-pension-gratuity',
-    badge: 'PENSIONERS',
-    headline:
-      'Telangana Retirement Age 61 (Factor 8.093) & ₹16 Lakh DCRG Gratuity Ceiling active under RPS 2020.',
-    ctaLabel: 'Check Pension & Commutation →',
-    targetUrl: '/calculators/telangana-pension-commutation-gratuity-calculator',
+    id: 'ifms-salary-form47',
+    badge: 'BILL TUTORIALS',
+    headlineEn: 'Step-by-step slide decks for Form-47 Salary, Supplementary, Increment, Pay Fixation & AAS bills.',
+    headlineTe: 'జీతపు బిల్లు (Form-47), సప్లిమెంటరీ, ఇంక్రిమెంట్, పే ఫిక్సేషన్ & AAS బిల్లులకు సులువుగా అర్థమయ్యే గైడ్‌లు.',
+    ctaEn: 'Learn Form-47',
+    ctaTe: 'చూడండి',
+    targetUrl: '/tutorials/ifmis-monthly-salary-bill-form-47',
   },
   {
-    id: 'tg-surrender-leave',
-    badge: 'LEAVE / BILLS',
-    headline:
-      'Surrender of Earned Leave (15/30 days): Remember to submit bills at Treasury within 90 days of sanction order.',
-    ctaLabel: 'Calculate Surrender Leave Bill →',
-    targetUrl: '/calculators/telangana-surrender-leave-encashment-calculator',
+    id: 'free-anonymous-portal',
+    badge: 'ANONYMOUS & FREE',
+    headlineEn: '100% Free until Dec 2029 (AdSense-only) — No login, no OTP, no Employee ID required.',
+    headlineTe: 'డిసెంబర్ 2029 వరకు పూర్తిగా ఉచితం — లాగిన్ అక్కర్లేదు, OTP లేదు, మీ వివరాలు ఏమీ అడగం.',
+    ctaEn: 'Privacy Promise',
+    ctaTe: 'ప్రైవసీ హామీ',
+    targetUrl: '/privacy-policy',
   },
   {
-    id: 'tg-aas-fixation',
-    badge: 'TG FINANCE G.O.',
-    headline:
-      'Completed 6, 12, 18, or 24 years? Compare Promotion / AAS fixation on Date of Order vs. Date of Next Increment.',
-    ctaLabel: 'Simulate Pay Fixation →',
-    targetUrl: '/calculators/telangana-pay-fixation-calculator-promotion-aas',
+    id: 'ifms-works-34',
+    badge: 'TG TREASURY',
+    headlineEn: 'Submitting DWA Works Bills? Master Admin Sanction, TS Balance, GST/TDS & all 34 Scrutiny Items.',
+    headlineTe: 'వర్క్స్ బిల్లులు వేస్తున్నారా? Admin/TS ఆమోదం, GST/TDS & 34 స్క్రూటినీ పాయింట్లు సులువుగా తెలుసుకోండి.',
+    ctaEn: 'Works Bill Deck',
+    ctaTe: 'వర్క్స్ గైడ్',
+    targetUrl: '/tutorials/ifmis-works-bill-submission',
   },
 ];

@@ -1,8 +1,16 @@
 export type LetterCategory =
+  | 'CASUAL_LEAVE'
+  | 'OPTIONAL_HOLIDAY'
   | 'EARNED_LEAVE'
   | 'SURRENDER_LEAVE'
+  | 'MEDICAL_LEAVE'
+  | 'HALF_PAY_LEAVE'
+  | 'MATERNITY_LEAVE'
+  | 'PATERNITY_LEAVE'
+  | 'SPECIAL_CASUAL_LEAVE'
+  | 'CHILD_CARE_LEAVE'
+  | 'EXTRAORDINARY_LEAVE'
   | 'PASSPORT_NOC'
-  | 'MEDICAL_REIMBURSEMENT'
   | 'SERVICE_BOOK_ENTRY';
 
 export interface LetterFieldConfig {
@@ -14,7 +22,11 @@ export interface LetterFieldConfig {
 
 export interface ServiceLetterTemplate {
   id: LetterCategory;
+  group: 'regular' | 'medical' | 'special' | 'other';
   name: string;
+  nameTe: string;
+  aoTipEn: string;
+  aoTipTe: string;
   subjectLine: string;
   referenceDefault: string;
   dynamicFields: LetterFieldConfig[];
@@ -35,125 +47,276 @@ export interface EmployeeMeta {
 
 export const SERVICE_LETTER_TEMPLATES: ServiceLetterTemplate[] = [
   {
+    id: 'CASUAL_LEAVE',
+    group: 'regular',
+    name: 'Casual Leave (CL) Application',
+    nameTe: 'క్యాజువల్ లీవ్ (CL)',
+    aoTipEn: 'TG rule: 15 CLs/year (20 for women). Max 7 days absence at a stretch including prefixed/suffixed public holidays.',
+    aoTipTe: 'ఏడాదికి 15 CLలు (మహిళలకు 20). సెలవులతో కలిపి ఒకేసారి గరిష్టంగా 7 రోజులకు మించకూడదు.',
+    subjectLine: 'Establishment – Grant of [DAYS] day(s) Casual Leave on [FROM_DATE] to [TO_DATE] – Request – Reg.',
+    referenceDefault: 'TG Leave Rules — Casual Leave Instructions (Executive / Ministerial).',
+    dynamicFields: [
+      { key: 'days', label: 'Number of Days', placeholder: 'e.g., 2', type: 'number' },
+      { key: 'fromDate', label: 'From Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'toDate', label: 'To Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'reason', label: 'Reason', placeholder: 'e.g., Urgent personal / domestic work', type: 'text' },
+      { key: 'prefixSuffix', label: 'Prefix / Suffix Holidays (Optional)', placeholder: 'e.g., Sunday 12-04-2026', type: 'text' },
+    ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. Due to ${d.reason || 'urgent personal work'}, I request grant of Casual Leave for ${d.days || '[X]'} day(s) from ${d.fromDate || '[From Date]'} to ${d.toDate || '[To Date]'}${d.prefixSuffix ? ` with permission to prefix/suffix ${d.prefixSuffix}` : ''}.`,
+      `I assure that urgent pending files/seat work will be attended to before proceeding on leave and request permission to leave headquarters during the leave period, if required.`,
+    ],
+    enclosures: ['Nil (record in Office CL Register).'],
+  },
+  {
+    id: 'OPTIONAL_HOLIDAY',
+    group: 'regular',
+    name: 'Optional Holiday (OH) Application',
+    nameTe: 'ఆప్షనల్ హాలిడే (OH)',
+    aoTipEn: 'Up to 5 Optional Holidays per calendar year from the notified TG Government list.',
+    aoTipTe: 'ప్రభుత్వం ప్రకటించిన లిస్టు నుండి ఏడాదికి 5 ఆప్షనల్ హాలిడేలు తీసుకోవచ్చు.',
+    subjectLine: 'Establishment – Permission to avail Optional Holiday on [FROM_DATE] ([FESTIVAL]) – Request – Reg.',
+    referenceDefault: 'Telangana General Administration Department Holiday Notification.',
+    dynamicFields: [
+      { key: 'fromDate', label: 'Optional Holiday Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'festival', label: 'Occasion / Festival Name', placeholder: 'e.g., Ugadi / Eid / Good Friday', type: 'text' },
+      { key: 'ohCount', label: 'OH Number Availed This Year (1–5)', placeholder: 'e.g., 1st OH', type: 'text' },
+    ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. I kindly request permission to avail my ${d.ohCount || 'Optional Holiday'} on ${d.fromDate || '[Date]'} on account of ${d.festival || '[Festival / Occasion]'}, as notified in the Telangana Government Calendar.`,
+      `Necessary alternate seat arrangements will be ensured during my absence.`,
+    ],
+    enclosures: ['Nil.'],
+  },
+  {
     id: 'EARNED_LEAVE',
-    name: 'Earned Leave (EL) Sanction Application',
-    subjectLine:
-      'Establishment – Sanction of Earned Leave for [DAYS] days from [FROM_DATE] to [TO_DATE] – Request – Reg.',
-    referenceDefault: 'Telangana Leave Rules / Fundamental Rules.',
+    group: 'regular',
+    name: 'Earned Leave (EL) Application',
+    nameTe: 'ఆర్జిత సెలవు (EL)',
+    aoTipEn: 'Submit in advance so the dealing clerk verifies your SR balance before relieving orders.',
+    aoTipTe: 'మీ SR లో EL బ్యాలెన్స్ చెక్ చేయడానికి ముందే అప్లికేషన్ ఇవ్వండి.',
+    subjectLine: 'Establishment – Sanction of Earned Leave for [DAYS] days from [FROM_DATE] to [TO_DATE] – Request – Reg.',
+    referenceDefault: 'Telangana Leave Rules, 1933 / Fundamental Rules.',
     dynamicFields: [
       { key: 'days', label: 'Number of Days', placeholder: 'e.g., 10', type: 'number' },
       { key: 'fromDate', label: 'Leave From Date', placeholder: 'DD-MM-YYYY', type: 'text' },
       { key: 'toDate', label: 'Leave To Date', placeholder: 'DD-MM-YYYY', type: 'text' },
-      {
-        key: 'reason',
-        label: 'Reason for Leave',
-        placeholder: 'e.g., Personal domestic affairs / family function',
-        type: 'text',
-      },
-      {
-        key: 'leaveAddress',
-        label: 'Address During Leave Period',
-        placeholder: 'Door No., Street, Mandal/District, Mobile No.',
-        type: 'text',
-      },
+      { key: 'reason', label: 'Reason for Leave', placeholder: 'e.g., Personal domestic affairs', type: 'text' },
+      { key: 'leaveAddress', label: 'Leave Contact Address & Mobile', placeholder: 'House No., Mandal, Dist., Mobile', type: 'text' },
     ],
     buildBodyParagraphs: (d, emp) => [
-      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. Due to ${d.reason || 'urgent personal and domestic affairs'}, I am in need of Earned Leave for ${d.days || '[X]'} days.`,
-      `I therefore request that Earned Leave for ${d.days || '[X]'} days from ${d.fromDate || '[Start Date]'} to ${d.toDate || '[End Date]'} may kindly be sanctioned to me with permission to suffix/prefix public holidays, if any.`,
-      `During the leave period, my contact address and mobile number will be: ${d.leaveAddress || '[Leave Contact Address & Mobile Number]'}.`,
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. Due to ${d.reason || 'urgent personal and domestic affairs'}, I request sanction of Earned Leave for ${d.days || '[X]'} days from ${d.fromDate || '[Start Date]'} to ${d.toDate || '[End Date]'} with permission to prefix/suffix public holidays, if any.`,
+      `My contact address during the leave period will be: ${d.leaveAddress || '[Leave Contact Address & Mobile]'}.`,
     ],
-    enclosures: ['Copy of Leave Account / Service Register EL Balance Extract (if required).'],
+    enclosures: ['Leave Account / SR EL Balance Extract.'],
   },
   {
     id: 'SURRENDER_LEAVE',
-    name: 'Surrender of Earned Leave (15 / 30 Days Encashment)',
-    subjectLine:
-      'Establishment – Surrender of [DAYS] days Earned Leave for Encashment for the financial year [BLOCK_YEAR] – Request – Reg.',
-    referenceDefault: 'Telangana Leave Rules – Orders on Surrender of Earned Leave.',
+    group: 'regular',
+    name: 'Surrender of Earned Leave (15 / 30 Days)',
+    nameTe: 'EL సరెండర్ (15 / 30 రోజులు)',
+    aoTipEn: 'Prefer the bill at Treasury within 90 days of sanction order! If EL ≥ 286 on June 30, surrender immediately.',
+    aoTipTe: 'శాంక్షన్ ఆర్డర్ వచ్చిన 90 రోజుల్లోపు ట్రెజరీలో బిల్ వేయాలి! జూన్ 30న EL 286+ ఉంటే వెంటనే సరెండర్ చేయండి.',
+    subjectLine: 'Establishment – Surrender of [DAYS] days Earned Leave for Encashment ([BLOCK_YEAR]) – Request – Reg.',
+    referenceDefault: 'Telangana Leave Rules – Surrender of Earned Leave & 90-Day Treasury Rule.',
     dynamicFields: [
-      { key: 'days', label: 'Days to Surrender (15 or 30)', placeholder: 'e.g., 15', type: 'number' },
-      { key: 'surrenderDate', label: 'Effective Date of Surrender', placeholder: 'DD-MM-YYYY', type: 'text' },
-      { key: 'blockYear', label: 'Financial / Block Year', placeholder: 'e.g., 2026-27', type: 'text' },
+      { key: 'days', label: 'Days (15 or 30)', placeholder: '15', type: 'number' },
+      { key: 'surrenderDate', label: 'Effective Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'blockYear', label: 'Financial / Block Year', placeholder: '2026-27', type: 'text' },
     ],
     buildBodyParagraphs: (d, emp) => [
       `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'} (Employee ID: ${emp.employeeId || '[ID No.]'}).`,
-      `In accordance with existing Telangana Government orders governing the surrender of Earned Leave, I hereby apply to surrender ${d.days || '15'} days of Earned Leave at my credit with effect from ${d.surrenderDate || '[Effective Date]'} for the financial/block year ${d.blockYear || '[Year]'}.`,
-      `I certify that I have not availed of Earned Leave surrender earlier during the current eligible financial/block period and request that necessary sanction proceedings may kindly be issued to prefer the bill at the Treasury within 90 days.`,
+      `In terms of existing Telangana Government orders, I apply to surrender ${d.days || '15'} days of Earned Leave at my credit with effect from ${d.surrenderDate || '[Effective Date]'} for the block/financial year ${d.blockYear || '[Year]'}.`,
+      `I certify that I have not surrendered Earned Leave earlier during this eligible period and request issuance of sanction proceedings so the bill may be presented within 90 days.`,
     ],
     enclosures: ['Service Register EL Account verification sheet.'],
   },
   {
-    id: 'PASSPORT_NOC',
-    name: 'No Objection Certificate (NOC) for Passport',
-    subjectLine:
-      'Establishment – Issue of No Objection Certificate (NOC) / Identity Certificate for obtaining Indian Passport – Request – Reg.',
-    referenceDefault: 'Telangana Vigilance & MEA Guidelines for State Govt. Employees.',
+    id: 'MEDICAL_LEAVE',
+    group: 'medical',
+    name: 'Medical Leave (Commuted Leave on Medical Grounds)',
+    nameTe: 'మెడికల్ లీవ్ (కమ్యూటెడ్ లీవ్)',
+    aoTipEn: 'ALWAYS attach Authorized Medical Attendant Certificate when applying & Fitness Certificate when rejoining!',
+    aoTipTe: 'అప్లై చేసేటప్పుడు డాక్టర్ సర్టిఫికెట్, డ్యూటీలో చేరేటప్పుడు ఫిట్‌నెస్ సర్టిఫికెట్ తప్పనిసరిగా జతచేయండి!',
+    subjectLine: 'Establishment – Sanction of Medical (Commuted) Leave for [DAYS] days from [FROM_DATE] to [TO_DATE] – Reg.',
+    referenceDefault: 'TG Leave Rules, 1933 — Commuted Leave on Medical Certificate (Rule 18 / SR).',
     dynamicFields: [
-      {
-        key: 'purpose',
-        label: 'Purpose of Passport',
-        placeholder: 'e.g., Personal / Family Tourism abroad',
-        type: 'text',
-      },
-      { key: 'joiningDate', label: 'Date of Initial Appointment', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'days', label: 'Number of Days', placeholder: 'e.g., 14', type: 'number' },
+      { key: 'fromDate', label: 'From Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'toDate', label: 'To Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'ailment', label: 'Medical Condition (Brief)', placeholder: 'e.g., Viral Fever / Surgery Recovery', type: 'text' },
+      { key: 'doctorName', label: 'Hospital / Doctor Name', placeholder: 'e.g., Civil Asst. Surgeon, Area Hospital', type: 'text' },
     ],
     buildBodyParagraphs: (d, emp) => [
-      `I submit that I have been working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'} since ${d.joiningDate || '[Date of Appointment]'} (Employee ID: ${emp.employeeId || '[ID No.]'}).`,
-      `I intend to apply for an Indian Passport for ${d.purpose || 'personal travel purposes'}. I declare that no departmental enquiry, disciplinary action, or criminal/vigilance proceedings are pending or contemplated against me.`,
-      `I therefore request that a formal No Objection Certificate (NOC) / Identity Certificate may kindly be issued at the earliest to submit along with my passport application.`,
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. Due to ${d.ailment || 'ill-health'}, I have been advised rest by ${d.doctorName || '[Authorized Medical Attendant]'} for ${d.days || '[X]'} days.`,
+      `I therefore request that Commuted Leave (Medical Leave) debited to twice the number of days from my Half Pay Leave account may kindly be sanctioned from ${d.fromDate || '[Start Date]'} to ${d.toDate || '[End Date]'}.`,
+      `I enclose the original Medical Certificate and undertake to submit the Medical Fitness Certificate at the time of rejoining duty.`,
     ],
     enclosures: [
-      'Self-attested copy of Employee Identity Card.',
-      'Declaration regarding absence of disciplinary/vigilance proceedings.',
+      'Original Medical Certificate in Form-A from Authorized Medical Attendant.',
+      'Diagnostic/Prescription slips (and Fitness Certificate upon joining).',
     ],
   },
   {
-    id: 'MEDICAL_REIMBURSEMENT',
-    name: 'Medical Reimbursement Claim Forwarding Letter',
-    subjectLine:
-      'Medical Attendance Rules – Submission of Medical Reimbursement Claim for ₹[CLAIM_AMOUNT] – Request for Sanction – Reg.',
-    referenceDefault: 'Telangana State Civil Services (Medical Attendance) Rules / EHS Guidelines.',
+    id: 'HALF_PAY_LEAVE',
+    group: 'medical',
+    name: 'Half Pay Leave (HPL) Application',
+    nameTe: 'హాఫ్ పే లీవ్ (HPL)',
+    aoTipEn: 'Credited at 20 days per completed year (10 days each half-year). Admissible on medical or private affairs.',
+    aoTipTe: 'ప్రతి ఏడాదికి 20 రోజులు జమవుతుంది (6 నెలలకు 10). మెడికల్ లేదా వ్యక్తిగత కారణాలకు వాడుకోవచ్చు.',
+    subjectLine: 'Establishment – Sanction of Half Pay Leave (HPL) for [DAYS] days from [FROM_DATE] to [TO_DATE] – Reg.',
+    referenceDefault: 'TG Leave Rules, 1933 — Half Pay Leave provisions.',
     dynamicFields: [
-      { key: 'patientName', label: 'Patient Name & Relationship', placeholder: 'e.g., Self / Spouse / Son', type: 'text' },
-      { key: 'hospitalName', label: 'Hospital Name & City', placeholder: 'e.g., NIMS / Yashoda Hospitals, Hyderabad', type: 'text' },
-      { key: 'treatmentPeriod', label: 'Treatment Dates', placeholder: 'DD-MM-YYYY to DD-MM-YYYY', type: 'text' },
-      { key: 'claimAmount', label: 'Total Claim Amount (₹)', placeholder: 'e.g., 42,500', type: 'text' },
+      { key: 'days', label: 'Number of Days', placeholder: 'e.g., 10', type: 'number' },
+      { key: 'fromDate', label: 'From Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'toDate', label: 'To Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'reason', label: 'Reason (Medical / Private Affairs)', placeholder: 'e.g., Private family affairs', type: 'text' },
     ],
     buildBodyParagraphs: (d, emp) => [
-      `I submit that ${d.patientName || 'I'} underwent medical treatment at ${d.hospitalName || '[Hospital Name]'} during the period ${d.treatmentPeriod || '[Treatment Period]'} and incurred an expenditure of ₹${d.claimAmount || '[Amount]'}.`,
-      `I am submitting herewith the original Essentiality Certificate, Discharge Summary, and duly countersigned original medical bills/cash memos in prescribed proforma as required under Medical Attendance Rules (Employee ID: ${emp.employeeId || '[ID No.]'}).`,
-      `I request that the medical reimbursement claim for ₹${d.claimAmount || '[Amount]'} may kindly be scrutinized and forwarded/sanctioned at the earliest.`,
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. Due to ${d.reason || 'private affairs'}, I request sanction of Half Pay Leave (HPL) for ${d.days || '[X]'} days from ${d.fromDate || '[From Date]'} to ${d.toDate || '[To Date]'}.`,
+      `I request that leave entries may kindly be verified with my Service Register and sanctioned.`,
     ],
-    enclosures: [
-      'Medical Reimbursement Application Form (Prescribed Proforma).',
-      'Original Essentiality Certificate & Discharge Summary.',
-      'Original Cash Memos / Pharmacy & Diagnostic Bills duly attested.',
+    enclosures: ['Medical Certificate (if applied on medical grounds).'],
+  },
+  {
+    id: 'MATERNITY_LEAVE',
+    group: 'special',
+    name: 'Maternity Leave (180 Days) Application',
+    nameTe: 'మెటర్నిటీ లీవ్ (180 రోజులు)',
+    aoTipEn: '180 days on full pay for married women employees with fewer than two surviving children.',
+    aoTipTe: 'రెండు కంటే తక్కువ సజీవ పిల్లలు ఉన్న మహిళా ఉద్యోగులకు పూర్తి జీతంతో 180 రోజుల సెలవు.',
+    subjectLine: 'Establishment – Sanction of 180 days Maternity Leave from [FROM_DATE] to [TO_DATE] – Request – Reg.',
+    referenceDefault: 'Telangana Leave Rules — Maternity Leave (180 Days Orders).',
+    dynamicFields: [
+      { key: 'fromDate', label: 'From Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'toDate', label: 'To Date (180 days)', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'edd', label: 'Expected / Actual Delivery Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'surviving', label: 'Living Children Count', placeholder: 'e.g., 0 / 1', type: 'text' },
     ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. I am expecting delivery / have delivered on ${d.edd || '[Date]'} and enclose the medical certificate issued by the attending gynecologist.`,
+      `I certify that I have ${d.surviving || '[0/1]'} surviving child(ren) and kindly request sanction of 180 days Maternity Leave with full pay from ${d.fromDate || '[Start Date]'} to ${d.toDate || '[End Date]'}.`,
+    ],
+    enclosures: ['Medical Certificate indicating EDD / Delivery Certificate.', 'Self-declaration of surviving children count.'],
+  },
+  {
+    id: 'PATERNITY_LEAVE',
+    group: 'special',
+    name: 'Paternity Leave (15 Days) Application',
+    nameTe: 'పెటర్నిటీ లీవ్ (15 రోజులు)',
+    aoTipEn: '15 days on full pay for male employees (less than 2 surviving children) within 6 months of delivery.',
+    aoTipTe: 'పురుష ఉద్యోగులకు ప్రసవం జరిగిన 6 నెలల్లోపు పూర్తి జీతంతో 15 రోజులు (2 కంటే తక్కువ పిల్లలు).',
+    subjectLine: 'Establishment – Sanction of 15 days Paternity Leave from [FROM_DATE] to [TO_DATE] – Request – Reg.',
+    referenceDefault: 'Telangana Government Orders on Paternity Leave.',
+    dynamicFields: [
+      { key: 'fromDate', label: 'From Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'toDate', label: 'To Date (15 days)', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'deliveryDate', label: 'Date of Child Birth', placeholder: 'DD-MM-YYYY', type: 'text' },
+    ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. My spouse delivered a baby on ${d.deliveryDate || '[Delivery Date]'} (less than two surviving children).`,
+      `I request sanction of 15 days Paternity Leave from ${d.fromDate || '[From Date]'} to ${d.toDate || '[To Date]'} as per Telangana Government orders.`,
+    ],
+    enclosures: ['Copy of Hospital Discharge Summary / Birth Certificate.'],
+  },
+  {
+    id: 'CHILD_CARE_LEAVE',
+    group: 'special',
+    name: 'Child Care Leave (CCL) Application',
+    nameTe: 'చైల్డ్ కేర్ లీవ్ (CCL)',
+    aoTipEn: 'Attach school exam schedule or medical reason for minor children (up to 18 yrs / differently-abled up to 22 yrs).',
+    aoTipTe: 'చిన్న పిల్లల పరీక్షలు లేదా ఆరోగ్య కారణాలకు సంబంధిత సర్టిఫికెట్ జతచేసి దరఖాస్తు చేయండి.',
+    subjectLine: 'Establishment – Sanction of Child Care Leave (CCL) for [DAYS] days from [FROM_DATE] to [TO_DATE] – Reg.',
+    referenceDefault: 'Telangana Government Orders on Child Care Leave.',
+    dynamicFields: [
+      { key: 'days', label: 'Number of Days', placeholder: 'e.g., 15', type: 'number' },
+      { key: 'fromDate', label: 'From Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'toDate', label: 'To Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'childInfo', label: 'Child Name, Age & Purpose', placeholder: 'e.g., Minor son (15 yrs) — SSC exams', type: 'text' },
+    ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. I require Child Care Leave to look after ${d.childInfo || '[Child Name / Age / Exam or Medical Reason]'}.`,
+      `I kindly request sanction of ${d.days || '[X]'} days Child Care Leave from ${d.fromDate || '[From Date]'} to ${d.toDate || '[To Date]'}, and enclose supporting documents.`,
+    ],
+    enclosures: ['Copy of School Exam Schedule / Medical Document.', 'Child age proof (if first spell).'],
+  },
+  {
+    id: 'SPECIAL_CASUAL_LEAVE',
+    group: 'special',
+    name: 'Special Casual Leave (SCL) Application',
+    nameTe: 'స్పెషల్ క్యాజువల్ లీవ్ (SCL)',
+    aoTipEn: 'Not debited to regular CL/EL account — applicable for blood donation, sports, elections, family planning, etc.',
+    aoTipTe: 'ఇది సాధారణ CL/EL నుండి కట్ కాదు (రక్తదానం, క్రీడలు, కుటుంబ నియంత్రణ లాంటి వాటికి).',
+    subjectLine: 'Establishment – Grant of Special Casual Leave (SCL) for [DAYS] day(s) – Request – Reg.',
+    referenceDefault: 'TG Leave Rules — Special Casual Leave provisions.',
+    dynamicFields: [
+      { key: 'days', label: 'Days', placeholder: 'e.g., 1', type: 'number' },
+      { key: 'fromDate', label: 'From Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'toDate', label: 'To Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'purpose', label: 'Eligible Purpose', placeholder: 'e.g., Blood Donation / Sports / Family Planning', type: 'text' },
+    ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. I request grant of ${d.days || '[X]'} day(s) Special Casual Leave from ${d.fromDate || '[From Date]'} to ${d.toDate || '[To Date]'} for ${d.purpose || '[Eligible Official/Medical Purpose]'}.`,
+      `Supporting certificate issued by the competent authority/institution is enclosed herewith.`,
+    ],
+    enclosures: ['Certificate from Hospital / Sports Association / Organizing Authority.'],
+  },
+  {
+    id: 'EXTRAORDINARY_LEAVE',
+    group: 'special',
+    name: 'Extraordinary Leave (EOL / Loss of Pay)',
+    nameTe: 'EOL (జీతం లేని సెలవు)',
+    aoTipEn: 'Remember: non-medical EOL generally postpones your annual increment date & affects qualifying service!',
+    aoTipTe: 'జాగ్రత్త: నాన్-మెడికల్ EOL తీసుకుంటే మీ వార్షిక ఇంక్రిమెంట్ తేదీ ముందుకు జరగవచ్చు!',
+    subjectLine: 'Establishment – Sanction of Extraordinary Leave (EOL) for [DAYS] days from [FROM_DATE] to [TO_DATE] – Reg.',
+    referenceDefault: 'TG Leave Rules — Extraordinary Leave (Rule 23).',
+    dynamicFields: [
+      { key: 'days', label: 'Days', placeholder: 'e.g., 30', type: 'number' },
+      { key: 'fromDate', label: 'From Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'toDate', label: 'To Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'reason', label: 'Reason', placeholder: 'e.g., Higher studies / unavoidable family issue', type: 'text' },
+    ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}. As no other leave is at my credit / due to ${d.reason || 'unavoidable circumstances'}, I request sanction of Extraordinary Leave (without pay and allowances) for ${d.days || '[X]'} days from ${d.fromDate || '[From Date]'} to ${d.toDate || '[To Date]'}.`,
+      `I request that the leave period may kindly be sanctioned subject to existing Leave Rules.`,
+    ],
+    enclosures: ['Supporting proof / Medical Certificate (if applicable).'],
+  },
+  {
+    id: 'PASSPORT_NOC',
+    group: 'other',
+    name: 'Passport NOC / Identity Certificate',
+    nameTe: 'పాస్‌పోర్ట్ NOC',
+    aoTipEn: 'Vigilance clearance statement is mandatory — keep Service Register updated first.',
+    aoTipTe: 'విజిలెన్స్ / క్రమశిక్షణా కేసులు లేవని డిక్లరేషన్ తప్పనిసరి.',
+    subjectLine: 'Establishment – Issue of NOC / Identity Certificate for Indian Passport – Request – Reg.',
+    referenceDefault: 'TG Vigilance & MEA Guidelines for State Govt. Employees.',
+    dynamicFields: [
+      { key: 'purpose', label: 'Purpose', placeholder: 'e.g., Personal Tourism', type: 'text' },
+      { key: 'joiningDate', label: 'Date of Joining', placeholder: 'DD-MM-YYYY', type: 'text' },
+    ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I have been working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'} since ${d.joiningDate || '[Date]'} (ID: ${emp.employeeId || '[ID No.]'}).`,
+      `I wish to apply for an Indian Passport for ${d.purpose || 'personal travel'}. No disciplinary, vigilance, or criminal proceedings are pending against me. Kindly issue the formal NOC / Identity Certificate.`,
+    ],
+    enclosures: ['Self-attested Employee ID Card copy.', 'Non-pendency of charges declaration.'],
   },
   {
     id: 'SERVICE_BOOK_ENTRY',
-    name: 'Service Register Entry / Rectification Request',
-    subjectLine:
-      'Establishment – Request for Recording / Rectification of [ENTRY_TYPE] in Original Service Register – Reg.',
-    referenceDefault: 'Telangana District Office Manual (DOM) & Service Register Rules.',
+    group: 'other',
+    name: 'Service Register (SR) Entry / Rectification',
+    nameTe: 'SR ఎంట్రీ / సవరణ అప్లికేషన్',
+    aoTipEn: 'Every Dept Test pass, increment, AAS upgrade, and nomination MUST be attested in ink in your original SR!',
+    aoTipTe: 'ప్రతి డిపార్ట్‌మెంటల్ టెస్ట్ పాస్, ఇంక్రిమెంట్, AAS & నామినేషన్ తప్పకుండా ఒరిజినల్ SR లో రాయించుకుని సంతకం తీసుకోండి.',
+    subjectLine: 'Establishment – Request for Recording / Rectification of [ENTRY_TYPE] in Service Register – Reg.',
+    referenceDefault: 'Telangana DOM & Service Register Maintenance Rules.',
     dynamicFields: [
-      {
-        key: 'entryType',
-        label: 'Nature of Entry',
-        placeholder: 'e.g., Departmental Test Pass / Annual Increment / AAS Fixation',
-        type: 'text',
-      },
-      {
-        key: 'orderDetails',
-        label: 'Supporting G.O. / Memo / Hall Ticket No.',
-        placeholder: 'e.g., TGPSC Notification / Proceedings No. ...',
-        type: 'text',
-      },
+      { key: 'entryType', label: 'Entry Type', placeholder: 'e.g., Dept Test Pass / Increment / AAS', type: 'text' },
+      { key: 'orderDetails', label: 'G.O. / Proceedings / Hall Ticket No.', placeholder: 'e.g., Rc.No. / TGPSC No.', type: 'text' },
     ],
     buildBodyParagraphs: (d, emp) => [
-      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'} (Employee ID: ${emp.employeeId || '[ID No.]'}).`,
-      `I have ${d.entryType || 'completed the requisite service milestone'} vide ${d.orderDetails || '[Proceedings / Order Details]'}. The said entry is yet to be recorded/rectified in my original Service Register.`,
-      `I enclose herewith self-attested copies of the supporting documents and request that necessary entries may kindly be made and attested in my Service Register at an early date.`,
+      `I submit that I am working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'} (ID: ${emp.employeeId || '[ID No.]'}).`,
+      `I have ${d.entryType || 'completed a service milestone'} vide ${d.orderDetails || '[Order Details]'}. Kindly record and attest this entry in my original Service Register.`,
     ],
     enclosures: ['Self-attested copy of supporting Proceedings / Certificate.'],
   },

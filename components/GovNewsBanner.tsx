@@ -1,43 +1,53 @@
 'use client';
 
-import Link from 'next/link';
-import { GOV_NEWS_TICKER_ITEMS, GovNewsItem } from '@/data/govNewsTicker';
+import { GOV_NEWS_TICKER_ITEMS, type GovNewsItem } from '@/data/govNewsTicker';
+import { useLanguage } from '@/context/LanguageContext';
 
 const BADGE_STYLES: Record<GovNewsItem['badge'], string> = {
-  'TG FINANCE G.O.': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-  'DA / DR 40.04%': 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-  PENSIONERS: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
-  'LEAVE / BILLS': 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+  'IFMIS E-SIGN': 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40',
+  'BILL TUTORIALS': 'bg-amber-500/20 text-amber-200 border-amber-400/40',
+  'ANONYMOUS & FREE': 'bg-sky-500/20 text-sky-200 border-sky-400/40',
+  'TG TREASURY': 'bg-teal-500/20 text-teal-200 border-teal-400/40',
 };
 
+/**
+ * Pure informational scrolling ticker — NO hyperlinks anywhere.
+ */
 export default function GovNewsBanner() {
-  const loopedItems = [...GOV_NEWS_TICKER_ITEMS, ...GOV_NEWS_TICKER_ITEMS];
+  const { lang } = useLanguage();
+  const loopItems = [...GOV_NEWS_TICKER_ITEMS, ...GOV_NEWS_TICKER_ITEMS];
 
   return (
-    <div className="w-full bg-slate-950 text-white border-b border-slate-800 overflow-hidden select-none">
-      <div className="max-w-7xl mx-auto flex items-center">
-        {/* Fixed Left Label */}
-        <div className="z-10 flex shrink-0 items-center gap-2 bg-red-600 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider">
-          <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
-          <span>Telangana G.O. Live</span>
+    <div
+      className="no-print w-full bg-slate-950 text-slate-100 border-b border-slate-800 overflow-hidden"
+      role="region"
+      aria-label={lang === 'te' ? 'TG పోర్టల్ ముఖ్యాంశాలు' : 'TG Portal Highlights'}
+    >
+      <div className="flex items-center h-10">
+        <div className="shrink-0 h-full flex items-center gap-2 px-3 sm:px-4 bg-emerald-700 text-white text-xs font-bold tracking-wider uppercase z-10 shadow-md">
+          <span className="relative flex h-2 w-2" aria-hidden="true">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-300" />
+          </span>
+          <span className="hidden sm:inline">
+            {lang === 'te' ? 'TG అప్‌డేట్స్' : 'TG Updates'}
+          </span>
+          <span className="sm:hidden">TG</span>
         </div>
 
-        {/* Scrolling Ticker Track */}
-        <div className="relative flex-1 overflow-hidden py-2 group">
-          <div className="flex w-max animate-gov-marquee group-hover:[animation-play-state:paused]">
-            {loopedItems.map((item, index) => (
-              <div key={`${item.id}-${index}`} className="flex items-center gap-2.5 px-6 text-xs sm:text-sm whitespace-nowrap">
-                <span className={`px-2 py-0.5 text-[10px] font-bold rounded border ${BADGE_STYLES[item.badge]}`}>
+        <div className="relative flex-1 overflow-hidden">
+          <div className="animate-marquee flex items-center gap-10 whitespace-nowrap py-2 hover:[animation-play-state:paused]">
+            {loopItems.map((item, idx) => (
+              <div
+                key={`${item.id}-${idx}`}
+                className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-slate-100 shrink-0"
+              >
+                <span
+                  className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold tracking-wide ${BADGE_STYLES[item.badge]}`}
+                >
                   {item.badge}
                 </span>
-                <span className="text-slate-200 font-medium">{item.headline}</span>
-                <Link
-                  href={item.targetUrl}
-                  className="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2"
-                >
-                  {item.ctaLabel}
-                </Link>
-                <span className="text-slate-600 ml-3">|</span>
+                <span>{lang === 'te' ? item.headlineTe : item.headlineEn}</span>
               </div>
             ))}
           </div>

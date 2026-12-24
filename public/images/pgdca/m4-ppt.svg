@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" rx="28" fill="#e6ecf3"/>
+  <rect x="28" y="28" width="904" height="484" rx="24" fill="#eef3f9" stroke="#ffffff" stroke-width="3"/>
+  <!-- Title -->
+  <text x="64" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#0f172a">MS PowerPoint — Official Review Decks</text>
+  <text x="64" y="114" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#059669">Slide Master Consistency  •  6×6 Rule  •  SmartArt &amp; Presenter View (Alt+F5)</text>
+
+  <!-- Slide Master Box -->
+  <rect x="64" y="156" width="210" height="150" rx="18" fill="#0f172a"/>
+  <rect x="82" y="176" width="174" height="20" rx="6" fill="#059669"/>
+  <text x="96" y="191" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">SLIDE MASTER</text>
+  <rect x="82" y="210" width="110" height="10" rx="5" fill="#94a3b8"/>
+  <rect x="82" y="230" width="146" height="10" rx="5" fill="#64748b"/>
+  <rect x="82" y="250" width="128" height="10" rx="5" fill="#64748b"/>
+  <rect x="82" y="276" width="60" height="12" rx="6" fill="#f59e0b"/>
+  <text x="150" y="286" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#cbd5e1">Logo + Footer</text>
+
+  <!-- Arrows -->
+  <path d="M276 230 L330 230 M322 222 L332 230 L322 238" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 4 Clean Review Slides -->
+  <!-- Slide 1: Title -->
+  <rect x="348" y="148" width="180" height="110" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="348" y="148" width="180" height="24" rx="12" fill="#059669"/>
+  <text x="364" y="164" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff">1. Title Slide</text>
+  <rect x="368" y="190" width="140" height="12" rx="6" fill="#0f172a"/>
+  <rect x="386" y="212" width="104" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="406" y="230" width="64" height="8" rx="4" fill="#f59e0b"/>
+
+  <!-- Slide 2: Flowchart -->
+  <rect x="550" y="148" width="180" height="110" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="550" y="148" width="180" height="24" rx="12" fill="#0f172a"/>
+  <text x="566" y="164" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff">2. SmartArt Flow</text>
+  <rect x="568" y="198" width="40" height="30" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <rect x="620" y="198" width="40" height="30" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="672" y="198" width="40" height="30" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <path d="M608 213 L620 213 M660 213 L672 213" stroke="#64748b" stroke-width="3"/>
+
+  <!-- Slide 3: Chart -->
+  <rect x="752" y="148" width="148" height="110" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="752" y="148" width="148" height="24" rx="12" fill="#059669"/>
+  <text x="768" y="164" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff">3. Column Chart</text>
+  <rect x="774" y="218" width="18" height="26" rx="4" fill="#94a3b8"/>
+  <rect x="802" y="198" width="18" height="46" rx="4" fill="#059669"/>
+  <rect x="830" y="206" width="18" height="38" rx="4" fill="#f59e0b"/>
+  <rect x="858" y="186" width="18" height="58" rx="4" fill="#0f172a"/>
+
+  <!-- Presenter View Laptop -->
+  <rect x="348" y="294" width="552" height="176" rx="20" fill="#0f172a"/>
+  <text x="378" y="328" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#fbbf24">4. PRESENTER VIEW (Alt + F5) — Only on Your Laptop</text>
+  <rect x="378" y="346" width="240" height="100" rx="12" fill="#1e293b" stroke="#059669" stroke-width="2"/>
+  <text x="398" y="378" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Current Slide Preview</text>
+  <rect x="398" y="394" width="160" height="8" rx="4" fill="#34d399"/>
+  <rect x="398" y="412" width="120" height="8" rx="4" fill="#64748b"/>
+  <rect x="640" y="346" width="230" height="100" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="660" y="378" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Speaker Notes</text>
+  <rect x="660" y="394" width="180" height="8" rx="4" fill="#cbd5e1"/>
+  <rect x="660" y="412" width="150" height="8" rx="4" fill="#94a3b8"/>
+
+  <!-- 6x6 Rule Card -->
+  <rect x="64" y="336" width="256" height="134" rx="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="86" y="370" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#92400e">Golden 6 × 6 Rule</text>
+  <text x="86" y="400" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#78350f">• Max 6 concise points per slide</text>
+  <text x="86" y="424" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#78350f">• Big 24pt+ font for clarity</text>
+  <text x="86" y="448" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#78350f">• Ctrl+M (New) • F5 (Present)</text>
+</svg>

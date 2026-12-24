@@ -1,55 +1,52 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Geist, Geist_Mono } from 'next/font/google';
-import GovNewsBanner from '@/components/GovNewsBanner';
+import type { Metadata, Viewport } from 'next';
+import { Inter, Noto_Sans_Telugu } from 'next/font/google';
 import './globals.css';
+import { LanguageProvider } from '@/context/LanguageContext';
+import TopNavbar from '@/components/layout/TopNavbar';
+import Footer from '@/components/layout/Footer';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const inter = Inter({
   subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+const notoSansTelugu = Noto_Sans_Telugu({
+  subsets: ['telugu'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-telugu',
 });
 
-export const metadata: Metadata = {
-  title: 'Telangana Govt Employees Pay, Pension & Service Rule Calculators (RPS 2020)',
-  description:
-    'Calculate Telangana RPS 2020 DA arrears (GPF/CPS), Promotion & AAS pay fixation, Pension, Commutation, ₹16L Gratuity, Surrender Leave & Secretariat Letters.',
+export const viewport: Viewport = {
+  themeColor: '#edf1f6',
+  width: 'device-width',
+  initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const metadata: Metadata = {
+  title: {
+    default: 'TG Employee Services Hub — Tax, Govt Letters, IFMIS, PGDCA & Books',
+    template: '%s | TG Employee Services Hub',
+  },
+  description:
+    'Simple, free, anonymous Telangana (TG) employee workspace: Salary Calculator, Leave Applications, IFMIS Tutorials (61 videos + 16 slide guides), PGDCA MS Office Course, Typing Master, 40 Office Manuals & TGPSC Departmental Tests.',
+  manifest: '/manifest.json',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        <GovNewsBanner />
-        <header className="border-b border-slate-200 bg-white">
-          <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <Link href="/" className="font-bold text-slate-900 text-base tracking-tight">
-              Telangana Govt Service Tools
-            </Link>
-            <nav className="flex flex-wrap gap-4 text-xs font-medium text-slate-600">
-              <Link href="/calculators/telangana-da-arrears-calculator-rps-2020" className="hover:text-slate-900">
-                DA Arrears
-              </Link>
-              <Link href="/calculators/telangana-pay-fixation-calculator-promotion-aas" className="hover:text-slate-900">
-                Promotion / AAS
-              </Link>
-              <Link href="/calculators/telangana-pension-commutation-gratuity-calculator" className="hover:text-slate-900">
-                Pension & Gratuity
-              </Link>
-              <Link href="/calculators/telangana-surrender-leave-encashment-calculator" className="hover:text-slate-900">
-                Surrender Leave
-              </Link>
-              <Link href="/calculators/telangana-govt-employee-leave-noc-letter-generator" className="hover:text-slate-900">
-                Service Letters
-              </Link>
-            </nav>
-          </div>
-        </header>
-        <div className="flex-1">{children}</div>
+    <html lang="en" className={`${inter.variable} ${notoSansTelugu.variable}`}>
+      <body className="min-h-screen flex flex-col neu-surface text-slate-900 font-sans antialiased">
+        <LanguageProvider>
+          <TopNavbar />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );
