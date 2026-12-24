@@ -22,7 +22,7 @@ export default function TermsClient() {
           <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
             <p>
               <strong>TG Employee Services Hub (tgdesk.in)</strong> లోని సాలరీ క్యాలిక్యులేటర్, సెలవు దరఖాస్తులు,
-              IFMIS ట్యుటోరియల్స్, PGDCA కోర్సు, టైపింగ్ మాస్టర్, ఆఫీస్ మాన్యువల్స్ &amp; మాక్ టెస్టులు కేవలం
+              IFMIS ట్యుటోరియల్స్, టైపింగ్ మాస్టర్, ఆఫీస్ మాన్యువల్స్ &amp; మాక్ టెస్టులు కేవలం
               నేర్చుకోవడానికి మరియు ఆఫీస్ రిఫరెన్స్ కోసమే ఉచితంగా అందిస్తున్నాము.
             </p>
             <p>
@@ -37,7 +37,7 @@ export default function TermsClient() {
           <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
             <p>
               By using <strong>TG Employee Services Hub (tgdesk.in)</strong>, you agree to use the salary calculator,
-              leave applications, IFMIS tutorials, PGDCA course, Typing Master, office manuals, and practice tests
+              leave applications, IFMIS tutorials, Typing Master, office manuals, and practice tests
               purely for educational and office reference purposes.
             </p>
             <p>

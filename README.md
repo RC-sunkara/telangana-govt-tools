@@ -5,15 +5,14 @@ Free, anonymous, bilingual (English & everyday Telangana Telugu) workspace for T
 - **Zero Login / 100% Anonymous:** No sign-in, OTP, Employee ID storage, or payment gateway. All calculations and draft letters run locally in the browser.
 - **No external redirects / calm Soft UI** built with Next.js 16 (App Router, Turbopack), React, TypeScript & Tailwind CSS.
 
-## 7-Tab Portal Structure
+## 6-Tab Portal Structure
 
 1. **Salary Calculator** — Authentic RPS 2020 Master Scale (81 stages), monthly payslip & deductions (CPS 10% / GPF, TSGLI, GIS, EHS, PT, IT TDS), Increment / DA / HRA / PRC comparison, Pensioner View (Age 61, Commutation, ₹16L DCRG, 300-day EL, 75+ Additional Quantum), FY 2025–26 & FY 2026–27 Income Tax calculator + 10 required sections, and Office Utilities.
 2. **Leave Applications** — 13 ready A4 Word (`.docx`) templates (CL, OH, EL, Surrender, Medical, HPL, Maternity, Paternity, CCL, SCL, EOL, Passport NOC, SR Entry) with AO Desk Tips.
 3. **IFMIS Tutorials** — 61 official IFMIS Tutorial Videos (in-page player), 16 simple interactive slide guides, and treasury bill checklists.
-4. **PGDCA Course** — Interactive MS Office Ribbon UI mockups (Explorer, Word, Excel, PowerPoint, Access/SQL, Edge/Outlook), module visuals & `.docx` guide.
-5. **Typing Master** — Daily English & Telugu WPM practice arena (`/typing-master`).
-6. **Departmental Tests & Office Manuals** *(Read-Only)* — 40 DTA Treasury & MCRHRD PDFs (online read-only viewer), 17 TGPSC Departmental Test sheets (With/Without Books filter), and 16 Quick-Study Guides.
-7. **Tests & Assignments** — Auto-rotating 30-question PDF mock tests & 5 practical case assignments.
+4. **Typing Master** — Daily English & Telugu WPM practice arena (`/typing-master`).
+5. **Departmental Tests & Office Manuals** *(Read-Only)* — 40 DTA Treasury & MCRHRD PDFs (online read-only viewer), 17 TGPSC Departmental Test sheets (With/Without Books filter), and 16 Quick-Study Guides.
+6. **Tests & Assignments** — Auto-rotating 30-question PDF mock tests & 5 practical case assignments.
 
 ## Local Development
 

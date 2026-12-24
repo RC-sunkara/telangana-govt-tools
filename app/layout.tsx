@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: '%s | TG Employee Services Hub',
   },
   description:
-    'Simple, free, anonymous Telangana (TG) employee workspace: Salary Calculator, Leave Applications, IFMIS Tutorials (61 videos + 16 slide guides), PGDCA MS Office Course, Typing Master, 40 Office Manuals & TGPSC Departmental Tests.',
+    'Simple, free, anonymous Telangana (TG) employee workspace: Salary Calculator, Leave Applications, IFMIS Tutorials (61 videos + 16 slide guides), Typing Master, 40 Office Manuals & TGPSC Departmental Tests.',
   manifest: '/manifest.json',
 };
 

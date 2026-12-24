@@ -6,7 +6,6 @@ import {
   Building2,
   FileText,
   Presentation,
-  Monitor,
   Keyboard,
   Library,
   BookOpen,
@@ -18,7 +17,6 @@ import { useLanguage } from '@/context/LanguageContext';
 import AdSenseUnit from '@/components/AdSenseUnit';
 import SalaryCalculatorSuite from '@/components/SalaryCalculatorSuite';
 import IfmisTutorialsHub from '@/components/IfmisTutorialsHub';
-import PgdcaCourseHub from '@/components/PgdcaCourseHub';
 import TypingMasterArena from '@/components/TypingMasterArena';
 import SyllabusDownloadsHub from '@/components/SyllabusDownloadsHub';
 import UnifiedPracticeHub from '@/components/UnifiedPracticeHub';
@@ -39,7 +37,6 @@ export type HubTabId =
   | 'tax-office'
   | 'govt-letters'
   | 'ifmis-tutorials'
-  | 'pgdca'
   | 'typing'
   | 'syllabus'
   | 'tests';
@@ -52,10 +49,9 @@ export type HubTabId =
  *  1. Salary Calculator (PRIMARY DEFAULT)
  *  2. Leave Applications
  *  3. IFMIS Tutorials (61 IFMIS Tutorial Videos + 16 slide guides + checklists)
- *  4. PGDCA Course (real MS Office menus + diagrams + .docx)
- *  5. Typing Master
- *  6. Departmental Tests & Office Manuals (40 office manuals + 17 TGPSC departmental tests + 16 study guides)
- *  7. Tests & Assignments (LAST — merged auto-rotating 30-Q PDF Mocks + 5 Cases)
+ *  4. Typing Master
+ *  5. Departmental Tests & Office Manuals (40 office manuals + 17 TGPSC departmental tests + 16 study guides)
+ *  6. Tests & Assignments (LAST — merged auto-rotating 30-Q PDF Mocks + 5 Cases)
  */
 export default function PortalShell() {
   const { lang } = useLanguage();
@@ -66,10 +62,9 @@ export default function PortalShell() {
     { id: 'tax-office', num: '01', labelEn: 'Salary Calculator', labelTe: 'సాలరీ క్యాలిక్యులేటర్', icon: Building2 },
     { id: 'govt-letters', num: '02', labelEn: 'Leave Applications', labelTe: 'సెలవు దరఖాస్తులు', icon: FileText },
     { id: 'ifmis-tutorials', num: '03', labelEn: 'IFMIS Tutorials', labelTe: 'IFMIS ట్యుటోరియల్స్', icon: Presentation },
-    { id: 'pgdca', num: '04', labelEn: 'PGDCA Course', labelTe: 'PGDCA కోర్సు', icon: Monitor },
-    { id: 'typing', num: '05', labelEn: 'Typing Master', labelTe: 'టైపింగ్ మాస్టర్', icon: Keyboard },
-    { id: 'syllabus', num: '06', labelEn: 'Departmental Tests & Office Manuals', labelTe: 'డిపార్ట్‌మెంటల్ టెస్ట్ & ఆఫీస్ మాన్యువల్స్', icon: Library },
-    { id: 'tests', num: '07', labelEn: 'Tests & Assignments', labelTe: 'టెస్ట్ & అసైన్‌మెంట్', icon: BookOpen },
+    { id: 'typing', num: '04', labelEn: 'Typing Master', labelTe: 'టైపింగ్ మాస్టర్', icon: Keyboard },
+    { id: 'syllabus', num: '05', labelEn: 'Departmental Tests & Office Manuals', labelTe: 'డిపార్ట్‌మెంటల్ టెస్ట్ & ఆఫీస్ మాన్యువల్స్', icon: Library },
+    { id: 'tests', num: '06', labelEn: 'Tests & Assignments', labelTe: 'టెస్ట్ & అసైన్‌మెంట్', icon: BookOpen },
   ];
 
   const selectTab = (id: HubTabId) => {
@@ -217,8 +212,6 @@ export default function PortalShell() {
           )}
 
           {activeTab === 'ifmis-tutorials' && <IfmisTutorialsHub />}
-
-          {activeTab === 'pgdca' && <PgdcaCourseHub />}
 
           {activeTab === 'typing' && <TypingMasterArena />}
 

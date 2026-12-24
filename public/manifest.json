@@ -1,7 +1,7 @@
 {
   "name": "TG Employee Services Hub — TG Desk",
   "short_name": "TG Desk",
-  "description": "Free, anonymous, bilingual (EN/TE) Telangana employee hub: Salary Calculator, Leave Applications, IFMIS Tutorials, PGDCA Course, Typing Master, Office Manuals & Departmental Tests.",
+  "description": "Free, anonymous, bilingual (EN/TE) Telangana employee hub: Salary Calculator, Leave Applications, IFMIS Tutorials, Typing Master, Office Manuals & Departmental Tests.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#edf1f6",
