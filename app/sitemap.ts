@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/salary-calculator`, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${BASE_URL}/income-tax-calculator`, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${BASE_URL}/pension-calculator`, changeFrequency: 'monthly', priority: 0.95 },
+    { url: `${BASE_URL}/nehs-guide`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/leave-applications`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/departmental-tests`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/guides`, changeFrequency: 'monthly', priority: 0.9 },

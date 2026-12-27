@@ -12,7 +12,9 @@ export type LetterCategory =
   | 'EXTRAORDINARY_LEAVE'
   | 'PASSPORT_NOC'
   | 'SERVICE_BOOK_ENTRY'
-  | 'JOINING_REPORT';
+  | 'JOINING_REPORT'
+  | 'NEHS_DOUBLE_DEDUCTION_REFUND'
+  | 'NEHS_DDO_DATA_UPDATE';
 
 export interface LetterFieldConfig {
   key: string;
@@ -344,6 +346,59 @@ export const SERVICE_LETTER_TEMPLATES: ServiceLetterTemplate[] = [
     enclosures: [
       'Original Medical Fitness Certificate (mandatory for Medical / Commuted Leave).',
       'Copy of leave sanction proceedings (if already issued).',
+    ],
+  },
+  {
+    id: 'NEHS_DOUBLE_DEDUCTION_REFUND',
+    group: 'other',
+    name: 'NEHS 1.5% Double Deduction Stop & Refund Request',
+    nameTe: 'NEHS 1.5% డబుల్ కట్ నిలిపివేత & రిఫండ్',
+    aoTipEn: 'Under G.O.Ms.No.79 (Dt. 29.06.2026), only ONE 1.5% NEHS deduction applies per household (both spouses employees, employee + pensioner, or dual service + family pension).',
+    aoTipTe: 'G.O.Ms.No.79 ప్రకారం దంపతులిద్దరూ ఉద్యోగులు/పెన్షనర్లు అయినా లేదా ఒకరే సర్వీస్ + ఫ్యామిలీ పెన్షన్ తీసుకుంటున్నా ఒకే 1.5% కట్ ఉండాలి.',
+    subjectLine: 'NEHS – Request to Stop Duplicate 1.5% Contribution Deduction & Refund Excess Amount – Reg.',
+    referenceDefault: 'G.O.Ms.No.79, Finance (TFR) Department, Dt. 29.06.2026.',
+    dynamicFields: [
+      { key: 'overlapCase', label: 'Duplicate Deduction Case', placeholder: 'e.g., Both spouses govt employees / Employee + Pensioner / Dual pension', type: 'text' },
+      { key: 'spouseOrSourceDetails', label: 'Spouse Name / Designation / Other Pension Source', placeholder: 'Name, Post & Office / Treasury', type: 'text' },
+      { key: 'otherIdOrPpo', label: 'Spouse Employee ID / Other PPO No. (Optional)', placeholder: 'Enter only on your printed copy', type: 'text' },
+      { key: 'deductedMonths', label: 'Months Excess Amount Deducted', placeholder: 'e.g., May 2026 to Oct 2026 (6 months)', type: 'text' },
+      { key: 'totalExcessAmount', label: 'Total Excess Amount Claimed (₹)', placeholder: 'e.g., 4134', type: 'number' },
+    ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I am working as / drawing pension as ${emp.designation || '[Designation / Pensioner]'} in ${emp.office || '[Office / Treasury Name]'} (ID / PPO: ${emp.employeeId || '[ID / PPO No.]'}).`,
+      `Under G.O.Ms.No.79, Finance (TFR) Dept., Dt. 29.06.2026, only one 1.5% NEHS monthly contribution is admissible in overlapping cases. My household falls under: ${d.overlapCase || '[Both spouses serving / Employee + Pensioner / Dual Service & Family Pension]'}. Primary deduction is already being effected for ${d.spouseOrSourceDetails || '[Spouse / Other Pension Source]'} (Ref ID / PPO: ${d.otherIdOrPpo || '[ID / PPO]'}).`,
+      `However, 1.5% NEHS deduction was also effected from my pay/pension for ${d.deductedMonths || '[Month(s)]'}, amounting to an excess recovery of ₹${d.totalExcessAmount || '[Amount]'}. I request you to map my record in IFMIS to stop further duplicate deductions and process refund of the excess amount.`,
+    ],
+    enclosures: [
+      'Self-attested payslips / pension slips showing duplicate 1.5% NEHS deductions.',
+      'Spouse employment / pension certificate or second PPO copy.',
+      'Service Register / family particulars extract certified by DDO / STO.',
+    ],
+  },
+  {
+    id: 'NEHS_DDO_DATA_UPDATE',
+    group: 'other',
+    name: 'NEHS Mobile Number / Family Dependent Update (DDO / STO)',
+    nameTe: 'NEHS మొబైల్ నంబర్ / కుటుంబ సభ్యుల అప్‌డేట్ (DDO/STO)',
+    aoTipEn: 'Fixes the common "Contact DDO/STO" message on nehs.telangana.gov.in! Active staff submit to DDO; pensioners submit to STO.',
+    aoTipTe: 'nehs.telangana.gov.in లో "Contact DDO/STO" ఎర్రర్ వస్తే ఈ దరఖాస్తును ఉద్యోగులు DDO కి, పెన్షనర్లు STO కి ఇవ్వండి.',
+    subjectLine: 'NEHS – Request to Update Mobile Number / Dependent Particulars in IFMIS for Health Card – Reg.',
+    referenceDefault: 'NEHS Portal (nehs.telangana.gov.in) & G.O.Ms.No.50, HM&FW, Dt. 16.07.2026.',
+    dynamicFields: [
+      { key: 'updateType', label: 'Update Required', placeholder: 'e.g., Mobile Number / Add Dependent / Delete Dependent / Name-DOB Fix', type: 'text' },
+      { key: 'dependentRelation', label: 'Member Name & Relation (if applicable)', placeholder: 'e.g., Self / Spouse / Child / Parent', type: 'text' },
+      { key: 'oldValue', label: 'Existing / Wrong Entry', placeholder: 'e.g., Old mobile number or spelling', type: 'text' },
+      { key: 'newValue', label: 'Correct Entry to Update', placeholder: 'e.g., Active mobile number or corrected DOB/name', type: 'text' },
+    ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I am working as / drawing pension as ${emp.designation || '[Designation / Pensioner]'} in ${emp.office || '[Office / Treasury Name]'} (ID / PPO: ${emp.employeeId || '[ID / PPO No.]'}).`,
+      `While accessing my digital health card on nehs.telangana.gov.in, I require updating of my IFMIS / Treasury master record for: ${d.updateType || '[Mobile Number / Family Dependent details]'} (Member: ${d.dependentRelation || 'Self'}).`,
+      `Existing entry: ${d.oldValue || '[Old / Missing Entry]'}. Correct entry to be updated: ${d.newValue || '[Correct Entry]'}. Kindly verify and update the record in IFMIS/Treasury so my digital NEHS health card can be downloaded seamlessly.`,
+    ],
+    enclosures: [
+      'Self-attested copy of ID proof (for mobile / name / DOB correction).',
+      'Birth / Marriage / Dependency / Disability certificate (for dependent additions).',
+      'Screenshot showing "Contact DDO/STO" message or current health card (if any).',
     ],
   },
 ];

@@ -135,11 +135,11 @@ export const TG_REQUIRED_IT_SECTIONS: {
   {
     sec: 'Sec 80D',
     regime: 'Old Only',
-    titleEn: 'EHS & Health Insurance',
-    titleTe: 'EHS & హెల్త్ ఇన్సూరెన్స్',
+    titleEn: 'NEHS (1.5%) & Health Insurance',
+    titleTe: 'NEHS (1.5%) & హెల్త్ ఇన్సూరెన్స్',
     limitEn: '₹25,000 (+₹50,000 Sr. Parents)',
-    noteEn: 'Monthly EHS deduction from salary + family/parent health insurance premium.',
-    noteTe: 'జీతం నుండి కట్ అయ్యే EHS మొత్తం & కుటుంబ ఆరోగ్య బీమా ప్రీమియం.',
+    noteEn: 'Monthly 1.5% NEHS deduction (G.O.Ms.No.79) + family/parent health insurance premium.',
+    noteTe: 'జీతం నుండి కట్ అయ్యే 1.5% NEHS మొత్తం (G.O.Ms.No.79) & కుటుంబ ఆరోగ్య బీమా ప్రీమియం.',
   },
   {
     sec: 'Sec 80CCD(1B)',
@@ -186,4 +186,103 @@ export const TG_REQUIRED_IT_SECTIONS: {
     noteEn: 'Always file Form 10E online BEFORE submitting your ITR when claiming arrears.',
     noteTe: 'బకాయిలు వచ్చినప్పుడు ITR వేసే ముందే ఆన్‌లైన్‌లో Form 10E తప్పకుండా వేయండి.',
   },
+];
+
+/**
+ * New Employees Health Scheme (NEHS) — 2026 Statutory Constants
+ * Portal: nehs.telangana.gov.in (Employee Health Care Trust — EHCT)
+ */
+export const NEHS_CONTRIBUTION_RATE = 0.015;
+
+export function calcNehsMonthly(basicPayOrPension: number, exempt = false): number {
+  if (exempt || basicPayOrPension <= 0) return 0;
+  return Math.round(basicPayOrPension * NEHS_CONTRIBUTION_RATE);
+}
+
+export interface NehsRoomSlab {
+  id: 'A' | 'B' | 'C';
+  gradesLabel: string;
+  wardEn: string;
+  wardTe: string;
+  noteEn: string;
+  noteTe: string;
+}
+
+export const NEHS_ROOM_SLABS: NehsRoomSlab[] = [
+  {
+    id: 'A',
+    gradesLabel: 'Pay Grades I – IV',
+    wardEn: 'Semi-Private Ward',
+    wardTe: 'సెమీ-ప్రైవేట్ వార్డ్',
+    noteEn: 'Upgrading to a Private Ward is allowed only if beneficiary pays the room rent differential.',
+    noteTe: 'అధిక కేటగిరీ గది కావాలంటే అదనపు అద్దె తేడాను ఉద్యోగి స్వయంగా చెల్లించాలి.',
+  },
+  {
+    id: 'B',
+    gradesLabel: 'Pay Grades V – XVII',
+    wardEn: 'Semi-Private Ward',
+    wardTe: 'సెమీ-ప్రైవేట్ వార్డ్',
+    noteEn: 'For pensioners, slab depends on the Pay Grade of the post retired from, not basic pension.',
+    noteTe: 'పెన్షనర్లకు బేసిక్ పెన్షన్ కాదు, రిటైర్ అయిన పోస్టు పే గ్రేడ్ ఆధారంగా గది కేటాయిస్తారు.',
+  },
+  {
+    id: 'C',
+    gradesLabel: 'Pay Grades XVIII – XXXII',
+    wardEn: 'Private Ward',
+    wardTe: 'ప్రైవేట్ వార్డ్',
+    noteEn: 'Eligible for single Private Ward in empanelled network hospitals under NEHS packages.',
+    noteTe: 'నెట్‌వర్క్ ఆసుపత్రులలో ప్రైవేట్ వార్డ్ అర్హత ఉంటుంది.',
+  },
+];
+
+export const NEHS_GO_TIMELINE: {
+  go: string;
+  date: string;
+  dept: string;
+  summaryEn: string;
+  summaryTe: string;
+}[] = [
+  {
+    go: 'G.O.Ms.No.186',
+    date: '08.10.2023',
+    dept: 'HM&FW',
+    summaryEn: 'Initial order for establishing the exclusive Employee Health Care Trust (EHCT).',
+    summaryTe: 'ప్రత్యేక Employee Health Care Trust (EHCT) ఏర్పాటుపై ప్రాథమిక ఉత్తర్వు.',
+  },
+  {
+    go: 'G.O.Ms.No.40',
+    date: '17.06.2026',
+    dept: 'HM&FW',
+    summaryEn: 'Reconstituted Board of Trustees for EHCT under the Chief Secretary with employee/pensioner representatives.',
+    summaryTe: 'ప్రధాన కార్యదర్శి అధ్యక్షతన ఉద్యోగ/పెన్షనర్ ప్రతినిధులతో EHCT బోర్డ్ ఆఫ్ ట్రస్టీస్ పునర్వ్యవస్థీకరణ.',
+  },
+  {
+    go: 'G.O.Ms.No.79',
+    date: '29.06.2026',
+    dept: 'Finance (TFR)',
+    summaryEn: 'Mandatory 1.5% monthly deduction from Basic Pay / Basic Pension (eff. May 2026 paid June 2026) with matching Govt grant & single-cut rule.',
+    summaryTe: 'బేసిక్ పే/పెన్షన్‌లో 1.5% నెలవారీ తగ్గింపు (మే 2026 జీతం నుండి), ప్రభుత్వ సమవాటా & ఒకేసారి కట్ నిబంధన.',
+  },
+  {
+    go: 'G.O.Ms.No.50',
+    date: '16.07.2026',
+    dept: 'HM&FW',
+    summaryEn: 'Operational & administrative implementation framework for NEHS cashless services through EHCT.',
+    summaryTe: 'EHCT ద్వారా NEHS క్యాష్‌లెస్ సేవల అమలు & పరిపాలనా మార్గదర్శకాలు.',
+  },
+];
+
+export const NEHS_WELLNESS_CENTRES: string[] = [
+  'Adilabad',
+  'Karimnagar',
+  'Khairatabad',
+  'Khammam',
+  'Kukatpally',
+  'Mahabubnagar',
+  'Nalgonda',
+  'Nizamabad',
+  'Sangareddy',
+  'Siddipet',
+  'Vanasthalipuram',
+  'Warangal',
 ];

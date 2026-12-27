@@ -45,13 +45,13 @@ export const TAX_SAVING_GUIDE: TaxTipItem[] = [
   {
     id: '80d',
     section: 'Sec 80D',
-    titleEN: 'EHS Contribution & Family Health Insurance',
-    titleTE: 'EHS & ఫ్యామిలీ హెల్త్ ఇన్సూరెన్స్',
+    titleEN: 'NEHS (1.5%) Contribution & Family Health Insurance',
+    titleTE: 'NEHS (1.5%) & ఫ్యామిలీ హెల్త్ ఇన్సూరెన్స్',
     limitText: '₹25,000 (+₹50,000 Senior Parents)',
     detailEN:
-      'Monthly EHS deduction from salary qualifies under Sec 80D in Old Regime.',
+      'Monthly 1.5% NEHS deduction from salary (G.O.Ms.No.79, Dt. 29.06.2026 — e.g. ₹8,268/yr on ₹45,960 Basic) qualifies under Sec 80D in Old Regime.',
     detailTE:
-      'పాత విధానంలో జీతం నుండి కట్ అయ్యే EHS మొత్తం 80D కింద చూపించుకోవచ్చు.',
+      'పాత విధానంలో జీతం నుండి కట్ అయ్యే 1.5% NEHS మొత్తం (G.O.Ms.No.79) Sec 80D కింద చూపించుకోవచ్చు.',
   },
 ];
 

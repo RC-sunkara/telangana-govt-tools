@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import Link from 'next/link';
 import {
   Wallet,
   TrendingUp,
@@ -10,6 +11,7 @@ import {
   Printer,
   Download,
   ArrowRight,
+  HeartPulse,
 } from 'lucide-react';
 import {
   TG_MASTER_SCALE_STAGES,
@@ -21,6 +23,7 @@ import {
   stepMasterScale,
   getTgAdditionalPensionPct,
   getTgProfessionTaxMonthly,
+  calcNehsMonthly,
 } from '@/data/tgPayScaleData';
 import IncomeTaxMasterCenter from '@/components/IncomeTaxMasterCenter';
 import OfficeUtilitiesHub from '@/components/OfficeUtilitiesHub';
@@ -53,7 +56,8 @@ export default function SalaryCalculatorSuite({
   const [gpfSub, setGpfSub] = useState(3000);
   const [tsgli, setTsgli] = useState(1000);
   const [gis, setGis] = useState(60);
-  const [ehs, setEhs] = useState(225);
+  const [ehsMode, setEhsMode] = useState<'auto' | 'exempt' | 'manual'>('auto');
+  const [manualEhs, setManualEhs] = useState(689);
   const [itTds, setItTds] = useState(0);
   const [otherDed, setOtherDed] = useState(0);
 
@@ -72,6 +76,7 @@ export default function SalaryCalculatorSuite({
   const [currentAge, setCurrentAge] = useState(61);
   const [commutePct, setCommutePct] = useState(40);
   const [finalElDays, setFinalElDays] = useState(300);
+  const [pensionEhsExempt, setPensionEhsExempt] = useState(false);
 
   const selectedCadre = TG_COMMON_CADRES[cadreIdx] ?? TG_COMMON_CADRES[4];
   const cadreStages = useMemo(
@@ -89,6 +94,13 @@ export default function SalaryCalculatorSuite({
   const ptAmt = getTgProfessionTaxMonthly(grossMonthly);
   const cpsEmpAmt = scheme === 'CPS' ? Math.round((basicPay + daAmt) * 0.1) : 0;
   const cpsGovtMatch = scheme === 'CPS' ? Math.round((basicPay + daAmt) * 0.14) : 0;
+  const ehs =
+    ehsMode === 'auto'
+      ? calcNehsMonthly(basicPay, false)
+      : ehsMode === 'exempt'
+        ? 0
+        : manualEhs;
+  const nehsGovtMatch = ehsMode === 'exempt' ? 0 : calcNehsMonthly(basicPay, false);
   const coreRetireDed = scheme === 'CPS' ? cpsEmpAmt : gpfSub;
   const totalDeductions = coreRetireDed + tsgli + gis + ehs + ptAmt + itTds + otherDed;
   const netPay = Math.max(0, grossMonthly - totalDeductions);
@@ -102,13 +114,15 @@ export default function SalaryCalculatorSuite({
   const afterDaAmt = Math.round((fitmentBasic * newDaPct) / 100);
   const afterHraAmt = Math.round((fitmentBasic * newHraPct) / 100);
   const afterGross = fitmentBasic + afterDaAmt + afterHraAmt + cca + otherAllow;
+  const afterNehs = ehsMode === 'exempt' ? 0 : calcNehsMonthly(fitmentBasic, false);
+  const nehsDelta = ehsMode === 'auto' ? afterNehs - ehs : 0;
   const monthlyGain = afterGross - grossMonthly;
   const arrearGross = Math.max(0, monthlyGain) * arrearMonths;
   const arrearRetireCredit =
     scheme === 'GPF' ? arrearGross : Math.round(arrearGross * 0.1);
   const arrearCash = arrearGross - arrearRetireCredit;
 
-  // --- Pensioner Calculations (TG Revised Pension Rules 1980 + RPS 2020) ---
+  // --- Pensioner Calculations (TG Revised Pension Rules 1980 + RPS 2020 + NEHS 1.5%) ---
   const effService = Math.min(33, Math.max(10, serviceYears));
   const rawPension = Math.round((lastBasic * 0.5 * effService) / 33);
   const basicPension = Math.max(9500, rawPension);
@@ -118,7 +132,9 @@ export default function SalaryCalculatorSuite({
   const drOnPension = Math.round((basicPension * drPct) / 100);
   const addQuantumPct = getTgAdditionalPensionPct(currentAge);
   const addQuantumAmt = Math.round(((basicPension + drOnPension) * addQuantumPct) / 100);
-  const monthlyPensionInHand = Math.max(0, basicPension - commutedPart + drOnPension + addQuantumAmt);
+  const pensionNehsDed = calcNehsMonthly(basicPension, pensionEhsExempt);
+  const monthlyPensionBeforeNehs = Math.max(0, basicPension - commutedPart + drOnPension + addQuantumAmt);
+  const monthlyPensionInHand = Math.max(0, monthlyPensionBeforeNehs - pensionNehsDed);
   const dcrgRaw = Math.round(((lastBasic + Math.round((lastBasic * drPct) / 100)) * Math.min(33, serviceYears) * 0.5));
   const dcrgPayable = Math.min(1600000, dcrgRaw);
   const safeElDays = Math.min(300, Math.max(0, finalElDays));
@@ -141,12 +157,13 @@ export default function SalaryCalculatorSuite({
       [scheme === 'CPS' ? 'CPS Employee (10% Basic+DA)' : 'GPF Subscription', coreRetireDed],
       ['TSGLI', tsgli],
       ['GIS', gis],
-      ['EHS', ehs],
+      [ehsMode === 'auto' ? 'NEHS (1.5% Basic — G.O.Ms.No.79)' : ehsMode === 'exempt' ? 'NEHS (Exempt — Single-Cut Rule)' : 'NEHS / EHS (Manual)', ehs],
       ['Profession Tax (PT)', ptAmt],
       ['Income Tax TDS', itTds],
       ['Loans / Other Recoveries', otherDed],
       ['Total Deductions', totalDeductions],
       ['Net Take-Home Pay', netPay],
+      ...(nehsGovtMatch > 0 ? [['Govt 1.5% NEHS Match (Info Only)', nehsGovtMatch]] : []),
       ...(scheme === 'CPS' ? [['Govt 14% CPS Match (Info Only)', cpsGovtMatch]] : []),
     ];
     const csv = rows.map((r) => r.join(',')).join('\n');
@@ -381,15 +398,48 @@ export default function SalaryCalculatorSuite({
                   />
                 </label>
 
-                <label className="block">
-                  <span className="font-bold text-slate-700">EHS (₹)</span>
+                <div className="block col-span-2 sm:col-span-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
+                    <span className="font-bold text-slate-700">
+                      {lang === 'te' ? 'NEHS (బేసిక్‌లో 1.5%)' : 'NEHS (1.5% Basic • G.O.79)'}
+                    </span>
+                    <div className="inline-flex rounded-lg bg-slate-200/70 p-0.5 text-[10px] font-bold">
+                      {([
+                        { id: 'auto', en: 'Auto 1.5%', te: 'ఆటో 1.5%' },
+                        { id: 'exempt', en: 'Exempt ₹0', te: 'మినహాయింపు' },
+                        { id: 'manual', en: 'Manual', te: 'మాన్యువల్' },
+                      ] as const).map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setEhsMode(m.id)}
+                          className={`rounded-md px-1.5 py-0.5 cursor-pointer transition ${
+                            ehsMode === m.id ? 'bg-slate-900 text-white' : 'text-slate-600'
+                          }`}
+                        >
+                          {lang === 'te' ? m.te : m.en}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                   <input
                     type="number"
+                    disabled={ehsMode !== 'manual'}
                     value={ehs}
-                    onChange={(e) => setEhs(Math.max(0, Number(e.target.value) || 0))}
-                    className="neu-inset mt-1 w-full rounded-xl px-3 py-2 min-h-[40px] text-sm"
+                    onChange={(e) => setManualEhs(Math.max(0, Number(e.target.value) || 0))}
+                    className={`neu-inset mt-1 w-full rounded-xl px-3 py-2 min-h-[40px] text-sm font-bold ${
+                      ehsMode !== 'manual' ? 'opacity-80 text-slate-700' : ''
+                    }`}
                   />
-                </label>
+                  <p className="mt-1 text-[10px] text-slate-500">
+                    {lang === 'te'
+                      ? 'దంపతులిద్దరూ ఉద్యోగులు/పెన్షనర్లు అయితే ఒకరికే కట్ అవుతుంది.'
+                      : 'Single-cut rule: Exempt if spouse/other pension already pays 1.5%.'}{' '}
+                    <Link href="/nehs-guide" className="font-bold text-emerald-700 underline underline-offset-2">
+                      {lang === 'te' ? 'NEHS గైడ్' : 'NEHS Guide'}
+                    </Link>
+                  </p>
+                </div>
 
                 <label className="block">
                   <span className="font-bold text-slate-700">IT TDS (₹)</span>
@@ -440,7 +490,10 @@ export default function SalaryCalculatorSuite({
               <div className="flex justify-between text-rose-700 pt-1">
                 <span>{scheme === 'CPS' ? 'CPS 10%' : 'GPF'}</span><span>−{fmtRs(coreRetireDed)}</span>
               </div>
-              <div className="flex justify-between text-rose-700"><span>TSGLI + GIS + EHS</span><span>−{fmtRs(tsgli + gis + ehs)}</span></div>
+              <div className="flex justify-between text-rose-700">
+                <span>{`TSGLI + GIS + NEHS${ehsMode === 'auto' ? ' (1.5%)' : ehsMode === 'exempt' ? ' (Exempt)' : ''}`}</span>
+                <span>−{fmtRs(tsgli + gis + ehs)}</span>
+              </div>
               <div className="flex justify-between text-rose-700"><span>Profession Tax (PT)</span><span>−{fmtRs(ptAmt)}</span></div>
               {(itTds + otherDed) > 0 && (
                 <div className="flex justify-between text-rose-700"><span>IT TDS + Loans</span><span>−{fmtRs(itTds + otherDed)}</span></div>
@@ -448,8 +501,13 @@ export default function SalaryCalculatorSuite({
               <div className="flex justify-between border-t border-slate-300 pt-1.5 font-extrabold text-slate-900">
                 <span>Total Deductions</span><span>−{fmtRs(totalDeductions)}</span>
               </div>
+              {nehsGovtMatch > 0 && (
+                <p className="pt-1 text-[11px] text-sky-800 font-semibold">
+                  + Govt 1.5% NEHS Match: {fmtRs(nehsGovtMatch)}/mo ({fmtRs(ehs * 12)}/yr u/s 80D Old)
+                </p>
+              )}
               {scheme === 'CPS' && (
-                <p className="pt-1 text-[11px] text-emerald-800 font-semibold">
+                <p className="text-[11px] text-emerald-800 font-semibold">
                   + Govt 14% CPS Employer Match: {fmtRs(cpsGovtMatch)}/mo (extra u/s 80CCD(2))
                 </p>
               )}
@@ -562,6 +620,11 @@ export default function SalaryCalculatorSuite({
               <span className="text-xs font-bold text-slate-600">
                 {fmtRs(monthlyGain * 12)} / {lang === 'te' ? 'ఏడాదికి' : 'year'}
               </span>
+              {ehsMode === 'auto' && nehsDelta !== 0 && (
+                <span className="text-[11px] font-semibold text-sky-800">
+                  NEHS (1.5%): {nehsDelta > 0 ? `+${fmtRs(nehsDelta)}` : fmtRs(nehsDelta)}/mo
+                </span>
+              )}
             </div>
 
             <div className="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 space-y-1">
@@ -637,6 +700,29 @@ export default function SalaryCalculatorSuite({
             </label>
           </div>
 
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl neu-inset-sm px-4 py-2.5 text-xs">
+            <label className="inline-flex items-center gap-2 font-bold text-slate-800 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={pensionEhsExempt}
+                onChange={(e) => setPensionEhsExempt(e.target.checked)}
+                className="h-4 w-4 accent-emerald-600 cursor-pointer"
+              />
+              <span>
+                {lang === 'te'
+                  ? 'NEHS 1.5% మినహాయింపు (దంపతులు / డ్యూయల్ పెన్షన్ సింగిల్-కట్)'
+                  : 'Exempt 1.5% NEHS (Spouse / Dual Pension Single-Cut Rule)'}
+              </span>
+            </label>
+            <Link
+              href="/nehs-guide"
+              className="inline-flex items-center gap-1 font-extrabold text-emerald-700 hover:text-emerald-900"
+            >
+              <HeartPulse className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{lang === 'te' ? 'NEHS గైడ్ & రూమ్ అర్హత' : 'NEHS Guide & Room Eligibility'}</span>
+            </Link>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="bg-slate-900 text-white rounded-2xl p-4">
               <p className="text-[11px] font-bold text-emerald-300">Monthly Pension In-Hand</p>
@@ -644,6 +730,7 @@ export default function SalaryCalculatorSuite({
               <p className="text-[11px] text-slate-300">
                 Basic {fmtRs(basicPension)} − Comm {fmtRs(commutedPart)} + DR {fmtRs(drOnPension)}
                 {addQuantumPct > 0 ? ` + ${addQuantumPct}% Age` : ''}
+                {pensionNehsDed > 0 ? ` − NEHS ${fmtRs(pensionNehsDed)}` : ' (NEHS Exempt)'}
               </p>
             </div>
             <div className="neu-inset-sm rounded-2xl p-4">
@@ -683,6 +770,12 @@ export default function SalaryCalculatorSuite({
               </p>
             </div>
           </div>
+
+          <p className="text-[11px] text-slate-500 leading-relaxed">
+            {lang === 'te'
+              ? 'గమనిక: NEHS కింద ఆసుపత్రి గది అర్హత (Semi-Private / Private) బేసిక్ పెన్షన్ మీద కాకుండా రిటైర్ అయిన పోస్టు పే గ్రేడ్ ఆధారంగా నిర్ధారిస్తారు.'
+              : 'NEHS Hospital Room Note: Ward eligibility (Semi-Private vs Private) is based on the Pay Grade of the post retired from, not basic pension drawn. Single-cut exemption applies if drawing both service & family pension or if spouse already contributes.'}
+          </p>
         </div>
       )}
 

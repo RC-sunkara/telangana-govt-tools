@@ -31,14 +31,16 @@ const LEAVE_RULES_ROWS = [
   ['Child Care Leave (CCL)', '180 days in service', 'Subject to TG eligibility & sanction rules; up to child age 18.'],
   ['Special Casual Leave (SCL)', 'As per event', 'Family planning, blood donation, sports, elections, etc.'],
   ['Extraordinary Leave (EOL)', 'Loss of pay', 'When no other leave stands at credit; verify increment effect.'],
+  ['NEHS Double-Cut Refund', 'G.O.Ms.No.79', 'Stop duplicate 1.5% NEHS cut & claim IFMIS refund (both spouses / dual pension).'],
+  ['NEHS DDO / STO Update', 'Health Card Fix', 'Update mobile or dependent details in IFMIS to clear "Contact DDO/STO".'],
 ];
 
 const LEAVE_FAQS: FaqItem[] = [
   {
     qEn: 'Which leave applications are included here?',
     qTe: 'ఇక్కడ ఏయే సెలవు దరఖాస్తులు అందుబాటులో ఉన్నాయి?',
-    aEn: '14 ready A4 Word (.docx) formats: Casual Leave (CL), Optional Holiday (OH), Earned Leave (EL), Surrender of EL (15/30 days), Medical / Commuted Leave, HPL, Joining Report, Maternity (180d), Paternity (15d), CCL, SCL, EOL, Passport NOC & SR Entry request.',
-    aTe: '14 A4 Word (.docx) ఫార్మాట్లు: CL, OH, EL, EL సరెండర్, మెడికల్ లీవ్, HPL, జాయినింగ్ రిపోర్ట్, మెటర్నిటీ (180 రోజులు), పెటర్నిటీ (15 రోజులు), CCL, SCL, EOL, పాస్‌పోర్ట్ NOC & SR ఎంట్రీ.',
+    aEn: '16 ready A4 Word (.docx) formats: Casual Leave (CL), Optional Holiday (OH), Earned Leave (EL), Surrender of EL (15/30 days), Medical / Commuted Leave, HPL, Joining Report, Maternity (180d), Paternity (15d), CCL, SCL, EOL, Passport NOC, SR Entry, NEHS Double-Deduction Refund & NEHS DDO/STO Data Update.',
+    aTe: '16 A4 Word (.docx) ఫార్మాట్లు: CL, OH, EL, EL సరెండర్, మెడికల్ లీవ్, HPL, జాయినింగ్ రిపోర్ట్, మెటర్నిటీ, పెటర్నిటీ, CCL, SCL, EOL, పాస్‌పోర్ట్ NOC, SR ఎంట్రీ, NEHS డబుల్ కట్ రిఫండ్ & NEHS DDO/STO అప్‌డేట్.',
   },
   {
     qEn: 'What documents are needed for Medical / Commuted Leave?',
@@ -70,13 +72,13 @@ export default function LeaveSeoClient() {
       <div>
         <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
           {lang === 'te'
-            ? 'సెలవు దరఖాస్తుల ఫార్మాట్లు (14 A4 Word .docx)'
-            : 'TG Govt Leave Applications — 14 Ready A4 Word (.docx) Formats'}
+            ? 'సెలవు & NEHS దరఖాస్తుల ఫార్మాట్లు (16 A4 Word .docx)'
+            : 'TG Govt Leave & NEHS Letters — 16 Ready A4 Word (.docx) Formats'}
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 mt-1">
           {lang === 'te'
-            ? 'CL, OH, EL, సరెండర్, మెడికల్, HPL, జాయినింగ్ రిపోర్ట్, మెటర్నిటీ, పెటర్నిటీ, CCL, SCL & EOL — AO రూల్ సూచనలతో ఉచిత .docx.'
-            : 'Casual Leave, Optional Holiday, EL, Surrender, Medical, HPL, Joining Report, Maternity, Paternity, CCL, SCL, EOL & NOC formats with AO desk tips.'}
+            ? 'CL, OH, EL, సరెండర్, మెడికల్, HPL, జాయినింగ్ రిపోర్ట్, మెటర్నిటీ, పెటర్నిటీ, CCL, SCL, EOL, NEHS రిఫండ్ & DDO/STO అప్‌డేట్.'
+            : 'Casual Leave, Optional Holiday, EL, Surrender, Medical, HPL, Joining Report, Maternity, Paternity, CCL, SCL, EOL, NOC & NEHS refund/update formats.'}
         </p>
       </div>
       <div className="neu-raised rounded-3xl p-5 sm:p-6">

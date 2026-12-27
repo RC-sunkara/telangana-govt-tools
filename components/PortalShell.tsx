@@ -9,6 +9,7 @@ import {
   Keyboard,
   Library,
   BookOpen,
+  HeartPulse,
   ShieldCheck,
   Menu,
   X,
@@ -20,6 +21,7 @@ import IfmisTutorialsHub from '@/components/IfmisTutorialsHub';
 import TypingMasterArena from '@/components/TypingMasterArena';
 import SyllabusDownloadsHub from '@/components/SyllabusDownloadsHub';
 import UnifiedPracticeHub from '@/components/UnifiedPracticeHub';
+import NehsGuideClient from '@/components/seo/NehsGuideClient';
 
 const ServiceLetterGenerator = dynamic(
   () => import('@/components/ServiceLetterGenerator'),
@@ -39,7 +41,8 @@ export type HubTabId =
   | 'ifmis-tutorials'
   | 'typing'
   | 'syllabus'
-  | 'tests';
+  | 'tests'
+  | 'nehs-guide';
 
 /**
  * Single Unified App Shell — ZERO duplicate menus, ZERO Hero splash,
@@ -51,7 +54,8 @@ export type HubTabId =
  *  3. IFMIS Tutorials (61 IFMIS Tutorial Videos + 16 slide guides + checklists)
  *  4. Typing Master
  *  5. Departmental Tests & Office Manuals (40 office manuals + 17 TGPSC departmental tests + 16 study guides)
- *  6. Tests & Assignments (LAST — merged auto-rotating 30-Q PDF Mocks + 5 Cases)
+ *  6. Tests & Assignments (merged auto-rotating 30-Q PDF Mocks + 5 Cases)
+ *  7. NEHS Health Guide (2026 1.5% contribution, room slabs, health card & double-cut refund guide)
  */
 export default function PortalShell() {
   const { lang } = useLanguage();
@@ -65,6 +69,7 @@ export default function PortalShell() {
     { id: 'typing', num: '04', labelEn: 'Typing Master', labelTe: 'టైపింగ్ మాస్టర్', icon: Keyboard },
     { id: 'syllabus', num: '05', labelEn: 'Departmental Tests & Office Manuals', labelTe: 'డిపార్ట్‌మెంటల్ టెస్ట్ & ఆఫీస్ మాన్యువల్స్', icon: Library },
     { id: 'tests', num: '06', labelEn: 'Tests & Assignments', labelTe: 'టెస్ట్ & అసైన్‌మెంట్', icon: BookOpen },
+    { id: 'nehs-guide', num: '07', labelEn: 'NEHS Health Guide', labelTe: 'NEHS హెల్త్ గైడ్', icon: HeartPulse },
   ];
 
   const selectTab = (id: HubTabId) => {
@@ -201,8 +206,8 @@ export default function PortalShell() {
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-600">
                   {lang === 'te'
-                    ? 'CL, OH, EL, సరెండర్, మెడికల్, HPL, మెటర్నిటీ, పెటర్నిటీ, CCL, SCL & EOL — ఉచితంగా A4 Word (.docx) డౌన్‌లోడ్.'
-                    : 'CL, Optional Holiday, EL, Surrender, Medical, HPL, Maternity, Paternity, CCL, SCL & EOL — instant A4 Word (.docx).'}
+                    ? 'CL, OH, EL, సరెండర్, మెడికల్, HPL, జాయినింగ్ రిపోర్ట్, మెటర్నిటీ, పెటర్నిటీ, CCL, SCL, EOL & NEHS రిఫండ్/అప్‌డేట్ — A4 Word (.docx).'
+                    : 'CL, Optional Holiday, EL, Surrender, Medical, HPL, Joining Report, Maternity, Paternity, CCL, SCL, EOL & NEHS refund/update — instant A4 Word (.docx).'}
                 </p>
               </div>
               <div className="neu-raised rounded-3xl p-5 sm:p-6">
@@ -218,6 +223,8 @@ export default function PortalShell() {
           {activeTab === 'syllabus' && <SyllabusDownloadsHub />}
 
           {activeTab === 'tests' && <UnifiedPracticeHub />}
+
+          {activeTab === 'nehs-guide' && <NehsGuideClient embedded />}
 
           {/* Balanced Slim Bottom Ads */}
           <AdSenseUnit slotId="workspace-mid-ad" format="in-feed" />

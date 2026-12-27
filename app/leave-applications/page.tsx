@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import LeaveSeoClient from '@/components/seo/LeaveSeoClient';
 
 export const metadata: Metadata = {
-  title: 'TG Govt Leave Applications (CL, EL, Medical, HPL, Maternity, CCL .docx)',
+  title: 'TG Govt Leave & NEHS Applications (16 Formats — CL, EL, Medical, Refund .docx)',
   description:
-    '14 ready A4 Word (.docx) leave application templates for Telangana govt staff: Casual Leave, Optional Holiday, EL, Surrender, Medical, HPL, Joining Report, Maternity, Paternity, CCL, SCL, EOL & NOC.',
+    '16 ready A4 Word (.docx) templates for Telangana govt staff: CL, OH, EL, Surrender, Medical, HPL, Joining Report, Maternity, Paternity, CCL, SCL, EOL, NOC, NEHS Double-Cut Refund & DDO/STO Data Update.',
   alternates: { canonical: '/leave-applications' },
 };
 

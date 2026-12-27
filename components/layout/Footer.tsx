@@ -14,6 +14,7 @@ export default function Footer() {
             { path: '/salary-calculator', en: 'Salary Calculator', te: 'సాలరీ క్యాలిక్యులేటర్' },
             { path: '/income-tax-calculator', en: 'Income Tax', te: 'ఆదాయపు పన్ను' },
             { path: '/pension-calculator', en: 'Pension', te: 'పెన్షన్' },
+            { path: '/nehs-guide', en: 'NEHS Health Guide', te: 'NEHS హెల్త్ గైడ్' },
             { path: '/leave-applications', en: 'Leave Formats', te: 'సెలవు దరఖాస్తులు' },
             { path: '/departmental-tests', en: 'Dept Tests & Manuals', te: 'డిపార్ట్‌మెంటల్ టెస్ట్' },
             { path: '/guides', en: 'IFMIS Guides', te: 'IFMIS గైడ్‌లు' },

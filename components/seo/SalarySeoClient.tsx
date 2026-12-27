@@ -27,6 +27,12 @@ const SALARY_FAQS: FaqItem[] = [
     aTe: 'గ్రాస్ జీతం ₹15,000 వరకు ₹0; ₹15,001–₹20,000 కి ₹150; ₹20,000 పైన నెలకు ₹200 (ఏడాదికి ₹2,400) కట్ అవుతుంది.',
   },
   {
+    qEn: 'How much EHS / NEHS is deducted monthly in Telangana?',
+    qTe: 'తెలంగాణలో నెలవారీ EHS / NEHS ఎంత కట్ అవుతుంది?',
+    aEn: 'Under G.O.Ms.No.79 (Fin TFR, Dt. 29.06.2026), 1.5% of Basic Pay (employees) or 1.5% of Basic Pension (pensioners) is deducted monthly, effective May 2026 salary (paid June 2026), matched equally by the State Govt. Only one deduction applies if both spouses serve/draw pension.',
+    aTe: 'G.O.Ms.No.79 (Dt. 29.06.2026) ప్రకారం మే 2026 జీతం నుండి బేసిక్ పే / పెన్షన్‌లో 1.5% కట్ అవుతుంది (ప్రభుత్వం కూడా 1.5% జమ చేస్తుంది). దంపతులిద్దరూ ఉద్యోగులు/పెన్షనర్లు అయితే ఒకరికే కట్ అవుతుంది.',
+  },
+  {
     qEn: 'Is my pay data stored on this website?',
     qTe: 'నా జీతం వివరాలు ఈ వెబ్‌సైట్‌లో సేవ్ అవుతాయా?',
     aEn: 'No. Every calculation runs strictly inside your browser memory with zero login, zero Employee ID tracking, and zero server uploads.',
@@ -99,8 +105,9 @@ export default function SalarySeoClient({ initialTab = 'payslip' }: { initialTab
                   <tr><td className="py-2 pr-4 font-semibold">Basic Pension</td><td className="py-2 pr-4">50% × ₹72,850</td><td className="py-2 text-right font-bold">₹36,425 / mo</td></tr>
                   <tr><td className="py-2 pr-4 font-semibold">DR (40.04%)</td><td className="py-2 pr-4">40.04% × ₹36,425</td><td className="py-2 text-right font-bold">₹14,585 / mo</td></tr>
                   <tr><td className="py-2 pr-4 font-semibold">40% Commuted Part</td><td className="py-2 pr-4">40% × ₹36,425 (15 yrs)</td><td className="py-2 text-right font-bold">−₹14,570 / mo</td></tr>
+                  <tr><td className="py-2 pr-4 font-semibold">NEHS Contribution (1.5%)</td><td className="py-2 pr-4">1.5% × ₹36,425 (G.O.Ms.No.79)</td><td className="py-2 text-right font-bold text-rose-700">−₹546 / mo</td></tr>
                   <tr><td className="py-2 pr-4 font-semibold">Commutation Lump Sum</td><td className="py-2 pr-4">₹14,570 × 12 × 8.093</td><td className="py-2 text-right font-bold text-emerald-800">₹14,14,980</td></tr>
-                  <tr><td className="py-2 pr-4 font-semibold">Net Monthly Pension</td><td className="py-2 pr-4">Basic − Comm + DR</td><td className="py-2 text-right font-extrabold text-slate-900">₹36,440 / mo</td></tr>
+                  <tr><td className="py-2 pr-4 font-semibold">Net Monthly Pension</td><td className="py-2 pr-4">Basic − Comm + DR − NEHS</td><td className="py-2 text-right font-extrabold text-slate-900">₹35,894 / mo</td></tr>
                   <tr><td className="py-2 pr-4 font-semibold">Retirement Gratuity (DCRG)</td><td className="py-2 pr-4">Capped at ₹16,00,000</td><td className="py-2 text-right font-bold text-emerald-800">₹16,00,000</td></tr>
                   <tr><td className="py-2 pr-4 font-semibold">Ordinary Family Pension</td><td className="py-2 pr-4">30% × ₹72,850 + DR</td><td className="py-2 text-right font-bold">₹30,606 / mo</td></tr>
                 </tbody>
@@ -140,9 +147,9 @@ export default function SalarySeoClient({ initialTab = 'payslip' }: { initialTab
                     <tr><td className="py-2 pr-4 font-semibold">House Rent Allowance (HRA)</td><td className="py-2 pr-4">17% of Basic</td><td className="py-2 text-right font-bold">₹7,813</td></tr>
                     <tr className="bg-emerald-50/60"><td className="py-2 pr-4 font-extrabold text-emerald-900">Gross Monthly Pay</td><td className="py-2 pr-4">Basic + DA + HRA</td><td className="py-2 text-right font-extrabold text-emerald-900">₹72,175</td></tr>
                     <tr><td className="py-2 pr-4 font-semibold">CPS Employee Share</td><td className="py-2 pr-4">10% of (Basic + DA)</td><td className="py-2 text-right text-rose-700">−₹6,436</td></tr>
-                    <tr><td className="py-2 pr-4 font-semibold">TSGLI + GIS + EHS</td><td className="py-2 pr-4">Sample standard slabs</td><td className="py-2 text-right text-rose-700">−₹1,285</td></tr>
+                    <tr><td className="py-2 pr-4 font-semibold">TSGLI + GIS + NEHS (1.5%)</td><td className="py-2 pr-4">₹1,000 + ₹60 + ₹689 (G.O.Ms.No.79)</td><td className="py-2 text-right text-rose-700">−₹1,749</td></tr>
                     <tr><td className="py-2 pr-4 font-semibold">Profession Tax (PT)</td><td className="py-2 pr-4">Gross &gt; ₹20,000</td><td className="py-2 text-right text-rose-700">−₹200</td></tr>
-                    <tr className="bg-slate-900/5"><td className="py-2 pr-4 font-extrabold text-slate-900">Estimated Net Take-Home</td><td className="py-2 pr-4">Before IT TDS / Loans</td><td className="py-2 text-right font-extrabold text-slate-900">₹64,254</td></tr>
+                    <tr className="bg-slate-900/5"><td className="py-2 pr-4 font-extrabold text-slate-900">Estimated Net Take-Home</td><td className="py-2 pr-4">Before IT TDS / Loans</td><td className="py-2 text-right font-extrabold text-slate-900">₹63,790</td></tr>
                   </tbody>
                 </table>
               </div>
