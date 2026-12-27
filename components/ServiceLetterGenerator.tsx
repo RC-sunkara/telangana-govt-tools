@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo, useSyncExternalStore } from 'react';
-import { Lightbulb, ShieldCheck } from 'lucide-react';
+import { Lightbulb, ShieldCheck, Copy, Check, Printer, RotateCcw } from 'lucide-react';
 import {
   SERVICE_LETTER_TEMPLATES,
   LetterCategory,
@@ -48,6 +48,7 @@ export default function ServiceLetterGenerator({
     date: '',
   });
   const [dynamicData, setDynamicData] = useState<Record<string, string>>({});
+  const [copiedLetter, setCopiedLetter] = useState(false);
 
   const visibleTemplates = useMemo(
     () => SERVICE_LETTER_TEMPLATES.filter((t) => t.group === group),
@@ -160,62 +161,85 @@ export default function ServiceLetterGenerator({
 
       {/* Employee & Office Details */}
       <div className="pt-3 border-t border-slate-300/60 space-y-2.5">
-        <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-          {lang === 'te' ? 'మీ వివరాలు (ఐచ్ఛికం)' : 'Your Details (Optional — Local Only)'}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            {lang === 'te' ? 'మీ వివరాలు (ఐచ్ఛికం — స్థానికంగా మాత్రమే)' : 'Your Details (Optional — Local Only)'}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setDynamicData({});
+              setEmp({
+                name: '',
+                designation: '',
+                office: '',
+                employeeId: '',
+                headOfOfficeTitle: 'The Head of Office / DDO,',
+                throughProperChannel: '',
+                place: '',
+                date: '',
+              });
+              setDateEdited(false);
+            }}
+            className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-slate-900 cursor-pointer"
+          >
+            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+            <span>{lang === 'te' ? 'ఫారమ్ క్లియర్ చేయండి' : 'Clear Form'}</span>
+          </button>
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <input
             type="text"
-            placeholder="Full Name"
+            placeholder={lang === 'te' ? 'పూర్తి పేరు' : 'Full Name'}
             value={emp.name}
             onChange={(e) => setEmp({ ...emp, name: e.target.value })}
             className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
           />
           <input
             type="text"
-            placeholder="Designation"
+            placeholder={lang === 'te' ? 'హోదా (Designation)' : 'Designation'}
             value={emp.designation}
             onChange={(e) => setEmp({ ...emp, designation: e.target.value })}
             className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
           />
           <input
             type="text"
-            placeholder="Office / School / Dept"
+            placeholder={lang === 'te' ? 'ఆఫీస్ / పాఠశాల / శాఖ' : 'Office / School / Dept'}
             value={emp.office}
             onChange={(e) => setEmp({ ...emp, office: e.target.value })}
             className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
           />
           <input
             type="text"
-            placeholder="Employee ID (optional)"
+            placeholder={lang === 'te' ? 'ఎంప్లాయీ ID (ఐచ్ఛికం)' : 'Employee ID (optional)'}
             value={emp.employeeId}
             onChange={(e) => setEmp({ ...emp, employeeId: e.target.value })}
             className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
           />
           <input
             type="text"
-            placeholder="To (e.g., The Principal / DEO)"
+            placeholder={lang === 'te' ? 'ఎవరికి (ఉదా: ప్రిన్సిపాల్ / DEO)' : 'To (e.g., The Principal / DEO)'}
             value={emp.headOfOfficeTitle}
             onChange={(e) => setEmp({ ...emp, headOfOfficeTitle: e.target.value })}
             className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
           />
           <input
             type="text"
-            placeholder="Through Proper Channel (opt.)"
+            placeholder={lang === 'te' ? 'సరైన ఛానెల్ ద్వారా (ఐచ్ఛికం)' : 'Through Proper Channel (opt.)'}
             value={emp.throughProperChannel || ''}
             onChange={(e) => setEmp({ ...emp, throughProperChannel: e.target.value })}
             className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
           />
           <input
             type="text"
-            placeholder="Place (e.g., Warangal)"
+            placeholder={lang === 'te' ? 'స్థలం (ఉదా: వరంగల్)' : 'Place (e.g., Warangal)'}
             value={emp.place}
             onChange={(e) => setEmp({ ...emp, place: e.target.value })}
             className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
           />
           <input
             type="text"
-            placeholder="Date (DD-MM-YYYY)"
+            placeholder={lang === 'te' ? 'తేదీ (DD-MM-YYYY)' : 'Date (DD-MM-YYYY)'}
             value={resolvedEmp.date}
             onChange={(e) => {
               setDateEdited(true);
@@ -226,8 +250,8 @@ export default function ServiceLetterGenerator({
         </div>
       </div>
 
-      {/* Crisp Readable A4 Live Preview (No blur!) */}
-      <div className="bg-white border border-slate-300 rounded-2xl p-5 sm:p-6 shadow-sm text-xs sm:text-sm text-slate-800 space-y-2.5 font-serif">
+      {/* Crisp Readable A4 Live Preview (Standard Official English — Prints A4 Only!) */}
+      <div className="print-only-area bg-white border border-slate-300 rounded-2xl p-5 sm:p-6 shadow-sm text-xs sm:text-sm text-slate-800 space-y-2.5 font-serif">
         <div className="text-right">
           <p>Place: {emp.place || '_________'}</p>
           <p>Date: {resolvedEmp.date}</p>
@@ -261,6 +285,51 @@ export default function ServiceLetterGenerator({
         <div className="pt-2 text-xs text-slate-600">
           <strong>Enclosures:</strong> {activeTemplate.enclosures.join(' • ')}
         </div>
+      </div>
+
+      <div className="no-print flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={async () => {
+            const plain = [
+              `Place: ${emp.place || '_________'}`,
+              `Date: ${resolvedEmp.date}`,
+              '',
+              `From:`,
+              `${emp.name || '[Your Name]'}, ${emp.designation || '[Designation]'}`,
+              `${emp.office || '[Office Name]'}`,
+              '',
+              `To:`,
+              `${emp.headOfOfficeTitle}`,
+              `${emp.office || '[Office Name]'}`,
+              ...(emp.throughProperChannel ? ['', `Through Proper Channel: ${emp.throughProperChannel}`] : []),
+              '',
+              `Sir / Madam,`,
+              `Sub: ${resolvedSubject}`,
+              '',
+              ...previewParagraphs,
+              '',
+              `Enclosures: ${activeTemplate.enclosures.join(' • ')}`,
+            ].join('\n');
+            try {
+              await navigator.clipboard.writeText(plain);
+              setCopiedLetter(true);
+              setTimeout(() => setCopiedLetter(false), 2000);
+            } catch {}
+          }}
+          className="neu-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 min-h-[42px] text-xs font-bold text-emerald-800 cursor-pointer"
+        >
+          {copiedLetter ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+          <span>{copiedLetter ? (lang === 'te' ? 'కాపీ అయింది!' : 'Copied!') : (lang === 'te' ? 'టెక్స్ట్ కాపీ' : 'Copy Text')}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="neu-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 min-h-[42px] text-xs font-bold text-slate-800 cursor-pointer"
+        >
+          <Printer className="h-4 w-4" aria-hidden="true" />
+          <span>{lang === 'te' ? 'A4 ప్రింట్' : 'Print A4'}</span>
+        </button>
       </div>
 
       <DocxExportButton

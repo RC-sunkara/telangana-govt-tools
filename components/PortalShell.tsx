@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import {
   Building2,
@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Menu,
   X,
+  ArrowUp,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import AdSenseUnit from '@/components/AdSenseUnit';
@@ -22,6 +23,7 @@ import TypingMasterArena from '@/components/TypingMasterArena';
 import SyllabusDownloadsHub from '@/components/SyllabusDownloadsHub';
 import UnifiedPracticeHub from '@/components/UnifiedPracticeHub';
 import NehsGuideClient from '@/components/seo/NehsGuideClient';
+import QuickJumpSearch from '@/components/QuickJumpSearch';
 
 const ServiceLetterGenerator = dynamic(
   () => import('@/components/ServiceLetterGenerator'),
@@ -57,10 +59,39 @@ export type HubTabId =
  *  6. Tests & Assignments (merged auto-rotating 30-Q PDF Mocks + 5 Cases)
  *  7. NEHS Health Guide (2026 1.5% contribution, room slabs, health card & double-cut refund guide)
  */
+const VALID_TABS: HubTabId[] = [
+  'tax-office',
+  'govt-letters',
+  'ifmis-tutorials',
+  'typing',
+  'syllabus',
+  'tests',
+  'nehs-guide',
+];
+
 export default function PortalShell() {
   const { lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<HubTabId>('tax-office');
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [showTopBtn, setShowTopBtn] = useState(false);
+
+  // Sync active tab with URL hash so refresh (F5), browser Back/Forward & shared links keep tab state
+  useEffect(() => {
+    const syncFromHash = () => {
+      const h = window.location.hash.replace(/^#/, '') as HubTabId;
+      if (VALID_TABS.includes(h)) setActiveTab(h);
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setShowTopBtn(window.scrollY > 500);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navItems: { id: HubTabId; num: string; labelEn: string; labelTe: string; icon: typeof Building2 }[] = [
     { id: 'tax-office', num: '01', labelEn: 'Salary Calculator', labelTe: 'సాలరీ క్యాలిక్యులేటర్', icon: Building2 },
@@ -75,6 +106,9 @@ export default function PortalShell() {
   const selectTab = (id: HubTabId) => {
     setActiveTab(id);
     setDrawerOpen(false);
+    if (typeof window !== 'undefined' && window.location.hash !== `#${id}`) {
+      window.history.pushState(null, '', `#${id}`);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -120,6 +154,7 @@ export default function PortalShell() {
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
+              <QuickJumpSearch onSelectTab={selectTab} />
               <nav className="space-y-2">
                 {navItems.map((item) => {
                   const Icon = item.icon;
@@ -161,6 +196,7 @@ export default function PortalShell() {
             <p className="px-3 pt-1 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">
               {lang === 'te' ? 'పోర్టల్ ఇండెక్స్' : 'Portal Index'}
             </p>
+            <QuickJumpSearch onSelectTab={selectTab} />
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -231,6 +267,56 @@ export default function PortalShell() {
           <AdSenseUnit slotId="workspace-bottom-ad" format="leaderboard" />
         </main>
       </div>
+
+      {/* Floating Back-to-Top Button (appears after scrolling > 500px) */}
+      {showTopBtn && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label={lang === 'te' ? 'పైకి వెళ్ళండి' : 'Back to top'}
+          className="no-print fixed bottom-20 lg:bottom-6 right-4 z-30 neu-btn-slate flex h-11 w-11 items-center justify-center rounded-full shadow-lg cursor-pointer"
+        >
+          <ArrowUp className="h-5 w-5" aria-hidden="true" />
+        </button>
+      )}
+
+      {/* Mobile Sticky Bottom Quick Bar (uses footer pb-24 space cleanly) */}
+      <nav
+        aria-label={lang === 'te' ? 'త్వరిత మొబైల్ నావిగేషన్' : 'Quick mobile navigation'}
+        className="no-print fixed bottom-0 left-0 right-0 z-30 lg:hidden bg-[#edf1f6]/95 backdrop-blur border-t border-white/80 shadow-[0_-4px_14px_rgba(163,177,198,0.28)] px-2 py-1.5"
+      >
+        <div className="grid grid-cols-4 gap-1">
+          {[
+            { id: 'tax-office' as HubTabId, icon: Building2, en: 'Salary', te: 'జీతం' },
+            { id: 'govt-letters' as HubTabId, icon: FileText, en: 'Leave', te: 'సెలవు' },
+            { id: 'nehs-guide' as HubTabId, icon: HeartPulse, en: 'NEHS', te: 'NEHS' },
+          ].map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => selectTab(item.id)}
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 min-h-[48px] text-[10px] font-bold cursor-pointer ${
+                  active ? 'bg-emerald-700 text-white' : 'text-slate-700'
+                }`}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                <span>{lang === 'te' ? item.te : item.en}</span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 min-h-[48px] text-[10px] font-bold text-slate-700 cursor-pointer"
+          >
+            <Menu className="h-4 w-4" aria-hidden="true" />
+            <span>{lang === 'te' ? 'మెనూ' : 'Menu'}</span>
+          </button>
+        </div>
+      </nav>
     </div>
   );
 }

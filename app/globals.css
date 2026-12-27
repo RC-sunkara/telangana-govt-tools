@@ -207,4 +207,27 @@ textarea {
     break-inside: avoid;
     page-break-inside: avoid;
   }
+  /* Crisp 1-page A4 print isolation when a payslip or leave letter preview is present */
+  body:has(.print-only-area) * {
+    visibility: hidden !important;
+  }
+  .print-only-area,
+  .print-only-area * {
+    visibility: visible !important;
+  }
+  .print-only-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    padding: 12mm !important;
+  }
+  .print-only-area .no-print,
+  .print-only-area .no-print * {
+    visibility: hidden !important;
+    display: none !important;
+  }
 }

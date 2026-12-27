@@ -11,6 +11,9 @@ import {
   ChevronDown,
   ChevronUp,
   Navigation,
+  X,
+  Copy,
+  Check,
 } from 'lucide-react';
 import {
   TG_ALL_DISTRICTS,
@@ -55,6 +58,15 @@ export default function NehsHospitalFinder() {
   // Lazy-loaded static directory JSON (served free on Cloudflare Pages; zero backend)
   const [directory, setDirectory] = useState<NehsDirectoryPayload | null>(null);
   const [loading, setLoading] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
+
+  const copyHelpline = async (num: string) => {
+    try {
+      await navigator.clipboard.writeText(num);
+      setCopiedPhone(num);
+      setTimeout(() => setCopiedPhone(null), 1800);
+    } catch {}
+  };
 
   useEffect(() => {
     let active = true;
@@ -187,7 +199,18 @@ export default function NehsHospitalFinder() {
               className="neu-inset w-full rounded-xl pl-3 pr-9 py-2.5 min-h-[42px] text-sm font-extrabold tracking-wider"
               aria-label="Enter 6-digit Telangana PIN code"
             />
-            <Search className="h-4 w-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+            {pinInput ? (
+              <button
+                type="button"
+                onClick={() => { setPinInput(''); setVisibleCount(PAGE_SIZE); }}
+                aria-label="Clear PIN code"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-800 cursor-pointer"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <Search className="h-4 w-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+            )}
           </div>
         </label>
 
@@ -568,14 +591,23 @@ export default function NehsHospitalFinder() {
             <strong>TG Employee Services Hub (tgdesk.in)</strong> is an independent, private informational <strong>support guide only</strong> and is <strong>not</strong> affiliated with or endorsed by the Government of Telangana, the Employee Health Care Trust (EHCT), or <strong>nehs.telangana.gov.in</strong>. Hospital empanelment status, NABH accreditation, specialties, and cashless package eligibility change dynamically without prior notice. Always verify live status directly on the official website (<strong>nehs.telangana.gov.in</strong>), at the hospital helpdesk, or via helpline <strong>104 / 7042420033 (Press 5)</strong> before any non-emergency admission or treatment. This website makes no warranty of completeness or accuracy and accepts no liability for any decision, expense, or loss arising from reliance on this support guide. Source attribution (where institutional records are displayed): <em>Employee Health Care Trust, Govt. of Telangana (nehs.telangana.gov.in)</em>. Individual coordinator names and personal mobile numbers are intentionally excluded for privacy. Google Maps links open a search by hospital name &amp; district — confirm the exact branch before travelling.
           </p>
         )}
-        <p className="inline-flex items-center gap-1.5 font-bold text-amber-900">
-          <PhoneCall className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>
-            {lang === 'te'
-              ? 'అధికారిక హెల్ప్‌లైన్‌లు: 104 • 7042420033 (Press 5 — IFMIS/NEHS)'
-              : 'Official Helplines: 104 • 7042420033 (Press 5 — IFMIS/NEHS)'}
+        <div className="flex flex-wrap items-center gap-2 font-bold text-amber-900">
+          <span className="inline-flex items-center gap-1.5">
+            <PhoneCall className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{lang === 'te' ? 'అధికారిక హెల్ప్‌లైన్‌లు:' : 'Official Helplines:'}</span>
           </span>
-        </p>
+          {(['104', '7042420033'] as const).map((num) => (
+            <button
+              key={num}
+              type="button"
+              onClick={() => copyHelpline(num)}
+              className="inline-flex items-center gap-1 rounded-lg bg-white/90 hover:bg-white border border-amber-300 px-2.5 py-1 text-[11px] font-extrabold text-amber-950 cursor-pointer"
+            >
+              {copiedPhone === num ? <Check className="h-3 w-3 text-emerald-700" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
+              <span>{copiedPhone === num ? (lang === 'te' ? `${num} కాపీ అయింది` : `${num} Copied`) : num === '7042420033' ? '7042420033 (Press 5)' : '104'}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

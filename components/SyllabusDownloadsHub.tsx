@@ -1,6 +1,21 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useSyncExternalStore } from 'react';
+
+const SAVED_MANUALS_KEY = 'tg_saved_manuals_v1';
+const manualBookmarkListeners = new Set<() => void>();
+function subscribeManualBookmarks(cb: () => void) {
+  manualBookmarkListeners.add(cb);
+  const onStorage = (e: StorageEvent) => { if (e.key === SAVED_MANUALS_KEY) cb(); };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    manualBookmarkListeners.delete(cb);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+function getManualBookmarksSnapshot() {
+  try { return window.localStorage.getItem(SAVED_MANUALS_KEY) || '[]'; } catch { return '[]'; }
+}
 import {
   Eye,
   Search,
@@ -12,6 +27,7 @@ import {
   RotateCcw,
   FileText,
   X,
+  Bookmark,
 } from 'lucide-react';
 import PdfReaderModal from '@/components/PdfReaderModal';
 import {
@@ -57,10 +73,29 @@ export default function SyllabusDownloadsHub() {
   const [query, setQuery] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [readerPdf, setReaderPdf] = useState<OfficialGovtPdf | null>(null);
+  const [savedManualOnly, setSavedManualOnly] = useState(false);
+  const savedManualRaw = useSyncExternalStore(subscribeManualBookmarks, getManualBookmarksSnapshot, () => '[]');
+  const savedManualIds = useMemo<string[]>(() => {
+    try {
+      const parsed = JSON.parse(savedManualRaw);
+      return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+    } catch {
+      return [];
+    }
+  }, [savedManualRaw]);
+
+  const toggleSaveManual = (id: string) => {
+    const next = savedManualIds.includes(id)
+      ? savedManualIds.filter((x) => x !== id)
+      : [...savedManualIds, id];
+    try { window.localStorage.setItem(SAVED_MANUALS_KEY, JSON.stringify(next)); } catch {}
+    manualBookmarkListeners.forEach((fn) => fn());
+  };
 
   const filteredManuals = useMemo(() => {
     const q = query.trim().toLowerCase();
     return OFFICIAL_TG_PDFS.filter((p) => {
+      if (savedManualOnly && !savedManualIds.includes(p.id)) return false;
       if (pdfCat !== 'all' && p.category !== pdfCat) return false;
       if (!q) return true;
       return (
@@ -72,7 +107,7 @@ export default function SyllabusDownloadsHub() {
         p.fileName.toLowerCase().includes(q)
       );
     });
-  }, [pdfCat, query]);
+  }, [pdfCat, query, savedManualOnly, savedManualIds]);
 
   const filteredTests = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -120,7 +155,7 @@ export default function SyllabusDownloadsHub() {
 
   const hasFilters =
     query.trim().length > 0 ||
-    (view === 'manuals' && pdfCat !== 'all') ||
+    (view === 'manuals' && (pdfCat !== 'all' || savedManualOnly)) ||
     (view === 'dept-tests' && (testCat !== 'all' || bookMode !== 'all')) ||
     (view === 'guides' && bookCat !== 'all');
 
@@ -130,6 +165,7 @@ export default function SyllabusDownloadsHub() {
     setTestCat('all');
     setBookCat('all');
     setBookMode('all');
+    setSavedManualOnly(false);
     setExpandedId(null);
   };
 
@@ -300,19 +336,32 @@ export default function SyllabusDownloadsHub() {
 
         {/* Category Pills */}
         <div className="flex flex-wrap gap-1.5">
-          {view === 'manuals' &&
-            OFFICIAL_PDF_CATEGORIES.map((c) => (
+          {view === 'manuals' && (
+            <>
+              {OFFICIAL_PDF_CATEGORIES.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setPdfCat(c.id)}
+                  className={`rounded-full px-3 py-1.5 min-h-[34px] text-xs font-bold cursor-pointer ${
+                    pdfCat === c.id ? 'neu-btn-slate text-white' : 'neu-btn text-slate-700'
+                  }`}
+                >
+                  {lang === 'te' ? c.labelTe : c.labelEn}
+                </button>
+              ))}
               <button
-                key={c.id}
                 type="button"
-                onClick={() => setPdfCat(c.id)}
-                className={`rounded-full px-3 py-1.5 min-h-[34px] text-xs font-bold cursor-pointer ${
-                  pdfCat === c.id ? 'neu-btn-slate text-white' : 'neu-btn text-slate-700'
+                onClick={() => setSavedManualOnly((s) => !s)}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 min-h-[34px] text-xs font-bold cursor-pointer ${
+                  savedManualOnly ? 'bg-amber-500 text-white' : 'neu-btn text-amber-800'
                 }`}
               >
-                {lang === 'te' ? c.labelTe : c.labelEn}
+                <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{lang === 'te' ? `సేవ్ (${savedManualIds.length})` : `Saved (${savedManualIds.length})`}</span>
               </button>
-            ))}
+            </>
+          )}
 
           {view === 'dept-tests' && (
             <>
@@ -412,10 +461,22 @@ export default function SyllabusDownloadsHub() {
                     >
                       {src.label}
                     </span>
-                    <span className="text-slate-600">
-                      {pdf.yearTag ? `${pdf.yearTag} • ` : ''}
-                      {pdf.sizeMb}
-                    </span>
+                    <div className="flex items-center gap-2 text-slate-600">
+                      <span>
+                        {pdf.yearTag ? `${pdf.yearTag} • ` : ''}
+                        {pdf.sizeMb}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => toggleSaveManual(pdf.id)}
+                        aria-label={savedManualIds.includes(pdf.id) ? 'Remove bookmark' : 'Save manual'}
+                        className={`p-1 rounded-lg cursor-pointer transition ${
+                          savedManualIds.includes(pdf.id) ? 'text-amber-500 bg-amber-50' : 'text-slate-400 hover:text-amber-600'
+                        }`}
+                      >
+                        <Bookmark className="h-3.5 w-3.5" fill={savedManualIds.includes(pdf.id) ? 'currentColor' : 'none'} aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
 
                   <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">

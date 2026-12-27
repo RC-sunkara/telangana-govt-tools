@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import {
   Wallet,
@@ -12,6 +12,9 @@ import {
   Download,
   ArrowRight,
   HeartPulse,
+  Copy,
+  Check,
+  RotateCcw,
 } from 'lucide-react';
 import {
   TG_MASTER_SCALE_STAGES,
@@ -77,6 +80,81 @@ export default function SalaryCalculatorSuite({
   const [commutePct, setCommutePct] = useState(40);
   const [finalElDays, setFinalElDays] = useState(300);
   const [pensionEhsExempt, setPensionEhsExempt] = useState(false);
+
+  // Shared-PC-safe opt-in local persistence (OFF by default)
+  const [rememberLocal, setRememberLocal] = useState(false);
+  const [copiedSlip, setCopiedSlip] = useState(false);
+
+  const STORAGE_KEY = 'tg_salary_calc_saved_v1';
+
+  useEffect(() => {
+    let rafId = 0;
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      const p = JSON.parse(saved);
+      if (p && p.remember === true) {
+        rafId = window.requestAnimationFrame(() => {
+          setRememberLocal(true);
+          if (typeof p.cadreIdx === 'number') setCadreIdx(p.cadreIdx);
+          if (typeof p.basicPay === 'number') setBasicPay(p.basicPay);
+          if (typeof p.daPct === 'number') setDaPct(p.daPct);
+          if (typeof p.hraPct === 'number') setHraPct(p.hraPct);
+          if (typeof p.cca === 'number') setCca(p.cca);
+          if (typeof p.otherAllow === 'number') setOtherAllow(p.otherAllow);
+          if (p.scheme === 'CPS' || p.scheme === 'GPF') setScheme(p.scheme);
+          if (typeof p.gpfSub === 'number') setGpfSub(p.gpfSub);
+          if (typeof p.tsgli === 'number') setTsgli(p.tsgli);
+          if (typeof p.gis === 'number') setGis(p.gis);
+          if (p.ehsMode === 'auto' || p.ehsMode === 'exempt' || p.ehsMode === 'manual') setEhsMode(p.ehsMode);
+          if (typeof p.manualEhs === 'number') setManualEhs(p.manualEhs);
+          if (typeof p.itTds === 'number') setItTds(p.itTds);
+          if (typeof p.otherDed === 'number') setOtherDed(p.otherDed);
+        });
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (rememberLocal) {
+        window.localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            remember: true,
+            cadreIdx, basicPay, daPct, hraPct, cca, otherAllow,
+            scheme, gpfSub, tsgli, gis, ehsMode, manualEhs, itTds, otherDed,
+          })
+        );
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [rememberLocal, cadreIdx, basicPay, daPct, hraPct, cca, otherAllow, scheme, gpfSub, tsgli, gis, ehsMode, manualEhs, itTds, otherDed]);
+
+  const resetCalculator = () => {
+    setCadreIdx(4);
+    setBasicPay(45960);
+    setDaPct(40.04);
+    setHraPct(17);
+    setCca(0);
+    setOtherAllow(0);
+    setScheme('CPS');
+    setGpfSub(3000);
+    setTsgli(1000);
+    setGis(60);
+    setEhsMode('auto');
+    setManualEhs(689);
+    setItTds(0);
+    setOtherDed(0);
+    setRememberLocal(false);
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch {}
+  };
 
   const selectedCadre = TG_COMMON_CADRES[cadreIdx] ?? TG_COMMON_CADRES[4];
   const cadreStages = useMemo(
@@ -165,6 +243,7 @@ export default function SalaryCalculatorSuite({
       ['Net Take-Home Pay', netPay],
       ...(nehsGovtMatch > 0 ? [['Govt 1.5% NEHS Match (Info Only)', nehsGovtMatch]] : []),
       ...(scheme === 'CPS' ? [['Govt 14% CPS Match (Info Only)', cpsGovtMatch]] : []),
+      ['Note', 'Estimate only — verify with official IFMIS Form-47 payslip'],
     ];
     const csv = rows.map((r) => r.join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -174,6 +253,26 @@ export default function SalaryCalculatorSuite({
     a.download = `TG_Payslip_${basicPay}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const copyPayslipSummary = async () => {
+    const text = [
+      `TG Salary Slip Estimate (tgdesk.in)`,
+      `Basic: ${fmtRs(basicPay)} | DA (${daPct}%): ${fmtRs(daAmt)} | HRA (${hraPct}%): ${fmtRs(hraAmt)}`,
+      `Gross Monthly Pay: ${fmtRs(grossMonthly)}`,
+      `${scheme === 'CPS' ? 'CPS 10%' : 'GPF'}: -${fmtRs(coreRetireDed)} | TSGLI+GIS: -${fmtRs(tsgli + gis)} | NEHS: -${fmtRs(ehs)} | PT: -${fmtRs(ptAmt)}`,
+      ...(itTds + otherDed > 0 ? [`IT TDS + Loans: -${fmtRs(itTds + otherDed)}`] : []),
+      `Total Deductions: -${fmtRs(totalDeductions)}`,
+      `Estimated Net Pay: ${fmtRs(netPay)}/mo`,
+      `Note: Estimate only — verify with IFMIS Form-47.`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedSlip(true);
+      setTimeout(() => setCopiedSlip(false), 2000);
+    } catch {
+      // Fallback ignored on restricted clipboards
+    }
   };
 
   const tabs: { id: CalcTab; icon: typeof Wallet; en: string; te: string }[] = [
@@ -467,7 +566,7 @@ export default function SalaryCalculatorSuite({
           </div>
 
           {/* Official Clean Payslip Summary Card */}
-          <div className="xl:col-span-5 neu-raised rounded-3xl p-5 space-y-4">
+          <div className="print-only-area xl:col-span-5 neu-raised rounded-3xl p-5 space-y-4">
             <div className="bg-slate-900 text-white rounded-2xl p-4 space-y-1">
               <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
                 {lang === 'te' ? 'నెలవారీ చేతికి వచ్చే జీతం (Net Pay)' : 'Estimated Net Take-Home Pay'}
@@ -513,23 +612,62 @@ export default function SalaryCalculatorSuite({
               )}
             </div>
 
-            <div className="flex gap-2 pt-2">
-              <button
-                type="button"
-                onClick={downloadPayslipCsv}
-                className="neu-btn-emerald flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 min-h-[42px] text-xs font-bold cursor-pointer"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>CSV Slip</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="neu-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 min-h-[42px] text-xs font-bold text-slate-800 cursor-pointer"
-              >
-                <Printer className="h-4 w-4" aria-hidden="true" />
-                <span>Print</span>
-              </button>
+            <div className="no-print space-y-2.5 pt-2 border-t border-slate-300/50">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={copyPayslipSummary}
+                  className="neu-btn flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 min-h-[42px] text-xs font-bold text-emerald-800 cursor-pointer"
+                >
+                  {copiedSlip ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+                  <span>{copiedSlip ? (lang === 'te' ? 'కాపీ అయింది!' : 'Copied!') : (lang === 'te' ? 'కాపీ సారాంశం' : 'Copy Summary')}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={downloadPayslipCsv}
+                  className="neu-btn-emerald flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 min-h-[42px] text-xs font-bold cursor-pointer"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>CSV Slip</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="neu-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 min-h-[42px] text-xs font-bold text-slate-800 cursor-pointer"
+                >
+                  <Printer className="h-4 w-4" aria-hidden="true" />
+                  <span>Print</span>
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <label className="inline-flex items-center gap-1.5 font-semibold text-slate-600 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={rememberLocal}
+                    onChange={(e) => {
+                      const next = e.target.checked;
+                      setRememberLocal(next);
+                      if (!next) {
+                        try { window.localStorage.removeItem(STORAGE_KEY); } catch {}
+                      }
+                    }}
+                    className="h-3.5 w-3.5 accent-emerald-600 cursor-pointer"
+                  />
+                  <span>
+                    {lang === 'te'
+                      ? 'ఈ డివైస్‌లో గుర్తుంచుకోండి (షేర్డ్ PC లో వద్దు)'
+                      : 'Remember on this device (avoid on shared PC)'}
+                  </span>
+                </label>
+                <button
+                  type="button"
+                  onClick={resetCalculator}
+                  className="inline-flex items-center gap-1 font-bold text-slate-600 hover:text-slate-900 cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                  <span>{lang === 'te' ? 'రీసెట్' : 'Reset'}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
