@@ -16,6 +16,7 @@ import {
 import BackHomeButton from '@/components/layout/BackHomeButton';
 import AdSenseUnit from '@/components/AdSenseUnit';
 import ToolFaqBlock, { type FaqItem } from '@/components/seo/ToolFaqBlock';
+import NehsHospitalFinder from '@/components/NehsHospitalFinder';
 import {
   NEHS_GO_TIMELINE,
   NEHS_ROOM_SLABS,
@@ -58,6 +59,12 @@ const NEHS_FAQS: FaqItem[] = [
     qTe: 'నెట్‌వర్క్‌లో లేని ప్రైవేట్ ఆసుపత్రిలో రీయింబర్స్‌మెంట్ వస్తుందా?',
     aEn: 'NEHS moves away from routine paper reimbursements toward cashless treatment at empanelled network hospitals (114 Govt + ~800–950+ private, dynamically updated). Non-empanelled private claims are generally restricted except under rare extraordinary emergency approvals by EHCT.',
     aTe: 'NEHS ప్రధానంగా ఎంప్యానెల్ చేసిన ఆసుపత్రులలో క్యాష్‌లెస్ వైద్యానికే ప్రాధాన్యత ఇస్తుంది. నెట్‌వర్క్ బయటి క్లెయిమ్‌లు ప్రత్యేక అత్యవసర పరిస్థితులలో ట్రస్ట్ పరిశీలనకే పరిమితం.',
+  },
+  {
+    qEn: 'How accurate is the PIN code hospital finder on this page?',
+    qTe: 'ఈ పేజీలోని పిన్ కోడ్ ఆసుపత్రి ఫైండర్ ఎంత ఖచ్చితమైనది?',
+    aEn: 'It is a free, browser-side support guide only. Postal prefixes (500xxx–509xxx) map to Telangana districts and Wellness Centres locally, and institutional records (when loaded) come from EHCT public lists with personal phone numbers removed. Because empanelment changes dynamically, always confirm live status on nehs.telangana.gov.in or call 104 / 7042420033 (Press 5) before non-emergency admission.',
+    aTe: 'ఇది ఉచిత సహాయక గైడ్ మాత్రమే. 500xxx–509xxx పిన్ ప్రిఫిక్స్‌లను స్థానికంగా జిల్లాలు & వెల్‌నెస్ సెంటర్లకు మ్యాప్ చేస్తుంది. ఎంప్యానెల్‌మెంట్ ఎప్పుడైనా మారవచ్చు కాబట్టి చికిత్సకు ముందు nehs.telangana.gov.in లేదా 104 / 7042420033 (Press 5) లో తప్పకుండా నిర్ధారించుకోండి.',
   },
 ];
 
@@ -247,6 +254,8 @@ export default function NehsGuideClient({ embedded = false }: { embedded?: boole
           </div>
         </div>
       </section>
+
+      <NehsHospitalFinder />
 
       {!embedded && <AdSenseUnit slotId="workspace-mid-ad" format="in-feed" />}
 

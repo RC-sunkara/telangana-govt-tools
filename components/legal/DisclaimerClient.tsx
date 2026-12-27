@@ -35,6 +35,12 @@ export default function DisclaimerClient() {
               సైట్‌లో చూపించిన ఉదాహరణ పేర్లు, కోడ్‌లు, నంబర్లు అన్నీ నేర్చుకోవడానికి మాత్రమే. దయచేసి మీ అసలు పాస్‌వర్డ్‌లు
               లేదా రహస్య వివరాలు ఇక్కడ ఎక్కడా టైప్ చేయకండి.
             </p>
+            <p>
+              <strong>NEHS ఆరోగ్య పథకం గమనిక:</strong> NEHS / ఆసుపత్రి పిన్ కోడ్ ఫైండర్ సమాచారం కేవలం సహాయక గైడ్ మాత్రమే.
+              ఎంప్యానెల్‌మెంట్ &amp; క్యాష్‌లెస్ నిబంధనలు ఎప్పుడైనా మారవచ్చు. ఏదైనా అత్యవసరం కాని చికిత్సకు ముందు ఎల్లప్పుడూ{' '}
+              <strong>nehs.telangana.gov.in</strong> లేదా హెల్ప్‌లైన్ <strong>104 / 7042420033 (Press 5)</strong> ద్వారా
+              నిర్ధారించుకోండి.
+            </p>
           </div>
         ) : (
           <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -53,6 +59,15 @@ export default function DisclaimerClient() {
             <p>
               All sample names, codes, and figures shown in tutorial schematics are strictly illustrative placeholders.
               Do not enter real sensitive credentials on this website.
+            </p>
+            <p>
+              <strong>NEHS &amp; Hospital Finder Disclaimer:</strong> NEHS guides, contribution estimates, and PIN-code
+              hospital/wellness lookups are provided strictly as an informational <strong>support guide</strong> and
+              are not affiliated with the Employee Health Care Trust (EHCT). Hospital empanelment, accreditation, and
+              cashless eligibility change dynamically; always verify directly on{' '}
+              <strong>nehs.telangana.gov.in</strong> or via helpline <strong>104 / 7042420033 (Press 5)</strong> before
+              any non-emergency admission. We accept no liability for decisions, expenses, or losses arising from
+              reliance on this guide.
             </p>
           </div>
         )}

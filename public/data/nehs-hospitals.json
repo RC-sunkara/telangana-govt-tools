@@ -1,0 +1,7 @@
+﻿{
+  "source": "Employee Health Care Trust, Govt. of Telangana (nehs.telangana.gov.in)",
+  "lastUpdated": null,
+  "count": 0,
+  "note": "Populate by placing an official public CSV export in data/raw/ and running: node scripts/build-nehs-hospitals.mjs <path-to-csv>",
+  "hospitals": []
+}
