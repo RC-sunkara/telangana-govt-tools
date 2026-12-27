@@ -35,25 +35,26 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
 };
 
-const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-4992313564428202';
+const RAW_ADSENSE_ID = (process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '')
+  .trim()
+  .replace(/^["']|["']$/g, '');
+const ADSENSE_CLIENT_ID = /^ca-pub-\d{10,20}$/.test(RAW_ADSENSE_ID)
+  ? RAW_ADSENSE_ID
+  : 'ca-pub-4992313564428202';
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const enableAdSense = ADSENSE_CLIENT_ID.startsWith('ca-pub-');
-
   return (
     <html lang="en" className={`${inter.variable} ${notoSansTelugu.variable}`}>
       <head>
-        {enableAdSense && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-            crossOrigin="anonymous"
-          />
-        )}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="min-h-screen flex flex-col neu-surface text-slate-900 font-sans antialiased">
         <LanguageProvider>
