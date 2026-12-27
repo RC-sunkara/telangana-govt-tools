@@ -16,8 +16,10 @@ export default function Footer() {
             : '© 2026 TG Employee Services Hub • Free & anonymous • Official bills: ifmis.telangana.gov.in'}
         </p>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           {[
+            { path: '/about', en: 'About', te: 'మా గురించి' },
+            { path: '/contact', en: 'Contact', te: 'సంప్రదించండి' },
             { path: '/privacy-policy', en: 'Privacy', te: 'ప్రైవసీ' },
             { path: '/terms', en: 'Terms', te: 'నిబంధనలు' },
             { path: '/disclaimer', en: 'Disclaimer', te: 'గమనిక' },
