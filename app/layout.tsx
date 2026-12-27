@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
 };
 
-const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '';
+const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-4992313564428202';
 
 export default function RootLayout({
   children,
