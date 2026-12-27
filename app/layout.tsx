@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import { Inter, Noto_Sans_Telugu } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
@@ -47,16 +46,16 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${inter.variable} ${notoSansTelugu.variable}`}>
-      <body className="min-h-screen flex flex-col neu-surface text-slate-900 font-sans antialiased">
+      <head>
         {enableAdSense && (
-          <Script
-            id="google-adsense"
+          <script
             async
-            strategy="afterInteractive"
-            crossOrigin="anonymous"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+            crossOrigin="anonymous"
           />
         )}
+      </head>
+      <body className="min-h-screen flex flex-col neu-surface text-slate-900 font-sans antialiased">
         <LanguageProvider>
           <TopNavbar />
           <div className="flex-1">{children}</div>
