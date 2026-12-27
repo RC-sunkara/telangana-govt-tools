@@ -10,12 +10,18 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Navigation,
 } from 'lucide-react';
 import {
   TG_ALL_DISTRICTS,
   resolveTgPincode,
 } from '@/data/telanganaPincodes';
 import { useLanguage } from '@/context/LanguageContext';
+
+function buildGoogleMapsUrl(name: string, district?: string) {
+  const q = district ? `${name}, ${district}, Telangana` : `${name}, Telangana`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
 
 export interface NehsHospitalRecord {
   id: number;
@@ -75,6 +81,10 @@ export default function NehsHospitalFinder() {
 
   const pinLookup = useMemo(() => resolveTgPincode(pinInput), [pinInput]);
   const hasDirectoryData = (directory?.hospitals?.length ?? 0) > 0;
+  const hasStandalonePincodes = useMemo(
+    () => !!directory?.hospitals?.some((h) => !!h.pincode),
+    [directory]
+  );
 
   const filteredResults = useMemo(() => {
     if (!hasDirectoryData || !directory) {
@@ -335,13 +345,17 @@ export default function NehsHospitalFinder() {
             </p>
             <div className="flex flex-wrap gap-1.5">
               {pinLookup.info.wellnessCentres.map((wc) => (
-                <span
+                <a
                   key={wc}
-                  className="inline-flex items-center gap-1 rounded-lg bg-white border border-sky-200 px-2.5 py-1 text-xs font-bold text-sky-900"
+                  href={buildGoogleMapsUrl(`NEHS Wellness Centre ${wc}`, wc)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg bg-white hover:bg-sky-50 border border-sky-200 px-2.5 py-1 text-xs font-bold text-sky-900 transition"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                  {wc}
-                </span>
+                  <span>{wc}</span>
+                  <Navigation className="h-3 w-3 text-sky-600" aria-hidden="true" />
+                </a>
               ))}
             </div>
           </div>
@@ -359,9 +373,17 @@ export default function NehsHospitalFinder() {
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
             <span>
-              {lang === 'te'
-                ? `మొత్తం ${totalMatches} ఆసుపత్రులు దొరికాయి (ఖచ్చితమైన పిన్: ${filteredResults.exactPin.length})`
-                : `Found ${totalMatches} institutional hospital(s) (${filteredResults.exactPin.length} exact PIN match${filteredResults.exactPin.length === 1 ? '' : 'es'})`}
+              {hasStandalonePincodes
+                ? (lang === 'te'
+                  ? `మొత్తం ${totalMatches} ఆసుపత్రులు దొరికాయి (ఖచ్చితమైన పిన్: ${filteredResults.exactPin.length})`
+                  : `Found ${totalMatches} institutional hospital(s) (${filteredResults.exactPin.length} exact PIN match${filteredResults.exactPin.length === 1 ? '' : 'es'})`)
+                : pinLookup.status === 'matched' && pinLookup.info
+                  ? (lang === 'te'
+                    ? `పిన్ ${pinLookup.info.prefix}xxx జిల్లాల వారీగా ${totalMatches} ఆసుపత్రులు (అధికారిక జాబితా జిల్లా ఆధారంగా ఉంటుంది)`
+                    : `Showing ${totalMatches} hospital(s) across matching district(s) for PIN ${pinLookup.info.prefix}xxx (official NEHS list is indexed by District, not PIN)`)
+                  : (lang === 'te'
+                    ? `మొత్తం ${totalMatches} ఎంప్యానెల్ ఆసుపత్రులు (వ్యక్తిగత వివరాలు లేవు)`
+                    : `Showing ${totalMatches} empanelled institutional hospital(s) (zero personal staff data)`)}
             </span>
           </div>
 
@@ -372,7 +394,7 @@ export default function NehsHospitalFinder() {
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {filteredResults.exactPin.map((h) => (
-                  <article key={h.id} className="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3.5 space-y-1 text-xs">
+                  <article key={h.id} className="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3.5 space-y-1.5 text-xs">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h4 className="font-extrabold text-slate-900">{h.name}</h4>
                       <div className="flex gap-1 shrink-0">
@@ -386,10 +408,21 @@ export default function NehsHospitalFinder() {
                         )}
                       </div>
                     </div>
-                    <p className="text-slate-600">
-                      {h.district}
-                      {h.pincode ? ` • PIN ${h.pincode}` : ''}
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                      <p className="text-slate-600">
+                        {h.district}
+                        {h.pincode ? ` • PIN ${h.pincode}` : ''}
+                      </p>
+                      <a
+                        href={buildGoogleMapsUrl(h.name, h.district)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-300 px-2.5 py-1 text-[11px] font-bold text-emerald-900 transition shrink-0"
+                      >
+                        <Navigation className="h-3 w-3" aria-hidden="true" />
+                        <span>{lang === 'te' ? 'గూగుల్ మ్యాప్స్' : 'Google Maps'}</span>
+                      </a>
+                    </div>
                     {h.address && <p className="text-[11px] text-slate-500">{h.address}</p>}
                     {h.specialties && <p className="text-[11px] font-semibold text-emerald-900">{h.specialties}</p>}
                   </article>
@@ -402,12 +435,12 @@ export default function NehsHospitalFinder() {
             <div className="space-y-2">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
                 {pinLookup.status === 'matched'
-                  ? (lang === 'te' ? 'సమీపంలోని అదే జిల్లాల ఆసుపత్రులు' : 'Nearby Hospitals in Matching District(s)')
+                  ? (lang === 'te' ? 'సరిపోయే జిల్లాలలోని ఆసుపత్రులు' : 'Hospitals in Matching District(s)')
                   : (lang === 'te' ? 'ఎంప్యానెల్ ఆసుపత్రుల జాబితా' : 'Empanelled Hospital Listings')}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {shownFallback.map((h) => (
-                  <article key={h.id} className="neu-inset-sm rounded-2xl p-3.5 space-y-1 text-xs">
+                  <article key={h.id} className="neu-inset-sm rounded-2xl p-3.5 space-y-1.5 text-xs">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h4 className="font-extrabold text-slate-900">{h.name}</h4>
                       <div className="flex gap-1 shrink-0">
@@ -421,10 +454,21 @@ export default function NehsHospitalFinder() {
                         )}
                       </div>
                     </div>
-                    <p className="text-slate-600">
-                      {h.district}
-                      {h.pincode ? ` • PIN ${h.pincode}` : ''}
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                      <p className="text-slate-600">
+                        {h.district}
+                        {h.pincode ? ` • PIN ${h.pincode}` : ''}
+                      </p>
+                      <a
+                        href={buildGoogleMapsUrl(h.name, h.district)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300/90 px-2.5 py-1 text-[11px] font-bold text-slate-800 transition shrink-0"
+                      >
+                        <Navigation className="h-3 w-3 text-emerald-700" aria-hidden="true" />
+                        <span>{lang === 'te' ? 'గూగుల్ మ్యాప్స్' : 'Google Maps'}</span>
+                      </a>
+                    </div>
                     {h.address && <p className="text-[11px] text-slate-500">{h.address}</p>}
                     {h.specialties && <p className="text-[11px] font-semibold text-emerald-900">{h.specialties}</p>}
                   </article>
@@ -435,9 +479,13 @@ export default function NehsHospitalFinder() {
 
           {totalMatches === 0 && (
             <p className="text-xs text-slate-600">
-              {lang === 'te'
-                ? 'ఈ ఫిల్టర్లకు సరిపోయే ఆసుపత్రులు లేవు. ఫిల్టర్లను సడలించండి లేదా nehs.telangana.gov.in లో తనిఖీ చేయండి.'
-                : 'No matching entries for these filters. Broaden your search or verify live status on nehs.telangana.gov.in.'}
+              {typeFilter === 'Govt'
+                ? (lang === 'te'
+                  ? 'ఈ పబ్లిక్ ఎంప్యానెల్ జాబితాలో ప్రస్తుతం ప్రైవేట్ ఆసుపత్రులు (788) మాత్రమే ఉన్నాయి. ప్రభుత్వ ఆసుపత్రుల (NIMS, Gandhi, Osmania, ఏరియా/జిల్లా ఆసుపత్రులు) కోసం nehs.telangana.gov.in చూడండి.'
+                  : 'The public EHCT empanelled table currently lists 788 unique private hospitals only. Telangana Government hospitals (e.g., NIMS, Gandhi, Osmania, District & Area Hospitals) are covered separately — check nehs.telangana.gov.in.')
+                : (lang === 'te'
+                  ? 'ఈ ఫిల్టర్లకు సరిపోయే ఆసుపత్రులు లేవు. ఫిల్టర్లను సడలించండి లేదా nehs.telangana.gov.in లో తనిఖీ చేయండి.'
+                  : 'No matching entries for these filters. Broaden your search or verify live status on nehs.telangana.gov.in.')}
             </p>
           )}
 
@@ -513,11 +561,11 @@ export default function NehsHospitalFinder() {
         </p>
         {lang === 'te' ? (
           <p>
-            <strong>TG Employee Services Hub (tgdesk.in)</strong> ఒక స్వతంత్ర విద్యా/సమాచార <strong>సహాయక గైడ్ మాత్రమే</strong>. ఇది తెలంగాణ ప్రభుత్వం, Employee Health Care Trust (EHCT) లేదా <strong>nehs.telangana.gov.in</strong> యొక్క అధికారిక వెబ్‌సైట్ కాదు. ఆసుపత్రుల ఎంప్యానెల్‌మెంట్, NABH హోదా, స్పెషాలిటీలు &amp; క్యాష్‌లెస్ ప్యాకేజీ అర్హతలు ముందస్తు సమాచారం లేకుండా మారవచ్చు. అత్యవసరం కాని అడ్మిషన్ లేదా చికిత్సకు ముందు తప్పకుండా అధికారిక పోర్టల్ (<strong>nehs.telangana.gov.in</strong>) లో, ఆసుపత్రి రిసెప్షన్/డెస్క్‌లో లేదా <strong>104 / 7042420033 (Press 5)</strong> ద్వారా నిర్ధారించుకోండి. ఈ సపోర్ట్ గైడ్ ఆధారంగా తీసుకునే నిర్ణయాలు, ఖర్చులు లేదా నష్టాలకు ఈ పోర్టల్ ఎలాంటి చట్టపరమైన బాధ్యత వహించదు. మూలం (జాబితా చూపినచోట): Employee Health Care Trust, Govt. of Telangana (nehs.telangana.gov.in). వ్యక్తిగత సిబ్బంది మొబైల్ నంబర్లు ప్రైవసీ కోసం మినహాయించబడ్డాయి.
+            <strong>TG Employee Services Hub (tgdesk.in)</strong> ఒక స్వతంత్ర విద్యా/సమాచార <strong>సహాయక గైడ్ మాత్రమే</strong>. ఇది తెలంగాణ ప్రభుత్వం, Employee Health Care Trust (EHCT) లేదా <strong>nehs.telangana.gov.in</strong> యొక్క అధికారిక వెబ్‌సైట్ కాదు. ఆసుపత్రుల ఎంప్యానెల్‌మెంట్, NABH హోదా, స్పెషాలిటీలు &amp; క్యాష్‌లెస్ ప్యాకేజీ అర్హతలు ముందస్తు సమాచారం లేకుండా మారవచ్చు. అత్యవసరం కాని అడ్మిషన్ లేదా చికిత్సకు ముందు తప్పకుండా అధికారిక పోర్టల్ (<strong>nehs.telangana.gov.in</strong>) లో, ఆసుపత్రి రిసెప్షన్/డెస్క్‌లో లేదా <strong>104 / 7042420033 (Press 5)</strong> ద్వారా నిర్ధారించుకోండి. ఈ సపోర్ట్ గైడ్ ఆధారంగా తీసుకునే నిర్ణయాలు, ఖర్చులు లేదా నష్టాలకు ఈ పోర్టల్ ఎలాంటి చట్టపరమైన బాధ్యత వహించదు. మూలం (జాబితా చూపినచోట): Employee Health Care Trust, Govt. of Telangana (nehs.telangana.gov.in). వ్యక్తిగత సిబ్బంది పేర్లు, మొబైల్ నంబర్లు ప్రైవసీ కోసం పూర్తిగా మినహాయించబడ్డాయి. గూగుల్ మ్యాప్స్ బటన్ పేరు &amp; జిల్లా ఆధారంగా శోధనను తెరుస్తుంది — ప్రయాణించే ముందు సరైన బ్రాంచ్‌ను నిర్ధారించుకోండి.
           </p>
         ) : (
           <p>
-            <strong>TG Employee Services Hub (tgdesk.in)</strong> is an independent, private informational <strong>support guide only</strong> and is <strong>not</strong> affiliated with or endorsed by the Government of Telangana, the Employee Health Care Trust (EHCT), or <strong>nehs.telangana.gov.in</strong>. Hospital empanelment status, NABH accreditation, specialties, and cashless package eligibility change dynamically without prior notice. Always verify live status directly on the official website (<strong>nehs.telangana.gov.in</strong>), at the hospital helpdesk, or via helpline <strong>104 / 7042420033 (Press 5)</strong> before any non-emergency admission or treatment. This website makes no warranty of completeness or accuracy and accepts no liability for any decision, expense, or loss arising from reliance on this support guide. Source attribution (where institutional records are displayed): <em>Employee Health Care Trust, Govt. of Telangana (nehs.telangana.gov.in)</em>. Individual coordinator names and personal mobile numbers are intentionally excluded for privacy.
+            <strong>TG Employee Services Hub (tgdesk.in)</strong> is an independent, private informational <strong>support guide only</strong> and is <strong>not</strong> affiliated with or endorsed by the Government of Telangana, the Employee Health Care Trust (EHCT), or <strong>nehs.telangana.gov.in</strong>. Hospital empanelment status, NABH accreditation, specialties, and cashless package eligibility change dynamically without prior notice. Always verify live status directly on the official website (<strong>nehs.telangana.gov.in</strong>), at the hospital helpdesk, or via helpline <strong>104 / 7042420033 (Press 5)</strong> before any non-emergency admission or treatment. This website makes no warranty of completeness or accuracy and accepts no liability for any decision, expense, or loss arising from reliance on this support guide. Source attribution (where institutional records are displayed): <em>Employee Health Care Trust, Govt. of Telangana (nehs.telangana.gov.in)</em>. Individual coordinator names and personal mobile numbers are intentionally excluded for privacy. Google Maps links open a search by hospital name &amp; district — confirm the exact branch before travelling.
           </p>
         )}
         <p className="inline-flex items-center gap-1.5 font-bold text-amber-900">

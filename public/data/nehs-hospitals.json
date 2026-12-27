@@ -1,7 +1,5524 @@
-﻿{
+{
   "source": "Employee Health Care Trust, Govt. of Telangana (nehs.telangana.gov.in)",
-  "lastUpdated": null,
-  "count": 0,
-  "note": "Populate by placing an official public CSV export in data/raw/ and running: node scripts/build-nehs-hospitals.mjs <path-to-csv>",
-  "hospitals": []
+  "lastUpdated": "2026-12-28",
+  "count": 788,
+  "note": "788 unique private empanelled institutional hospitals (from 798 rows on nehs.telangana.gov.in/hospitals/empanelled-list; Govt hospitals are listed separately). Personal Mitra/MEDCO names and mobile numbers are strictly excluded.",
+  "hospitals": [
+    {
+      "id": 1,
+      "name": "AYYAPPA ORTHOPEDIC & CHILDREN'S HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 2,
+      "name": "CARE DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 3,
+      "name": "GAJANAN MULTY SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 4,
+      "name": "KALLEM BHUMAREDDY MULTY SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 5,
+      "name": "KIRAN EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 6,
+      "name": "SHREE CRITICLE CARE HOSPITAL,ADILABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 7,
+      "name": "SRI VIGNESWARA ORTHOPEDIC & MATERNITY HOSPITAL, ADILABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 8,
+      "name": "M/S KARTIKEYA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 9,
+      "name": "SHARADA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 10,
+      "name": "ARK HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 11,
+      "name": "SHRI KRISHNA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 12,
+      "name": "SRI SAIRAM MULTISPECIALITY DENTAL CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 13,
+      "name": "SHRAVYA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Adilabad"
+    },
+    {
+      "id": 14,
+      "name": "SRI SRINIVAS NURSING HOME,BHADRACHALAM",
+      "type": "Private",
+      "nabh": false,
+      "district": "Bhadradri Kothagudem"
+    },
+    {
+      "id": 15,
+      "name": "JAYABHARATHI MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Bhadradri Kothagudem"
+    },
+    {
+      "id": 16,
+      "name": "GAYATRI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Bhadradri Kothagudem"
+    },
+    {
+      "id": 17,
+      "name": "YAMINI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Bhadradri Kothagudem"
+    },
+    {
+      "id": 18,
+      "name": "JAGRUTHI ORTHOPEDIC HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Bhadradri Kothagudem"
+    },
+    {
+      "id": 19,
+      "name": "SRI SURAKSHA MULTI SPECIALTY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Bhadradri Kothagudem"
+    },
+    {
+      "id": 20,
+      "name": "NIKITHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Bhadradri Kothagudem"
+    },
+    {
+      "id": 21,
+      "name": "MEDICOVER HOSPITALS(A UNIT OF SAHRUDAYA PVT.LTD.)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 22,
+      "name": "RENOVA BANNU HOSPITALS (A UNIT OF BHAGYALAKSHMI HEALTHCARE SERVICES PRIVATE LIMITED)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 23,
+      "name": "RELIEF HOSPITALS (A UNIT OF SAHASRA EDUCATIONAL SOCIETY)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 24,
+      "name": "M/S LUMINIS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 25,
+      "name": "GLS DENTAL LASER & IMPLANT CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 26,
+      "name": "SEVENHILLS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 27,
+      "name": "VINODA SUPER SPECIALTY DENTAL HOSPITAL AND FACIAL TRAUMA CARE CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 28,
+      "name": "SRI UDAY MULTISPECIALITY HOSPITALS PRIVATE LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 29,
+      "name": "DR A SUDHAKAR MEMORIAL MULKANOOR NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 30,
+      "name": "SRI SRUSTI HOSPITALS(A UNIT OF SRUSTI INFERTILITY AND ORTHOPAEDIC CENTRE)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 31,
+      "name": "DR AGARWALS HEALTH CARE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 32,
+      "name": "MADHUKAR REDDY SUPERSPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 33,
+      "name": "LIFE LINE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 34,
+      "name": "TANAYA CHILDREN'S HOSPITAL(A UNIT OF KMP HEALTH LLP)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 35,
+      "name": "INDIAN RED CROSS SOCIETY THALASSEMIA SICKLE CELL TRANSUSION CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 36,
+      "name": "MEDICOVER HOSPITALS A UNIT OF SAHRUDAYA HEALTH PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 37,
+      "name": "DR GOUDA RAMESH ENT",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 38,
+      "name": "DR SHARAT MAXIVISION EYE HOSPITALS LLP",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 39,
+      "name": "RENOVA BANNU HOSPITALS ( A UNIT OF BHAGYALAKSHMI HEALTHCARE SERVICES PVT. LTD.)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 40,
+      "name": "SRI LAKSHMI NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 41,
+      "name": "KALYANI HOSPITAL (PRAKUAN HEALTH CARE VT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 42,
+      "name": "SREE BALAJI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 43,
+      "name": "SIRI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 44,
+      "name": "SRI GANESH ORTHO PAEDIC HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 45,
+      "name": "VIJAYA DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 46,
+      "name": "VASAN EYE CARE A UNIT OF VASAN HEALTH CARE PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 47,
+      "name": "MEDHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 48,
+      "name": "MITHRA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 49,
+      "name": "RAINBOW CHILDRENS HOSPITAL&PRASHANTHI WITH BIRTHRIGHT BY RAINBOW HOSPITALS(A UNIT OF PRASHANTHI MEDICARE PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 50,
+      "name": "FATHER COLOMBO INSTITUTE OF MEDICAL SCIENCES-MEDICARE GENERAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 51,
+      "name": "GRAVID HOME HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 52,
+      "name": "FATHIMA MULTISPECALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 53,
+      "name": "SRI VENKATESHWARA DENTAL HOSPITAL, PARKAL, HANUMAKONDA DISTRICT",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 54,
+      "name": "BANDHAN HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 55,
+      "name": "CHRISTHU JYOTHI HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 56,
+      "name": "SREE SUSMITHAS DENTAL & FACIAL TRAUMA CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 57,
+      "name": "LAXMI NARASIMHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 58,
+      "name": "RAGHU DENTAL LASER AND IMPLANT CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 59,
+      "name": "KAVITHA REDDY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 60,
+      "name": "DR.MANJULA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 61,
+      "name": "VISHWASSUPERSPECIALITYHOSPITALANDDIALYSISCENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 62,
+      "name": "WARANGAL HOSIPTAL DIAGNOSTIC AND RESEARCH CENTER PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 63,
+      "name": "APOLLO INSTITUTE OF MECDICAL SCIENCES AND RESEARCH, JUBILEE HILLS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 64,
+      "name": "ASIAN VASCULAR HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 65,
+      "name": "DURGABAI DESHMUKH HOSPITAL & RESEARCH CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 66,
+      "name": "NEW DELHI CENTRE FOR SIGHT",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 67,
+      "name": "QUALITY CARE INDIA LTD CARE HOSPITALS- NAMPALLY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 68,
+      "name": "RAGHAVENDRA HOSPITALS A UNIT OF SKHC PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 69,
+      "name": "ONUS HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 70,
+      "name": "VASCULAR CARE CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 71,
+      "name": "CARE HOSPITALS, MUSHEERABAD",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 72,
+      "name": "SWARUP EYE CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 73,
+      "name": "RENOVO NEELIMA HOSPITAL (A UNIT OF MANASWINI HEALTH CARE SERVICES PVT.LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 74,
+      "name": "SRIKARA HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 75,
+      "name": "DR ANUS DENTAL CARE",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 76,
+      "name": "LIONS CLUB OF HYDERABAD SADHURAM EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 77,
+      "name": "RED CROSS SARASWATHI RAO MEMORIAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 78,
+      "name": "MEDICOVER HOSPITAL, MADHAPUR",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 79,
+      "name": "MEDIVISION EYE CARE CENTRE PRIVATE LIMITED COMPANY",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 80,
+      "name": "NIRMALA MATERNITY ORTHOPAEDICS AND GENERAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 81,
+      "name": "KINGSTON HOSPITALS PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 82,
+      "name": "OZONE HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 83,
+      "name": "SREE NETRALAYA EYE HOSPITAL AND LASER CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 84,
+      "name": "HUMANITY HOSPITAL (A UNIT OF HUMANITY FIRST FOUNDATION)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 85,
+      "name": "OLIVE HOSPITAL",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 86,
+      "name": "INTEGRO HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 87,
+      "name": "ARAVIND EYE HOSPITAL PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 88,
+      "name": "DR AKBAR EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 89,
+      "name": "GOUDA RAMESH ENT HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 90,
+      "name": "SOLIS EYE CARE HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 91,
+      "name": "MYTHRI HOSPITAL LLP",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 92,
+      "name": "SMART VISION EYE SPECIALITIES PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 93,
+      "name": "SAI NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 94,
+      "name": "EYE CARE HYDERABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 95,
+      "name": "HYDERABAD KIDNEY & LAPAROSCOPIC CENTRE (A UNIT OF JVP SUPER SPECIALITY HOSPITALS PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 96,
+      "name": "INDIAN DENTAL SPECIALITIES",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 97,
+      "name": "RENOVA BIBI CANCER HOSPITALS ( A UNIT OF MITAKSHI HEALTHCARE SERVICES PVT. LTD.)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 98,
+      "name": "CARE HOSPITALS, MALAKPET",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 99,
+      "name": "SRI UMA DEVIS DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 100,
+      "name": "SHREE MEENAKSHI EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 101,
+      "name": "A.PSUPERSPECIALITYDENTALHOSPITAL JUBILEEHILLSHYD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 102,
+      "name": "DR AGARWALS HEALTH CARE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 103,
+      "name": "TX HOSPITALS PVT. LTD. - KACHIGUDA",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 104,
+      "name": "SHINE N SMILE DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 105,
+      "name": "PRATHIMA HOSPITALS A UNIT OF SRI SAI BALAJI HEALTH CARE INDIA PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 106,
+      "name": "DR HARI KISHAN EYE CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 107,
+      "name": "PRIME RETINA EYE CARE CENTRE",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 108,
+      "name": "SURAKSHA DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 109,
+      "name": "SOWJANYA DENTAL HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 110,
+      "name": "CLEAR VISION EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 111,
+      "name": "M/S RAMESH EYE CARE CENTRE (A UNIT OF RAMESH LASIK & LASER CENTRE)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 112,
+      "name": "RENOVA SOUMYA CANCER CENTRE",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 113,
+      "name": "RISHAB EYE CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 114,
+      "name": "SV HAPPY SMILES MULTISPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 115,
+      "name": "KAMINENI HOSPITALS, KING KOTI",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 116,
+      "name": "ARUN DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 117,
+      "name": "MADHAVA NURSING HOME, SECUNDERABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 118,
+      "name": "NEO RETINA EYE CARE CENTRE",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 119,
+      "name": "VASAVI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 120,
+      "name": "ADVAITA DENTAL CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 121,
+      "name": "VIRINCHI HEATHCARE PRIVATE LIMTED",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 122,
+      "name": "DR AGARWAL HEALTH CARE LIMITED",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 123,
+      "name": "VIVEKANANDA HOSPITAL ( A UNIT OF ADITYA HOSPITAL PRIVATE LIMITED )",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 124,
+      "name": "MAXIVISION EYE HOSPITALS PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 125,
+      "name": "ST THERESA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 126,
+      "name": "PARTHA DENTAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 127,
+      "name": "AVS WELLNESS HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 128,
+      "name": "M/S. APOLLO SPECTRA HOSPITAL(A UNIT OF NANO HOSPITALS PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 129,
+      "name": "SRI ROOTS DENTAL CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 130,
+      "name": "FORT DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 131,
+      "name": "M/S. NEW LIFE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 132,
+      "name": "KAMALA HOSPITAL AND RESEARCH CENTRE FOR THALASSEMIA AND SICKLE CELL PATIENTS (A UNIT OF THALASSEMIA AND SICKLE CELL SOCIETY)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 133,
+      "name": "A P SUPERSPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 134,
+      "name": "RK HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 135,
+      "name": "MEDITECH HOSPITALS ( A UNIT OF YPT HEALTH CARE SERVICES PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 136,
+      "name": "M/S HIGH SIGHT SUPER SPECIALITY EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 137,
+      "name": "RENOVA CENTURY HOSPITALS (A UNIT OF BHARGAVI HEALTH CARE SERVICES PVT. LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 138,
+      "name": "RENOVA CENTURY HOSPITALS ( A UNIT OF BHARGAVI HEALTHCARE SERVICES PVT. LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 139,
+      "name": "DRISHTI EYE CARE CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 140,
+      "name": "DR.VIVEK'S MULTISPECIALITY DENTAL CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 141,
+      "name": "MEDISTARHOSPITALS AUNITOFVCAREHOSPITALSMULTISPECIALITY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 142,
+      "name": "SHISHIRA HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 143,
+      "name": "NIKHIL HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 144,
+      "name": "RENOVA HOSPITALS (A UNIT OF KATHYAYANI MEDCARE SERVICES PVT. LTD.)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 145,
+      "name": "APPLE ORAL AND DENTAL PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 146,
+      "name": "SRIDHAR MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 147,
+      "name": "LIFE PLUS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 148,
+      "name": "BASAVATHARAKAM HOSPITAL, BANJARAHILLS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 149,
+      "name": "TX HOSPITALS PVT. LTD. - BANJARAHILLS",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 150,
+      "name": "CITI NEURO CENTRE (A UNIT OF HYDERABAD INSTITUTE OF NEURO SCIENCES PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 151,
+      "name": "RENOVA NEELIMA HOSPITALS (A UNIT OF MANASWINI HEALTHCARE SERVICES PRIVATE LIMITED)",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 152,
+      "name": "DR.MALIK DENTAL COSMETIC AND SURGERY CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 153,
+      "name": "DENTAL VENUE MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 154,
+      "name": "KAMINENI HEALTH SERVICES PVT.LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 155,
+      "name": "KIMS SUNSHINE,BEGUMPET",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 156,
+      "name": "ALPHA SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 157,
+      "name": "SOWMYA HOSPITAL RAMNAGAR",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 158,
+      "name": "NIKHIL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 159,
+      "name": "PRINCESS ESRA HOSPITAL (DCMS)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 160,
+      "name": "PUSHPAGIRI EYE HOSPITAL",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 161,
+      "name": "PRIME HOSPITALS, AMEERPET",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 162,
+      "name": "APOLLO HOSPITALS ENTERPRISES LTD , JUBILEE HILLS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 163,
+      "name": "M/S.GLENEAGLES HOSPITAL-LAKDIKAPOOL(A UNIT OF GLENEAGLES HEALTHCARE INDIA PRIVATE LIMITED)",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 164,
+      "name": "M/S SREE SAI DEEPA HOSPITAL, PLOT NO.387, CHURCH ROAD, HUDA COLONY,CHANDANAGAR- HYDERABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 165,
+      "name": "M/S. YASHODA HEALTHCARE SERVICES LIMITED, MALAKPET",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 166,
+      "name": "RENOVA BIBI CANCER HOSPITAL (A UNIT OF MITAKSHI HEALTH CARE SERVICES PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 167,
+      "name": "MAHAVIR HOSPITAL AND RESEARCH CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 168,
+      "name": "KIMS HOSPITAL, SECUNDERABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 169,
+      "name": "CARE HOSPITALS, NAMPALLY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 170,
+      "name": "M/S. YASHODA HEALTHCARE SERVICES LIMITED, SECUNDERABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 171,
+      "name": "OMNI HOSPITALS (A UNIT OF INCOR HOSPITALS PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 172,
+      "name": "MEDICOVER WOMEN AND CHILD HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 173,
+      "name": "ANKURA HOSPITAL FOR WOMEN & CHILDREN (A UNIT OF ANKURA MEDICAL & RESEARCH CENTRE PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 174,
+      "name": "SBR PULSE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 175,
+      "name": "MEDICOVER HOSPITALS (A UNIT OF SAHRUDAYA HEALTHCARE PVT. LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 176,
+      "name": "RENOVA-NIGL HOSPITALS (A UNIT OF TEJASWINI HEALTHCARE SERVICES PVT. LTD.)",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 177,
+      "name": "MEDICOVER HOSPITAL, SECUNDERABAD",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 178,
+      "name": "NEO BBC NEW BORN & CHILDREN HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 179,
+      "name": "EYECURE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 180,
+      "name": "M/S. YASHODA HEALTHCARE SERVICES PVT., LTD., SOMAJIGUDA HYDERABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 181,
+      "name": "M/S LEGACY MULTI SPECIALITY HOSPITALS-HYDERABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 182,
+      "name": "M/S GLENEAGLES AWARE HOSPITAL (A UNIT OF GLENEAGLES HEALTHCARE INDIA PVT LTD)",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 183,
+      "name": "APOLLO HOSPITALS,SECUNDERABD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 184,
+      "name": "SAI SANJEEVINI HOSPITALS (A UNIT OF SINGAPANGA HEALTH CARE INDIA PVT.LTD)-HYDERABAD",
+      "type": "Private",
+      "nabh": true,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 185,
+      "name": "DURGA BHAI DESHMUKH HOSPITAL AND RESEARCH CENTRE A UNIT OF ANDHRA MAHILA SHABA",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hyderabad"
+    },
+    {
+      "id": 186,
+      "name": "GAYATRI SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 187,
+      "name": "JAGTIAL MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 188,
+      "name": "SRI MITHRA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 189,
+      "name": "M/S SAI HADYA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 190,
+      "name": "SHIVA SAI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 191,
+      "name": "PAVANI EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 192,
+      "name": "AMRITHA TRINETHRA MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 193,
+      "name": "GEETA ORTHOPEDIC& MATERNITY NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 194,
+      "name": "FORTUNE SIGMA MULTIPLICITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 195,
+      "name": "MANJUNATHA DENTAL CARE AND IMPLANT CENTER",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 196,
+      "name": "SRI SAI SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 197,
+      "name": "M/S. SAYINI'S DENTAL HOUSE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 198,
+      "name": "OM SRI SAI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 199,
+      "name": "PADMALAYA MULTISPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 200,
+      "name": "PRATHIMA DENTAL AND CHILDRENS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jagtial"
+    },
+    {
+      "id": 201,
+      "name": "ANJATHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jangaon"
+    },
+    {
+      "id": 202,
+      "name": "SRI SAI KRISHANA NURSING HOME JANGAON",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jangaon"
+    },
+    {
+      "id": 203,
+      "name": "SSK HOSPITAL JANGAON",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jangaon"
+    },
+    {
+      "id": 204,
+      "name": "DR KARTHIKS DENTAL CLINICS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jangaon"
+    },
+    {
+      "id": 205,
+      "name": "SMILE DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jangaon"
+    },
+    {
+      "id": 206,
+      "name": "KIRAN HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jayashankar Bhupalpally"
+    },
+    {
+      "id": 207,
+      "name": "YODHA SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jayashankar Bhupalpally"
+    },
+    {
+      "id": 208,
+      "name": "SAI SUGUNA MULTISPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jayashankar Bhupalpally"
+    },
+    {
+      "id": 209,
+      "name": "SRAVANTHI MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jogulamba Gadwal"
+    },
+    {
+      "id": 210,
+      "name": "SREENIKA DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jogulamba Gadwal"
+    },
+    {
+      "id": 211,
+      "name": "ANANTHA MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jogulamba Gadwal"
+    },
+    {
+      "id": 212,
+      "name": "SUBHAKARA HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Jogulamba Gadwal"
+    },
+    {
+      "id": 213,
+      "name": "VENKATESHWARA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 214,
+      "name": "SHRAVANI EYE HOSPUTAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 215,
+      "name": "SHIVA SAI DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 216,
+      "name": "LIFE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 217,
+      "name": "SHISHURAKSHA THIRUMALA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 218,
+      "name": "SRI MEDICARE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 219,
+      "name": "M/S. SRI VENKATESHWARA MULTI SPECIALITY DENTAL AND COSMETIC CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 220,
+      "name": "VIKRAM LASER EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 221,
+      "name": "RUKMINI MULTI SPECIALITY DENTAL CLINIC AND IMPLANT CENTER",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 222,
+      "name": "MAATRUSRI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 223,
+      "name": "SRI VENKATESHWARA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 224,
+      "name": "SRI RAMA MULTY SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 225,
+      "name": "M/S. APEX MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 226,
+      "name": "SMILE CARE MULTI SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Kamareddy"
+    },
+    {
+      "id": 227,
+      "name": "NOVA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 228,
+      "name": "CVVM HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 229,
+      "name": "M/S RAGHAVENDRA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 230,
+      "name": "KK VIRAT HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 231,
+      "name": "SANJEEVANEE NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 232,
+      "name": "ADARSHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 233,
+      "name": "MEDICOVER HOSPITALS (A UNIT OF SAHRUDAYA HEALTH CARE (KARIMNAGAR) PVT. LTD.)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 234,
+      "name": "FORTUNE MEDCARE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 235,
+      "name": "VENKATADRI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 236,
+      "name": "M/S.VIJETHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 237,
+      "name": "SUNSHINE HOSPITAL (A UNIT OF SURYATEJA HEALTH CARE PVT. LTD)-KARIMNAGAR",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 238,
+      "name": "SURYA NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 239,
+      "name": "APEX HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 240,
+      "name": "S.V. DENTAL SUPER MULTI SPECIALITY CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 241,
+      "name": "ORCHID HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 242,
+      "name": "SRI VENKATA DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 243,
+      "name": "SRI ANANYA DENTAL HOSPITAL AND IMPLANT CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 244,
+      "name": "SRI CHANDRA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 245,
+      "name": "RENEE HOSPITAL A UNIT OF RENEE MEDICAL CENTER PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 246,
+      "name": "DR SHARAT MAXIVISION EYE HOSPITALS LLP",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 247,
+      "name": "DRAGARWALS EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 248,
+      "name": "STAR WOMEN AND CHILDREN HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 249,
+      "name": "APOLLO REACH HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 250,
+      "name": "AKSHAYA MULTI SPECIALTY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 251,
+      "name": "SRI HARSHA EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 252,
+      "name": "SRI KRISHNASAI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 253,
+      "name": "SUNRISE HOSPTALS A UNIT OF MANAIR HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 254,
+      "name": "LIONS CLUB OF KARIMNAGAR CHARITABLE EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 255,
+      "name": "RISHIKA CHILDRENS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 256,
+      "name": "JEEVAN HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 257,
+      "name": "SHIVA ELITE KIDNEY AND MULTI SPECIALTY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 258,
+      "name": "SHARANYA DENTAL CARE & IMPLANT CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 259,
+      "name": "VENKATESHWARA KIDNEY CENTER",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 260,
+      "name": "DR.BHOOM REDDYS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 261,
+      "name": "KARIMNAGAR SUPER SPECIALITY DENTAL HOSPITAL AND MAXILLOFACIAL TRAUMA CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 262,
+      "name": "SMILE DENTAL CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 263,
+      "name": "MEDICOVER HOSPITALS MEDICOVER HOSPITALS (A UNIT OF SAHRUDAYA HEALTH CARE PVT. LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 264,
+      "name": "SAI CHANDRA DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 265,
+      "name": "SUMAN GASTRO,LIVER & KIDNEY SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 266,
+      "name": "SRI SAI LIFE LINE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 267,
+      "name": "KPR MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 268,
+      "name": "AAROGYA MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 269,
+      "name": "ABHISHEK HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 270,
+      "name": "MEENAKSHI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 271,
+      "name": "OMEGA SUNNIDHI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 272,
+      "name": "MANJUNATHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 273,
+      "name": "SAI SINDHU CHILDRENS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 274,
+      "name": "SHREE MAYUKHA NEURO CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 275,
+      "name": "LAKSHMINARAYANA SUPER SPECALITY HOSPITAL (A UNIT OF KRISHNA RAMA HEALTH CARE)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 276,
+      "name": "SRI RAMA MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 277,
+      "name": "K.K. MULTI SPECIALITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 278,
+      "name": "AMRUTHA NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 279,
+      "name": "CHALMEDA ANAND RAO INSTITUTE OF MEDICAL SCIENCES",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 280,
+      "name": "PRATHIMA INSITUTE OF MEDICAL SCIENC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 281,
+      "name": "SWETHA MULTI SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 282,
+      "name": "MAHAVEER HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 283,
+      "name": "SAPTHAGIRI DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 284,
+      "name": "M/S CHANDA NEURO CARE & TRAUMA CARE CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 285,
+      "name": "OMEGA SUSHRUTHA HOSPITALS(A UNIT OF SATHAVAHANA INSTITUTE OF ONCOLOGY PRIVATE LIMITED)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 286,
+      "name": "SAROJINI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 287,
+      "name": "SS DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Karimnagar"
+    },
+    {
+      "id": 288,
+      "name": "JABISETTY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 289,
+      "name": "SANKALPA C STAR HOSPITAL (A UNIT OF SANKALAP HEALTH CARE)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 290,
+      "name": "VASHISTA MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 291,
+      "name": "RITHANYA HOSPITAL DIAGNOSTICS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 292,
+      "name": "AROGYA HOSPITALS (A UNIT OF AROGYA HEALTH CITY LLP)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 293,
+      "name": "KVR GENERAL AND EMERGENCY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 294,
+      "name": "SIVA EMERGENCY AND MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 295,
+      "name": "PARUCHURI SUPER SPECIALITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 296,
+      "name": "SRI SAI ENT HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 297,
+      "name": "JAGRUTH SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 298,
+      "name": "PRAVEEN ENT HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 299,
+      "name": "SREENIDHI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 300,
+      "name": "STAMBHADRI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 301,
+      "name": "PRASUNA ORTHOPAEDIC AND MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 302,
+      "name": "PULSE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 303,
+      "name": "GORKEY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 304,
+      "name": "SRI RAKSHA HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 305,
+      "name": "AKHILA EYE HOSPITAL AUNITOFMANDMHEALTHCARESERVICES",
+      "type": "Private",
+      "nabh": true,
+      "district": "Khammam"
+    },
+    {
+      "id": 306,
+      "name": "SURYA DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 307,
+      "name": "TARUN ORTHOPEDIC AND ACCIDENT CARE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 308,
+      "name": "VASAN HEALTH CARE PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 309,
+      "name": "PARTHA DENTAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 310,
+      "name": "KAMALA HOSPITAL AND RESEARCH CENTRE FOR THALASSEMIA AND SICKLE CELL PATIENTS A UNIT OF THALASSEMIA AND SICKLE CELL SOCIETY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 311,
+      "name": "DR SHARAT MAXIVISION EYE HOSPITALS LLP",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 312,
+      "name": "SRI RAGHURAM HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 313,
+      "name": "SRI SAI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 314,
+      "name": "GEMCARE CANCER INSTITUTE A UNIT OF GEMCARE HOSPITALS KHAMMAM PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 315,
+      "name": "SRI SAI MARUTHI SUPER SPECIALTY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 316,
+      "name": "NAGUBANDI DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 317,
+      "name": "NEW LIFE EMERGENCY AND MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 318,
+      "name": "TRR ORTHO AND ACCIDENT CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 319,
+      "name": "DR AGARWALS HEALTH CARE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 320,
+      "name": "GRACE GENERAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 321,
+      "name": "BHARGAVI MULTISPECIALITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 322,
+      "name": "SRI RAM KIDNEY INFERTILITY AND LAPAROSCOPIC CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 323,
+      "name": "SRI RAGHURAM HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 324,
+      "name": "M/S MADHAVI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 325,
+      "name": "SHIFA HOSPITAL (A UNIT OF SHIFA HEALTH CARE)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 326,
+      "name": "JUPALLI RAMACHANDRA RAO EYE & CARDIAC HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 327,
+      "name": "MAMATHA GENERAL AND SUPER SPECIALITY HOSPITAL A UNIT OF MAMATHA EDUCATIONAL SOCIETY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 328,
+      "name": "SRUJAN ORTHO AND ACCIDENT CARE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 329,
+      "name": "ARKA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 330,
+      "name": "SAI CARES MULTISPECIALITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Khammam"
+    },
+    {
+      "id": 331,
+      "name": "KIMS HOSPITAL(A UNIT OF SRINITHA HOSPITALS AND RESEARCH PRIVATE LIMITED)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Komaram Bheem Asifabad"
+    },
+    {
+      "id": 332,
+      "name": "SIDDARTHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubabad"
+    },
+    {
+      "id": 333,
+      "name": "SRI MAHA LAXMI EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubabad"
+    },
+    {
+      "id": 334,
+      "name": "SRI SEETHARAM MEMORIAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubabad"
+    },
+    {
+      "id": 335,
+      "name": "SAI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubabad"
+    },
+    {
+      "id": 336,
+      "name": "M/S. KEERTHI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubabad"
+    },
+    {
+      "id": 337,
+      "name": "AROGYA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubabad"
+    },
+    {
+      "id": 338,
+      "name": "LAXMI NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubabad"
+    },
+    {
+      "id": 339,
+      "name": "SRIKANTH MULTI SPECIALITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 340,
+      "name": "SAI SIRI DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 341,
+      "name": "ABHAYAPRADA SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 342,
+      "name": "T.J.R DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 343,
+      "name": "NITHIN HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 344,
+      "name": "SUSRUTHA PEOPLES HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 345,
+      "name": "PHANINDRA MULTISPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 346,
+      "name": "SUNEETHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 347,
+      "name": "VANITHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 348,
+      "name": "DR AGARWALS HEALTH CARE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 349,
+      "name": "SRI NAVODAYA INSTITUTE OF MEDICAL SCIENCES PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 350,
+      "name": "PALAMURU EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 351,
+      "name": "SANJANA PALAMOOR NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 352,
+      "name": "VIVEKANANDH REDDY S DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 353,
+      "name": "RAVI SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 354,
+      "name": "SHUBHAM INSTITUTE OF MEDICAL SCIENCES",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 355,
+      "name": "M/S MARUTHI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 356,
+      "name": "SRI SANJEEVANI MULTI-SPECIALITY HOSPITAL A UNIT NAME OF M/S SREENIVASA MULTI-SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 357,
+      "name": "GAYATHRI MULTI SPECIALITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 358,
+      "name": "RAVI CHILDRENS HOSPITAL LLP",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 359,
+      "name": "S.V.S HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 360,
+      "name": "NEHA SHINE HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mahabubnagar"
+    },
+    {
+      "id": 361,
+      "name": "OM SAI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 362,
+      "name": "SHRUTHI GOLI'S BIRTHROOTS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 363,
+      "name": "VASUDHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 364,
+      "name": "MAHALAXMI SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 365,
+      "name": "AADHYA KIDNEY & DIALYSIS CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 366,
+      "name": "TOUCH HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 367,
+      "name": "RHS MAXCARE MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 368,
+      "name": "VYSHNAVI DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 369,
+      "name": "MAATHA CHILDRENS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 370,
+      "name": "SRILATHA NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 371,
+      "name": "M/S. ETHOS DENTAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 372,
+      "name": "NARAYANA GENERAL AND SURGICAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 373,
+      "name": "MANJUSHASHANK EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 374,
+      "name": "SUGUNA DENTAL & MATERNITY NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 375,
+      "name": "PALLAWI HOSPITAL PAEDIATRIC ,ORTHO & TRAUMA CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 376,
+      "name": "MEDILIFE SUPER SPECIALITY HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 377,
+      "name": "SRINIVASA HOSPITAL & NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Mancherial"
+    },
+    {
+      "id": 378,
+      "name": "LIFE CARE NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medak"
+    },
+    {
+      "id": 379,
+      "name": "SATHWIK HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medak"
+    },
+    {
+      "id": 380,
+      "name": "NIKHIL HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medak"
+    },
+    {
+      "id": 381,
+      "name": "JAYALAXMI ORTHOPEDIC HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medak"
+    },
+    {
+      "id": 382,
+      "name": "BALAJI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medak"
+    },
+    {
+      "id": 383,
+      "name": "SUFI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medak"
+    },
+    {
+      "id": 384,
+      "name": "NIGHTINGALE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medak"
+    },
+    {
+      "id": 385,
+      "name": "MEDAK DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medak"
+    },
+    {
+      "id": 386,
+      "name": "ACE DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medak"
+    },
+    {
+      "id": 387,
+      "name": "MAMATA ACADEMY OF MEDICAL SCIENCES HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 388,
+      "name": "SHREE HEALTHCARE MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 389,
+      "name": "PADMAJA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 390,
+      "name": "RBM HOSPITALS (A UNIT OF SREE VIGNA SHANMUKHA HEALTHCARE SERVICES)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 391,
+      "name": "SAIJYOTHI EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 392,
+      "name": "AMOR HOSPITALS A UNIT OF APTAMITRA HEALTHCARE PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 393,
+      "name": "ANKURA HOSPITAL FOR WOMEN & CHILDREN (A UNIT OF ANKURA MEDICAL & RESEARCH CENTRE PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 394,
+      "name": "RAMDEV RAO HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 395,
+      "name": "NEW LIFE LINE MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 396,
+      "name": "MALLA REDDY NARAYANA HOSPITAL, SURARAM",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 397,
+      "name": "DR.JSR DENTAL HEALTH SPECIALITY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 398,
+      "name": "GEMCARE POULOMI HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 399,
+      "name": "SRI SRI HOLISTIC HOSPITAL A UNIT OF SREE RAMCHANDRA HEALTH SERVICES PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 400,
+      "name": "ABINAV EYE CARE CENTRES",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 401,
+      "name": "ANKURA DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 402,
+      "name": "APEX HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 403,
+      "name": "KAKATIYA HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 404,
+      "name": "MALLA REDDY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 405,
+      "name": "CHIRANJEEVI HOSPITALS A UNIT OF CHIRANJEEVI VASCULAR CARE PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 406,
+      "name": "BABAJI NETHRALAYYA PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 407,
+      "name": "MEDIVISION EYE AND HEALTH CARE CENTRE PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 408,
+      "name": "POSITIVE DENTAL SCIENCES PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 409,
+      "name": "BOPPANA DENTAL CARE",
+      "type": "Private",
+      "nabh": true,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 410,
+      "name": "VASAN EYE CARE A UNIT OF VASAN HEALTH CARE PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 411,
+      "name": "TX HOSPITALS PVT. LTD. - UPPAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 412,
+      "name": "SPARK HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 413,
+      "name": "ANANDBAGH SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 414,
+      "name": "SURAKSHA WOMEN AND CHILDREN HOSPITAL (A UNIT OF IVY WOMEN AND CHILDREN HOSPITALS PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 415,
+      "name": "ROMA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 416,
+      "name": "AASHRITHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 417,
+      "name": "SRIKARA HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 418,
+      "name": "SUREKHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 419,
+      "name": "RENOVA HOSPITALS A UNIT OF SHAKAMBARI HEALTH CARE SERVICES PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 420,
+      "name": "PURE ORTHO HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 421,
+      "name": "KJS DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 422,
+      "name": "M/S PRASAD HOSPITALS INDIA PRIVATE LIMITED, NACHARAM, MEDCHAL MALKAJGIRI",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 423,
+      "name": "DR SURESHS SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 424,
+      "name": "RAMRAJ HOSPITALS A UNIT OF RAMRAJ HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 425,
+      "name": "RAMANSHOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 426,
+      "name": "SRIKARA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 427,
+      "name": "RNC HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 428,
+      "name": "EYE LAND HOSPITALS A UNIT OF EYE LAND HEALTH CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 429,
+      "name": "NEO VISION EYE CARE AND LASER CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 430,
+      "name": "ANAND EYE INSTITUTE PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 431,
+      "name": "BBR MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 432,
+      "name": "DR SRIDHAR INTERNATIONAL DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 433,
+      "name": "M/S SUPRAJA HOSPITALS (A UNIT OF DHANTURI HOSPITALS)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 434,
+      "name": "VIJAYA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 435,
+      "name": "M/S LIFELINE TULASI HOSPITALS (A UNIT OF LINELINE MULTI SPECIALITY HOSPITALS PVT. LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 436,
+      "name": "SRIKARA HOSPITALS ( A UNIT OF VENKATESWARA ORTHO HEALTH CARE PVT",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 437,
+      "name": "PARAMITHA CHILDRENS HOSPITAL KOMPALLY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 438,
+      "name": "OZONE HOSPITALS (A UNIT OF OZONE INSTITUTE OF MEDICAL SCIENCES PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 439,
+      "name": "SREE LAKSHMI GAYATRI HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 440,
+      "name": "DR ARAVINDS ORTHODONTIC AND DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 441,
+      "name": "USHODAYA LASER EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 442,
+      "name": "REVIVE PLUS MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 443,
+      "name": "RUSSH SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 444,
+      "name": "MAHADEV MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 445,
+      "name": "M/S CITI NEURO CENTRE ( A UNIT OF HYDERABAD INSTITUTE OF NEURO SCIENCES PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 446,
+      "name": "SRI SRI HOLISTIC HOSPITALS A UNIT OF SREE RAMACHANDRA HEALTH SERVICES PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 447,
+      "name": "M/S. PRATHIMA HOSPITALS (A UNIT OF MAMATHA MEDICARE PVT. LTD.)-MEDCHAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 448,
+      "name": "SRI RAGHAVENDRA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 449,
+      "name": "M/S VINDHYA HEALTH CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 450,
+      "name": "SHARE MEDICAL CARE (MEDICITI INSTITUTE OF MEDICAL SCIENCES- MEDCHAL)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 451,
+      "name": "GLOBAL EYE AND LASER HOSPITAL PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 452,
+      "name": "TREATMENT RANGE HOSPITAL PVT LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 453,
+      "name": "RAJUS DENTAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 454,
+      "name": "KAMALA MATERNITY&GENERAL HOSPITAL,",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 455,
+      "name": "PARAMITHA WOMEN & KIDS CARE CHINTAL PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 456,
+      "name": "PARAMITHA HOSPITAL FOR WOMEN AND CHILDREN PVT KTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 457,
+      "name": "VIJAYA NETHRALAYA (DENTAL)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 458,
+      "name": "VIJAYA NETHRALAYA",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 459,
+      "name": "REMEDY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 460,
+      "name": "SREE RUDRA DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 461,
+      "name": "WELLNESS HOSPITALS NXP (A UNIT OF WELLNESS NXP HOSPITALS PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 462,
+      "name": "SHRI SUSHEELA ADVANCED DENTAL CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 463,
+      "name": "MALLAREDDY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 464,
+      "name": "DR ARYAS MULTISPECIALITY DENTAL HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 465,
+      "name": "SURAKSHA DENTAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 466,
+      "name": "MEDONE HOSPITAL(A UNIT OF KOMPALLY HOSPITALS PVT LTD)",
+      "type": "Private",
+      "nabh": true,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 467,
+      "name": "SANKHYA HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 468,
+      "name": "ADVAITA DENTAL CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 469,
+      "name": "ALAVI HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 470,
+      "name": "REMEDY HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 471,
+      "name": "MANA HOSPITALS ( A UNIT OF WE CARE LIFE LINE HEALTH CARE PRIVATE LIMITED)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Medchal-Malkajgiri"
+    },
+    {
+      "id": 472,
+      "name": "SV YENNAMS HOSPITAL A UNIT OF SV YENNAMS HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nagarkurnool"
+    },
+    {
+      "id": 473,
+      "name": "SRI DATTA MULTI SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nagarkurnool"
+    },
+    {
+      "id": 474,
+      "name": "SRI DEVI MULTI SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nagarkurnool"
+    },
+    {
+      "id": 475,
+      "name": "KAMINENI INSTITUTE OF DENTAL SCIENCES",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 476,
+      "name": "SURAKSHA MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 477,
+      "name": "SRI SAI RAKSHA MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 478,
+      "name": "NALGONDA INSTITUTE OF MEDICAL SCIENCES",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 479,
+      "name": "VARSHITHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 480,
+      "name": "SANJEEVINI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 481,
+      "name": "G V HOSPIATAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 482,
+      "name": "JYOTHI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 483,
+      "name": "LAXMI SAI MODERN EYE AND MATERNITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 484,
+      "name": "DURGA SHANKAR HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 485,
+      "name": "PRASHANTH DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 486,
+      "name": "VASANTHI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 487,
+      "name": "TEJA SUPER SPECIALITY CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 488,
+      "name": "RIVER HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 489,
+      "name": "LEELA HEALTH CARE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 490,
+      "name": "NAVYA MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 491,
+      "name": "SRI TULASI HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 492,
+      "name": "SRI TIRUMALA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 493,
+      "name": "AROGYA SUPER SPECIALITY HOSPITAL A UNIIT OF RAMESH HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 494,
+      "name": "I RAMULU MEMORIAL ORTHO TRAUMA CENTER",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 495,
+      "name": "VENUVIDYA MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 496,
+      "name": "VITTAL MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 497,
+      "name": "GMS DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 498,
+      "name": "ARUNA¿S SMILE CARE CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 499,
+      "name": "ROHIT ENT EYE HOSPITAL AND LASER CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 500,
+      "name": "C K HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 501,
+      "name": "PERUMALLA HOSPILTAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 502,
+      "name": "RAMAGIRI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 503,
+      "name": "SAI NYSA MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 504,
+      "name": "LEELAVATHI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 505,
+      "name": "UROVISION HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 506,
+      "name": "SAI SRINIVASA MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 507,
+      "name": "APARNA HOSPITAL AND SCAN CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 508,
+      "name": "SUDEEKSHA MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 509,
+      "name": "SRI SATHYAVATHI MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 510,
+      "name": "KIMS, NALGONDA",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 511,
+      "name": "SAMRAKSHA MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nalgonda"
+    },
+    {
+      "id": 512,
+      "name": "VEDA SUPER SPECIALITY DENTAL CLNIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Narayanpet"
+    },
+    {
+      "id": 513,
+      "name": "SRI KARUNA MULTI SPECIALITY HOSPITAL ( A DIVISION OF CARINE KARE MED PRO PRIVATE LIMITED)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Narayanpet"
+    },
+    {
+      "id": 514,
+      "name": "NARENDRA MULTI SPECIALITY HOSPITAL NIRMAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 515,
+      "name": "SUJALA NURSING HOME, NIRMAL,",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 516,
+      "name": "DEVIBAI CRITICAL CARE CENTRE AND SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 517,
+      "name": "HYDERABAD EYE INSTITUTE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 518,
+      "name": "KRISHNA NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 519,
+      "name": "ARADHANA NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 520,
+      "name": "SRI DATTA SAI MULTI SPECIALTY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 521,
+      "name": "M/S.DR PREETHAM MULTI SPECIALITY HOSPITAL BHAINSA",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 522,
+      "name": "M S SVR CHILDRENS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 523,
+      "name": "SRI VIDYA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 524,
+      "name": "THIRUMAL NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 525,
+      "name": "SWAPNA MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 526,
+      "name": "PRASHANTHS GKHOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 527,
+      "name": "SRI SAI SUPER SPECALITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 528,
+      "name": "VINAY DENTAL ROOT CANAL CENTER",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 529,
+      "name": "LAXMI KAVERI VISION EYE CARE (EYE HOSPITAL)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 530,
+      "name": "M/S PADMINI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 531,
+      "name": "DR LALITHA MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 532,
+      "name": "DEVENDER REDDY SUPER SPECIALITY HOSPITAL NIRMAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nirmal"
+    },
+    {
+      "id": 533,
+      "name": "APARNA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 534,
+      "name": "VR MULTI SPECIALITY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 535,
+      "name": "SRI KRISHNA NEURO SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 536,
+      "name": "LIONS EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 537,
+      "name": "SAI SHUBHA MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 538,
+      "name": "INDUR CANCER HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 539,
+      "name": "VASAVI EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 540,
+      "name": "PRIME ASHA SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 541,
+      "name": "MEDICOVER HOSPITALS (A UNIT OF SAHRUDAYA HEALTHCARE PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 542,
+      "name": "AYYAPPA DIAGNOSTICS AND EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 543,
+      "name": "SHIVA SAI EMERGENCY & MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 544,
+      "name": "M/S. R P SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 545,
+      "name": "SRI LAXMI CHILDRENS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 546,
+      "name": "SS BALAJI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 547,
+      "name": "PAVAN NEURO & SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 548,
+      "name": "KIDS CARE EMERGENCY CHILDRENS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 549,
+      "name": "NAVATA MULTI SPECIALITY DENTAL CARE CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 550,
+      "name": "HARSHA SAI EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 551,
+      "name": "MANORAMA SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 552,
+      "name": "SAI NEURO SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 553,
+      "name": "PRATIBHA SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 554,
+      "name": "HEERA NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 555,
+      "name": "MAHALAXMI DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 556,
+      "name": "RR LIFELINE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 557,
+      "name": "DR.SEENU NAIK DENTAL HOSPITALS,NIZAMABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 558,
+      "name": "GSBV MEMORIAL AMRUTHA LAXMI MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 559,
+      "name": "WELLNESS HOSPITALS A UNIT OF WELLNESS INDUR HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 560,
+      "name": "ANKAM HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 561,
+      "name": "VIKRAM HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 562,
+      "name": "KAVERI HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 563,
+      "name": "LAKSHANA EYE & HOMEO HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 564,
+      "name": "SHRI CHAKRA HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 565,
+      "name": "GIRIJA AVDANCED EYE CARE CENTER",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 566,
+      "name": "TAKSH MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 567,
+      "name": "SHIVA SHREE SUPER SPECIALITY DENTAL CARE CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 568,
+      "name": "M/S PRAGATHI HOSITAL,BODHAN-NIZAMABAD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 569,
+      "name": "SREE DATTA SAI ADVANCED DENTAL HOSPITAL AND IMPLANT CENTER",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 570,
+      "name": "PRANATHI DENTAL CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 571,
+      "name": "BAPUJI SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 572,
+      "name": "M.J HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 573,
+      "name": "NISHKAL NEURO MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 574,
+      "name": "SHASHANK HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 575,
+      "name": "SRI MAHALAXMI CHILDRENS HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 576,
+      "name": "SUN DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 577,
+      "name": "BRINDAVAN HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 578,
+      "name": "SRI SAI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 579,
+      "name": "PRAGATHI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 580,
+      "name": "DR PAVAN EYE AND LASER HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Nizamabad"
+    },
+    {
+      "id": 581,
+      "name": "JAYASRI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Peddapalli"
+    },
+    {
+      "id": 582,
+      "name": "VIJAYA HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Peddapalli"
+    },
+    {
+      "id": 583,
+      "name": "SRIKANTH SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Peddapalli"
+    },
+    {
+      "id": 584,
+      "name": "VARUN SAI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Peddapalli"
+    },
+    {
+      "id": 585,
+      "name": "GAYATRI DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Rajanna Sircilla"
+    },
+    {
+      "id": 586,
+      "name": "BUCHAMMA CHANDRAMOULI TRUST EYE INSITUTE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Rajanna Sircilla"
+    },
+    {
+      "id": 587,
+      "name": "SIRI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Rajanna Sircilla"
+    },
+    {
+      "id": 588,
+      "name": "SRI SAI RAM MULTISPECILITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Rajanna Sircilla"
+    },
+    {
+      "id": 589,
+      "name": "ASHWINI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Rajanna Sircilla"
+    },
+    {
+      "id": 590,
+      "name": "APPLE MULTISPECIALITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Rajanna Sircilla"
+    },
+    {
+      "id": 591,
+      "name": "M/S. PRASAD HOSPITALS INDIA PVT LTD.",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 592,
+      "name": "SHANMUKHA VAISHNAVI HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 593,
+      "name": "SAPTAGIRI HOSPITAL(A UNIT OF PADMALAYA HOSPITAL PRIVATE LIMITED)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 594,
+      "name": "SRI SAI DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 595,
+      "name": "CITIZENS SPECIALITY HOSPITALS (A UNIT OF ARTMED HEALTH CARE PVT LTD)",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 596,
+      "name": "KIMS, KONDAPUR",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 597,
+      "name": "MAXIVISION EYE HOSPITALS PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 598,
+      "name": "SUSHILS ACCESS DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 599,
+      "name": "UDBHAVA HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 600,
+      "name": "SRI SRI HOLISTIC HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 601,
+      "name": "ARCHANA HOSPITALS PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 602,
+      "name": "PRANAAM HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 603,
+      "name": "PRIME RETINA EYE CARE CENTRE",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 604,
+      "name": "AGASTYA HOSPITALS (A UNIT OF SRI LAKSHMI NARASIMHA HEALTHCARE PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 605,
+      "name": "OMNI HOSPTIALS( A UNIT OF INCOR HOSPTIALS PVT LTD)",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 606,
+      "name": "SIVA EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 607,
+      "name": "YESHASS NETHRALAYA EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 608,
+      "name": "VASANEYECARE HOSPITAL UNIT OF VASAN HEALTH CAREPVT",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 609,
+      "name": "SINDHU MULTI SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 610,
+      "name": "SANKARA EYE HOSPITALSRIKANCHIKAMAKOTIMEDICALTRUST",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 611,
+      "name": "DR.AGARWALS EYE HOSPITAL REP BY DR.AGARWALS HEALTH CARE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 612,
+      "name": "KRISHNA DENTAL HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 613,
+      "name": "SUMITHRA HOSPITALS PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 614,
+      "name": "SRIKARA HOSPITALS,MIYAPUR",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 615,
+      "name": "OCEAN INTERNATIONAL DENTAL HOSPITALS",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 616,
+      "name": "ARUNA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 617,
+      "name": "SRESHTA ORANGE HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 618,
+      "name": "DANTAM THE DENTAL LOUNGE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 619,
+      "name": "MEDICOVER, NANAKRAMGUDA",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 620,
+      "name": "3D-DDS (DIGITAL DENTAL SOLUTIONS)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 621,
+      "name": "BHAGYALATHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 622,
+      "name": "BHAGYALATHA HOSPITAL DENTAL UNIT",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 623,
+      "name": "SUSEELA NETRALAYA A UNIT OF SUSEELANETRALAYAPVTLTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 624,
+      "name": "GERMANTEN HEALTH CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 625,
+      "name": "SUNRISE HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 626,
+      "name": "ANAND EYE INSTITUTE PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 627,
+      "name": "SINDHU HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 628,
+      "name": "M/S ESWAR EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 629,
+      "name": "SRI MAHALAXMI MAXIVISION EYE HOSPITAL PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 630,
+      "name": "HIMALAYA HOSPITALS A UNIT OF GVSR HEALTH CARE PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 631,
+      "name": "SMART VISION EYE SPECIALITIES PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 632,
+      "name": "S V MULTI SPECIALTY HOSPITALS A DIVISION OF SIDDAVATI HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 633,
+      "name": "S.V.MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 634,
+      "name": "SRI RADHIKA MULTY SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 635,
+      "name": "SHINE N SMILE ADVANCED DENTAL SPECIALTY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 636,
+      "name": "SANGERI MULTISPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 637,
+      "name": "SAIRAM SUPER SPECIALITY HOSPITALS PINK CLOUD MOTHER AND CHILD CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 638,
+      "name": "WELLNESS HOSPITALS(A UNIT OF SWASTH MEDICAL ASSOCIATES)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 639,
+      "name": "DR CARE DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 640,
+      "name": "PAVAN DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 641,
+      "name": "TINY PEARLS DENTAL CARE (A UNIT OF MEDSTONE HEALTHCARE PVT. LTD.)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 642,
+      "name": "YASHODA HOSPITALS, HITECH CITY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 643,
+      "name": "APOLLO HOSPITALS,DRDO",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 644,
+      "name": "DENT INN DENTAL AND IMPLANT CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 645,
+      "name": "AVR DENTO FACIAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 646,
+      "name": "SIRI DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 647,
+      "name": "OLIVES DENTAL WORLD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 648,
+      "name": "SRAVANI HOSPITALS( A UNIT OF CHETTUPALLI HEALTH & RESEARCH PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 649,
+      "name": "OZONE INSTITUTE OF MEDICAL SCIENCES PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 650,
+      "name": "LAKSHMI DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 651,
+      "name": "VIJAYA SUPER SPECIALITY HOSPITAL (A UNIT OF YANALA JYOTHI HOSPITALS PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 652,
+      "name": "SHREYAN DENTAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 653,
+      "name": "VIRAT HOSPITALS (A UNIT OF AYURDHAMA HEALTH CARE LLP)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 654,
+      "name": "SREE IMPLANT AND MAXILLOFACIAL DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 655,
+      "name": "PARAMITHA CHILDRENS HOSPITAL PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 656,
+      "name": "HEALTHCARE HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 657,
+      "name": "TRIDENT DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 658,
+      "name": "VISWAS HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 659,
+      "name": "KAMINENI HOSPITALS, LB NAGAR",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 660,
+      "name": "SMILECARE DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 661,
+      "name": "PADMA NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 662,
+      "name": "OWAISI HOSPITAL AND RESEARCH CENTER",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 663,
+      "name": "SHADAN MEDICAL COLLEGE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 664,
+      "name": "CARE HOSPITALS, GACHIBOWLI",
+      "type": "Private",
+      "nabh": true,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 665,
+      "name": "PRK HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 666,
+      "name": "NOVA DENTAL CLINIQUE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 667,
+      "name": "SIRI VALLABH HOSPITALS PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 668,
+      "name": "M/S PIONEER HOSPITALS (A UNIT OF SHIVOM HEALTH CARE)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 669,
+      "name": "RETINOVA EYE CARE CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 670,
+      "name": "CONTINENTAL HOSPITAL, NANAKRAMGUDA",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 671,
+      "name": "LEGEND HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 672,
+      "name": "SHARADA EYE CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 673,
+      "name": "SRI SAI NETHRALAYA EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 674,
+      "name": "PRISTINE EYE HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 675,
+      "name": "ANKURA HOSPITAL FOR WOMEN AND CHILDREN (A UNIT OF ANKURA HOSPITALS LB NAGAR PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 676,
+      "name": "AVS HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 677,
+      "name": "RUSHCARE HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 678,
+      "name": "SRIKARA HOSPITAL (A UNIT OF SNR GALAXY HOSPITALS HYD PVT LTD)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 679,
+      "name": "URS DENTAL & IMPLANT CENTER",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 680,
+      "name": "SIGNATURE SMILES DENTAL CARE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 681,
+      "name": "SHADNAGAR DENTAL HOSPITAL & IMPLANT CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 682,
+      "name": "PAVANSAIHOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 683,
+      "name": "AKSHAYA DENTAL & IMPLANT CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 684,
+      "name": "VIDYASUPERSPECIALTY DENTAL ANDORTHODONTIC HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 685,
+      "name": "KAMINENI ONCOLOGY PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 686,
+      "name": "OMEGA HOSPITALS,GACHIBOWLI",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 687,
+      "name": "STAR HOSPITALS – A UNIT OF UNIMED HEALTH CARE PVT. LTD.",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 688,
+      "name": "DR SHALINI EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 689,
+      "name": "SHRI KRISHNA MULTI SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 690,
+      "name": "VIVA HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Ranga Reddy"
+    },
+    {
+      "id": 691,
+      "name": "DHARANI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 692,
+      "name": "SWARNA DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 693,
+      "name": "MANJEERA HOSPITAL A UNIT OF SRI MANJEERA SUPER SPECIALITY HOSPITALS PVT LTD",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 694,
+      "name": "M/S.BALAJI HOSPITALS (A UNIT OF DR.SRIDHAR HEALTHCARE PRIVATE LIMITED) - SANGAREDDY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 695,
+      "name": "SRI MYTHRI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 696,
+      "name": "KBR LIFE CARE HOSPITAL A UNIT OF KBRT TRINITY PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 697,
+      "name": "SUNRISE HOSPITA",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 698,
+      "name": "SANROHI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 699,
+      "name": "PANACEA MERIDIAN HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 700,
+      "name": "DHRUVA HOSPITALS A UNIT OF DHRUVA VIJAYA HEALTH CARE SERVICES",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 701,
+      "name": "SIRI MULTI SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 702,
+      "name": "SRI SAI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 703,
+      "name": "WELLNESS HOSPITALS (A UNIT OF WELLNESSPLUS HEALTHCARE LLP)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 704,
+      "name": "SHISHURAKSHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 705,
+      "name": "SAHASRA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 706,
+      "name": "AK PRIDE HOSPITALS.PRIVATE LIMITED",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 707,
+      "name": "GOKUL VENKATESHWARA SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 708,
+      "name": "M/S MEDI STAR HOSPITAL(A UNIT OF SVR HOSPITALS)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 709,
+      "name": "SRI SAANVI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 710,
+      "name": "AMRUTHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 711,
+      "name": "MEDICOVER HOSPITAL, CHANDANAGAR",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 712,
+      "name": "KBR LIFE CARE HOSPITALS (DENTAL SPECIALITIES)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 713,
+      "name": "PADMAVATHI NEURO AND MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 714,
+      "name": "CITY SUPER SPECIALTY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 715,
+      "name": "VINOD MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 716,
+      "name": "M/S, SRI SAI CHILDRENS HOSPITAL, VIKARABAD ROAD,SADASIVAPET, SANGAREDDY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 717,
+      "name": "SAHITHI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 718,
+      "name": "SS DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 719,
+      "name": "MNR MEDICAL COLLEGE AND HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 720,
+      "name": "ARUNDATHI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 721,
+      "name": "SAI DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 722,
+      "name": "SMILE CARE DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Sangareddy"
+    },
+    {
+      "id": 723,
+      "name": "SUSHRUTHA HOSPITAL",
+      "type": "Private",
+      "nabh": true,
+      "district": "Siddipet"
+    },
+    {
+      "id": 724,
+      "name": "ADITHI HOSPITAL A UNIT OF NEW LIFELINE MEDICURE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 725,
+      "name": "PEOPLES SUPERSPECIALITYHOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 726,
+      "name": "SUNDEEP HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 727,
+      "name": "MANASA MATERNITY & NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 728,
+      "name": "TELANGANA SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 729,
+      "name": "LALITHA BHAVANI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 730,
+      "name": "LOHITHSAI HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 731,
+      "name": "SRINIVASA ORTHOPAEDIC HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 732,
+      "name": "SREE SURAKSHA CRITICAL CARE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 733,
+      "name": "RVM CHARITABLE TRUST",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 734,
+      "name": "VENKATA SAI MULTI SPECIALTY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 735,
+      "name": "SURABHI MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 736,
+      "name": "RAJESH KUMAR ORTHOPAEDIC HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 737,
+      "name": "ADHYA EYE CARE AND SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 738,
+      "name": "SRINIVASA SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 739,
+      "name": "SIDDHARTHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 740,
+      "name": "TRINETRA EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 741,
+      "name": "MAMATHA EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 742,
+      "name": "NEW DELHI CENTRE FOR SIGHT",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 743,
+      "name": "M/S.RAVI NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 744,
+      "name": "M/S NISHHTHAA MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 745,
+      "name": "SRI NEELAKANTA MULTISPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 746,
+      "name": "RICH HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 747,
+      "name": "RAMA SMILE CARE SUPERSPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 748,
+      "name": "SAMRAKSHA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 749,
+      "name": "M/S GANESH NETHRALAYA",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 750,
+      "name": "GAYATRI MATERNITY & NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 751,
+      "name": "ABHIRAM DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 752,
+      "name": "LAXMI SRINIVASA DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 753,
+      "name": "SUNRISE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 754,
+      "name": "M/S.IMAGE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 755,
+      "name": "S.V DENTAL CARE SUPERSPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 756,
+      "name": "M/S ASHWATH CHIKDREN'S HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Siddipet"
+    },
+    {
+      "id": 757,
+      "name": "AR EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 758,
+      "name": "VIJAYAKRISHNA MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 759,
+      "name": "SREE EYECARE AND MATERNITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 760,
+      "name": "SHOBA MULTI SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 761,
+      "name": "S V R KIDNEY AND SUPER SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 762,
+      "name": "K S ORTHOPEDIC AND MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 763,
+      "name": "NITHYASRI SUPER SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 764,
+      "name": "MANA AMMA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 765,
+      "name": "HEALTHIFY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 766,
+      "name": "FAMILY DENTAL CLINIC & IMPLANT CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 767,
+      "name": "SREE LAXMI MULTI SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Suryapet"
+    },
+    {
+      "id": 768,
+      "name": "AARTHI KIDNEY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Vikarabad"
+    },
+    {
+      "id": 769,
+      "name": "MAHAVIR GENERAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Vikarabad"
+    },
+    {
+      "id": 770,
+      "name": "MEDICURE HOSPITALS",
+      "type": "Private",
+      "nabh": false,
+      "district": "Vikarabad"
+    },
+    {
+      "id": 771,
+      "name": "SRI ANANTH MULTI SPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Vikarabad"
+    },
+    {
+      "id": 772,
+      "name": "SRI ANANTH DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Vikarabad"
+    },
+    {
+      "id": 773,
+      "name": "TRINETRA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Wanaparthy"
+    },
+    {
+      "id": 774,
+      "name": "SUDHA NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Wanaparthy"
+    },
+    {
+      "id": 775,
+      "name": "SRI SAI MULTI SPECIALITY DENTAL HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Wanaparthy"
+    },
+    {
+      "id": 776,
+      "name": "GREEN STAR HOSPITAL NARSAMPET WARANGAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Warangal"
+    },
+    {
+      "id": 777,
+      "name": "NEW AMMA MULTISPECIALITY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Warangal"
+    },
+    {
+      "id": 778,
+      "name": "PRATHIMA RELIEF INSTITUTE OF MEDICAL SCIENCES (A UNIT OF SAHASRA EDUCATIONAL SOCIETY)",
+      "type": "Private",
+      "nabh": false,
+      "district": "Warangal"
+    },
+    {
+      "id": 779,
+      "name": "MALLIKARJUNA LASER EYE AND SKIN CARE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Warangal"
+    },
+    {
+      "id": 780,
+      "name": "LALITHA NURSING HOME",
+      "type": "Private",
+      "nabh": false,
+      "district": "Warangal"
+    },
+    {
+      "id": 781,
+      "name": "VENKATESHWARA MULTISPECIALTY HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 782,
+      "name": "RAVI CHANDRA SUPER SPECIALITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Warangal"
+    },
+    {
+      "id": 783,
+      "name": "KAKATHIYA EYE HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Hanumakonda"
+    },
+    {
+      "id": 784,
+      "name": "ROHINI MULTI SPECIALITY DENTAL CLINIC",
+      "type": "Private",
+      "nabh": false,
+      "district": "Warangal"
+    },
+    {
+      "id": 785,
+      "name": "AAROGYAMATHA UDUMALA HOSPITAL",
+      "type": "Private",
+      "nabh": false,
+      "district": "Warangal"
+    },
+    {
+      "id": 786,
+      "name": "AJAY HOSPITALS MULI SPECIALITY",
+      "type": "Private",
+      "nabh": false,
+      "district": "Yadadri Bhuvanagiri"
+    },
+    {
+      "id": 787,
+      "name": "DR SUMANTH EYE HOSPITAL AND LASER CENTER",
+      "type": "Private",
+      "nabh": false,
+      "district": "Yadadri Bhuvanagiri"
+    },
+    {
+      "id": 788,
+      "name": "SMILE SIGNATURE DENTAL HOSPITAL & IMPLANT CENTRE",
+      "type": "Private",
+      "nabh": false,
+      "district": "Yadadri Bhuvanagiri"
+    }
+  ]
 }
