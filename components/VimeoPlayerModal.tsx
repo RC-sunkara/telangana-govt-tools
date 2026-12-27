@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { X, PlaySquare, ExternalLink, Copy, Check } from 'lucide-react';
 import { useState } from 'react';
+import AdSenseUnit from '@/components/AdSenseUnit';
 import { useLanguage } from '@/context/LanguageContext';
 
 export interface VimeoModalVideo {
@@ -118,6 +119,11 @@ export default function VimeoPlayerModal({ video, onClose }: VimeoPlayerModalPro
               <span>{lang === 'te' ? 'Vimeo లో తెరవండి' : 'Open on Vimeo'}</span>
             </button>
           </div>
+        </div>
+
+        {/* Policy-Safe Non-Blocking Companion Ad Slot (renders only when numeric slot ID is configured) */}
+        <div className="hidden has-[aside]:block bg-[#edf1f6] px-4 sm:px-5 py-3 border-t border-slate-300/60">
+          <AdSenseUnit slotId="video-modal-ad" format="leaderboard" hideWhenInactive />
         </div>
       </div>
     </div>

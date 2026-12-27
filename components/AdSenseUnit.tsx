@@ -18,17 +18,28 @@ declare global {
 interface AdSenseUnitProps {
   slotId: string;
   format?: 'leaderboard' | 'in-feed' | 'rectangle';
+  hideWhenInactive?: boolean;
 }
 
-const CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '';
+const RAW_CLIENT = (process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '')
+  .trim()
+  .replace(/^["']|["']$/g, '');
+const CLIENT_ID = /^ca-pub-\d{10,20}$/.test(RAW_CLIENT)
+  ? RAW_CLIENT
+  : 'ca-pub-4992313564428202';
 const SLOT_MAP: Record<string, string | undefined> = {
   'sidebar-slim-ad': process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR,
   'workspace-top-ad': process.env.NEXT_PUBLIC_ADSENSE_SLOT_TOP,
   'workspace-mid-ad': process.env.NEXT_PUBLIC_ADSENSE_SLOT_MID,
   'workspace-bottom-ad': process.env.NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM,
+  'video-modal-ad': process.env.NEXT_PUBLIC_ADSENSE_SLOT_VIDEO_MODAL,
 };
 
-export default function AdSenseUnit({ slotId, format = 'leaderboard' }: AdSenseUnitProps) {
+export default function AdSenseUnit({
+  slotId,
+  format = 'leaderboard',
+  hideWhenInactive = false,
+}: AdSenseUnitProps) {
   const pushedRef = useRef(false);
   const numericSlot = SLOT_MAP[slotId]?.trim() || '';
   const isLive = CLIENT_ID.startsWith('ca-pub-') && /^\d+$/.test(numericSlot);
@@ -60,6 +71,8 @@ export default function AdSenseUnit({ slotId, format = 'leaderboard' }: AdSenseU
       </aside>
     );
   }
+
+  if (hideWhenInactive) return null;
 
   return (
     <aside
