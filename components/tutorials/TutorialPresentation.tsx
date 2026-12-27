@@ -613,7 +613,7 @@ export default function TutorialPresentation({
       <div className="hidden print:block space-y-5">
         <div className="border-b-2 border-slate-900 pb-3">
           <p className="text-xs font-bold uppercase text-emerald-700">
-            TG Govt Service Suite — Deck {tutorial.number} • {tutorial.formCode} • {tutorial.role}
+            TG Employee Services Hub — Deck {tutorial.number} • {tutorial.formCode} • {tutorial.role}
           </p>
           <h1 className="text-2xl font-extrabold text-slate-900">
             {lang === 'te' ? tutorial.title.te : tutorial.title.en}

@@ -21,6 +21,9 @@ export async function generateMetadata({
   return {
     title: `${tutorial.number}. ${tutorial.title.en} (${tutorial.formCode})`,
     description: `${tutorial.summary.en} Interactive bilingual EN/TE presentation — 100% free & anonymous.`,
+    alternates: {
+      canonical: `/tutorials/${slug}`,
+    },
   };
 }
 

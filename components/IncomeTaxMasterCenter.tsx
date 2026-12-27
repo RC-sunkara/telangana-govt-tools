@@ -67,7 +67,7 @@ export default function IncomeTaxMasterCenter() {
   const { lang } = useLanguage();
   const [fy, setFy] = useState<'2025-26' | '2026-27'>('2026-27');
   const [basicPay, setBasicPay] = useState(45960);
-  const [daPercent, setDaPercent] = useState(33.67);
+  const [daPercent, setDaPercent] = useState(40.04);
   const [hraPct, setHraPct] = useState(17);
   const [otherMonthly, setOtherMonthly] = useState(0);
   const [isCps, setIsCps] = useState(true);

@@ -37,15 +37,6 @@ function fisherYates<T>(arr: T[]): T[] {
   return copy;
 }
 
-function triggerLocalPdfDownload(fileName: string) {
-  const a = document.createElement('a');
-  a.href = `/official-pdfs/${fileName}`;
-  a.download = fileName;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
 export default function UnifiedPracticeHub() {
   const { lang } = useLanguage();
   const [subMode, setSubMode] = useState<'mock' | 'assignments'>('mock');
@@ -492,7 +483,7 @@ export default function UnifiedPracticeHub() {
       <PdfReaderModal
         pdf={readerPdf}
         onClose={() => setReaderPdf(null)}
-        onDownload={triggerLocalPdfDownload}
+        readOnly
       />
     </div>
   );

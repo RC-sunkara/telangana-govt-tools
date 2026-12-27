@@ -39,7 +39,7 @@ export default function SalaryCalculatorSuite() {
   // Shared Employee Pay Inputs (100% local & anonymous)
   const [cadreIdx, setCadreIdx] = useState(4); // Senior Assistant default
   const [basicPay, setBasicPay] = useState(45960);
-  const [daPct, setDaPct] = useState(37.31);
+  const [daPct, setDaPct] = useState(40.04);
   const [hraPct, setHraPct] = useState(17);
   const [cca, setCca] = useState(0);
   const [otherAllow, setOtherAllow] = useState(0);

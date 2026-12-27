@@ -35,8 +35,8 @@ export const MOCK_TEST_SETS: {
     id: 'all',
     labelEn: 'Grand Mock (30 Qs)',
     labelTe: 'మొత్తం గ్రాండ్ మాక్ (30 ప్రశ్నలు)',
-    subEn: 'All 40 Official PDFs Mixed',
-    subTe: 'అన్ని PDFల నుండి కలిపి',
+    subEn: 'All 40 Office Manuals Mixed',
+    subTe: 'అన్ని 40 ఆఫీస్ మాన్యువల్స్ నుండి కలిపి',
     durationMins: 30,
   },
   {
