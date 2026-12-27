@@ -11,7 +11,8 @@ export type LetterCategory =
   | 'CHILD_CARE_LEAVE'
   | 'EXTRAORDINARY_LEAVE'
   | 'PASSPORT_NOC'
-  | 'SERVICE_BOOK_ENTRY';
+  | 'SERVICE_BOOK_ENTRY'
+  | 'JOINING_REPORT';
 
 export interface LetterFieldConfig {
   key: string;
@@ -319,5 +320,30 @@ export const SERVICE_LETTER_TEMPLATES: ServiceLetterTemplate[] = [
       `I have ${d.entryType || 'completed a service milestone'} vide ${d.orderDetails || '[Order Details]'}. Kindly record and attest this entry in my original Service Register.`,
     ],
     enclosures: ['Self-attested copy of supporting Proceedings / Certificate.'],
+  },
+  {
+    id: 'JOINING_REPORT',
+    group: 'medical',
+    name: 'Joining Report (After Medical / EL Leave)',
+    nameTe: 'జాయినింగ్ రిపోర్ట్ (మెడికల్ / EL తర్వాత)',
+    aoTipEn: 'Most common Treasury objection! Always attach the Medical Fitness Certificate in original when rejoining from Medical/Commuted leave.',
+    aoTipTe: 'మెడికల్/EL తర్వాత ట్రెజరీలో ఎక్కువగా ఆబ్జెక్షన్ వచ్చేది జాయినింగ్ రిపోర్ట్ లేకపోవడం వల్లే! ఫిట్‌నెస్ సర్టిఫికెట్ ఒరిజినల్ తప్పకుండా జత చేయండి.',
+    subjectLine: 'Establishment – Reporting for Duty on [JOIN_DATE] FN after expiry of [LEAVE_TYPE] – Reg.',
+    referenceDefault: 'TG Leave Rules — Assumption of Charge & Medical Fitness Instructions.',
+    dynamicFields: [
+      { key: 'leaveType', label: 'Leave Type Availed', placeholder: 'e.g., Medical / Commuted / Earned Leave', type: 'text' },
+      { key: 'fromDate', label: 'Leave From Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'toDate', label: 'Leave To Date', placeholder: 'DD-MM-YYYY', type: 'text' },
+      { key: 'joinDate', label: 'Date of Rejoining', placeholder: 'DD-MM-YYYY', type: 'text' },
+    ],
+    buildBodyParagraphs: (d, emp) => [
+      `I submit that I availed ${d.leaveType || 'sanctioned leave'} from ${d.fromDate || '[From Date]'} to ${d.toDate || '[To Date]'} while working as ${emp.designation || '[Designation]'} in ${emp.office || '[Office Name]'}.`,
+      `On expiry of the said leave, I hereby report for duty in the Forenoon of ${d.joinDate || '[Rejoining Date]'}. If reporting from Medical / Commuted Leave, the original Medical Fitness Certificate issued by the competent medical officer is enclosed herewith.`,
+      `I request that my joining report may kindly be accepted and the leave period regularized in my Service Register and payroll records.`,
+    ],
+    enclosures: [
+      'Original Medical Fitness Certificate (mandatory for Medical / Commuted Leave).',
+      'Copy of leave sanction proceedings (if already issued).',
+    ],
   },
 ];

@@ -123,6 +123,11 @@ export default function SalaryCalculatorSuite({
   const dcrgPayable = Math.min(1600000, dcrgRaw);
   const safeElDays = Math.min(300, Math.max(0, finalElDays));
   const elEncashment = Math.round(((lastBasic + Math.round((lastBasic * drPct) / 100)) * safeElDays) / 30);
+  // Family Pension (TG Revised Pension Rules 1980: 30% Ordinary, 50% Enhanced up to 7 yrs)
+  const ordFamilyBasic = Math.max(9500, Math.round(lastBasic * 0.3));
+  const ordFamilyWithDr = ordFamilyBasic + Math.round((ordFamilyBasic * drPct) / 100);
+  const enhFamilyBasic = Math.max(9500, Math.round(lastBasic * 0.5));
+  const enhFamilyWithDr = enhFamilyBasic + Math.round((enhFamilyBasic * drPct) / 100);
 
   const downloadPayslipCsv = () => {
     const rows = [
@@ -655,6 +660,27 @@ export default function SalaryCalculatorSuite({
               <p className="text-xs font-bold text-amber-700">Final EL Encashment ({safeElDays}d)</p>
               <p className="text-2xl font-extrabold text-amber-950 mt-1">{fmtRs(elEncashment)}</p>
               <p className="text-[11px] text-slate-500">Max 300 days (EL + HPL)</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-300/60">
+            <div className="neu-inset-sm rounded-2xl p-4 space-y-1">
+              <p className="text-xs font-bold text-emerald-700">
+                {lang === 'te' ? 'సాధారణ కుటుంబ పెన్షన్ (30% + DR)' : 'Ordinary Family Pension (30% + DR)'}
+              </p>
+              <p className="text-xl font-extrabold text-slate-900">{fmtRs(ordFamilyWithDr)}/mo</p>
+              <p className="text-[11px] text-slate-500">
+                Basic: {fmtRs(ordFamilyBasic)} + DR ({drPct}%): {fmtRs(ordFamilyWithDr - ordFamilyBasic)}
+              </p>
+            </div>
+            <div className="neu-inset-sm rounded-2xl p-4 space-y-1">
+              <p className="text-xs font-bold text-sky-700">
+                {lang === 'te' ? 'మెరుగైన కుటుంబ పెన్షన్ (50% + DR • 7 ఏళ్లు)' : 'Enhanced Family Pension (50% + DR • 7 Yrs)'}
+              </p>
+              <p className="text-xl font-extrabold text-slate-900">{fmtRs(enhFamilyWithDr)}/mo</p>
+              <p className="text-[11px] text-slate-500">
+                Basic: {fmtRs(enhFamilyBasic)} + DR ({drPct}%): {fmtRs(enhFamilyWithDr - enhFamilyBasic)} (min ₹9,500 basic)
+              </p>
             </div>
           </div>
         </div>

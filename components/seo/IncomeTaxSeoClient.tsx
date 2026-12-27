@@ -54,6 +54,54 @@ export default function IncomeTaxSeoClient() {
         </p>
       </div>
       <IncomeTaxMasterCenter />
+
+      {/* Slab Reference Table (Crawlable Static HTML) */}
+      <section className="neu-raised rounded-3xl p-5 sm:p-6 space-y-4">
+        <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+          {lang === 'te'
+            ? 'FY 2025–26 & FY 2026–27 ఆదాయపు పన్ను స్లాబ్‌లు (కొత్త vs పాత విధానం)'
+            : 'FY 2025–26 & FY 2026–27 Income Tax Slabs (New vs Old Regime)'}
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div className="neu-inset-sm rounded-2xl p-4">
+            <h3 className="font-extrabold text-emerald-800 mb-2">New Tax Regime (Default)</h3>
+            <table className="w-full text-left border-collapse">
+              <tbody className="divide-y divide-slate-200/80">
+                <tr><td className="py-1.5">Up to ₹4,00,000</td><td className="py-1.5 text-right font-bold">Nil (0%)</td></tr>
+                <tr><td className="py-1.5">₹4,00,001 – ₹8,00,000</td><td className="py-1.5 text-right font-bold">5%</td></tr>
+                <tr><td className="py-1.5">₹8,00,001 – ₹12,00,000</td><td className="py-1.5 text-right font-bold">10%</td></tr>
+                <tr><td className="py-1.5">₹12,00,001 – ₹16,00,000</td><td className="py-1.5 text-right font-bold">15%</td></tr>
+                <tr><td className="py-1.5">₹16,00,001 – ₹20,00,000</td><td className="py-1.5 text-right font-bold">20%</td></tr>
+                <tr><td className="py-1.5">₹20,00,001 – ₹24,00,000</td><td className="py-1.5 text-right font-bold">25%</td></tr>
+                <tr><td className="py-1.5">Above ₹24,00,000</td><td className="py-1.5 text-right font-bold">30%</td></tr>
+              </tbody>
+            </table>
+            <p className="mt-2 text-[11px] text-slate-600">
+              Standard Deduction ₹75,000 + Sec 87A rebate up to ₹12L taxable (₹12.75L gross = ₹0 tax) + 4% Health &amp; Education Cess.
+            </p>
+          </div>
+          <div className="neu-inset-sm rounded-2xl p-4">
+            <h3 className="font-extrabold text-slate-800 mb-2">Old Tax Regime (Optional)</h3>
+            <table className="w-full text-left border-collapse">
+              <tbody className="divide-y divide-slate-200/80">
+                <tr><td className="py-1.5">Up to ₹2,50,000</td><td className="py-1.5 text-right font-bold">Nil (0%)</td></tr>
+                <tr><td className="py-1.5">₹2,50,001 – ₹5,00,000</td><td className="py-1.5 text-right font-bold">5%</td></tr>
+                <tr><td className="py-1.5">₹5,00,001 – ₹10,00,000</td><td className="py-1.5 text-right font-bold">20%</td></tr>
+                <tr><td className="py-1.5">Above ₹10,00,000</td><td className="py-1.5 text-right font-bold">30%</td></tr>
+              </tbody>
+            </table>
+            <p className="mt-2 text-[11px] text-slate-600">
+              Standard Deduction ₹50,000 + PT ₹2,400 + Sec 80C/80D/80CCD(1B)/HRA/24(b) + Sec 87A rebate up to ₹5L taxable + 4% Cess.
+            </p>
+          </div>
+        </div>
+        <p className="text-xs text-slate-600 leading-relaxed">
+          {lang === 'te'
+            ? 'సూచన: GPF/TSGLI/GIS/EHS/హోమ్ లోన్ వడ్డీ అన్నీ కలిపి భారీ మినహాయింపులు లేకపోతే చాలా మంది ప్రభుత్వ ఉద్యోగులకు కొత్త పన్ను విధానమే తక్కువ ట్యాక్స్ చూపిస్తుంది. బకాయిలు ఉన్నప్పుడు Form 10E తప్పకుండా వేయండి.'
+            : 'Practical DDO Desk Note: For most Telangana salaried employees whose annual deductions stay modest, the New Tax Regime produces lower TDS—especially for CPS staff claiming the 14% employer match under Sec 80CCD(2). Submit Form-16 proof copies to your DDO before January/February to avoid excess March TDS.'}
+        </p>
+      </section>
+
       <section className="neu-raised rounded-3xl p-5 sm:p-6 space-y-3">
         <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
           {lang === 'te'
@@ -77,6 +125,7 @@ export default function IncomeTaxSeoClient() {
           ))}
         </div>
       </section>
+
       <AdSenseUnit slotId="workspace-mid-ad" format="in-feed" />
       <ToolFaqBlock
         titleEn="Income Tax FAQs — Govt Employees"

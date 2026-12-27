@@ -38,7 +38,7 @@ const SLOT_MAP: Record<string, string | undefined> = {
 export default function AdSenseUnit({
   slotId,
   format = 'leaderboard',
-  hideWhenInactive = false,
+  hideWhenInactive = true,
 }: AdSenseUnitProps) {
   const pushedRef = useRef(false);
   const numericSlot = SLOT_MAP[slotId]?.trim() || '';

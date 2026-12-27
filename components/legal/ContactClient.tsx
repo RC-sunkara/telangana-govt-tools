@@ -70,6 +70,17 @@ export default function ContactClient() {
           </button>
         </div>
 
+        <div className="neu-inset-sm rounded-2xl p-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+          <p className="font-bold text-slate-900">
+            {lang === 'te' ? 'సమాధానం సమయం & సహాయం' : 'Response Time & Topics We Handle'}
+          </p>
+          <p>
+            {lang === 'te'
+              ? 'సాధారణంగా 2–3 పని దినాల్లో స్పందిస్తాము. DA/HRA/GO అప్‌డేట్‌లు, క్యాలిక్యులేటర్ సవరణలు, సెలవు ఫార్మాట్ సూచనలు & ప్రకటనల వివరాల కోసం సంప్రదించండి.'
+              : 'We typically respond within 2–3 business days. Write to us for new Telangana G.O. references, formula corrections, leave-template suggestions, broken manual reports, or advertising inquiries.'}
+          </p>
+        </div>
+
         <div className="neu-inset-sm rounded-2xl p-4 flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
           <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
           <p>

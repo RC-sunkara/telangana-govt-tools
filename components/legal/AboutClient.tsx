@@ -81,10 +81,19 @@ export default function AboutClient() {
                 <BookOpen className="h-5 w-5 text-emerald-700" aria-hidden="true" />
                 <h2 className="font-bold text-slate-900 text-sm">IFMIS, Leave &amp; Manuals</h2>
                 <p className="text-xs text-slate-600">
-                  13 A4 Word (.docx) leave templates, 61 IFMIS Tutorial Videos, 16 slide guides, 40 read-only office
+                  14 A4 Word (.docx) leave templates (incl. Joining Report), 61 IFMIS videos, 16 slide guides, 40 read-only office
                   manuals, Typing Master &amp; rotating mock tests.
                 </p>
               </div>
+            </div>
+            <div className="neu-inset-sm rounded-2xl p-4 space-y-2 text-xs sm:text-sm text-slate-700">
+              <h2 className="font-bold text-slate-900">Editorial Sources &amp; Update Policy</h2>
+              <p>
+                Calculators and guides are maintained using publicly issued Telangana Finance Department orders
+                (including RPS 2020 G.O.Ms.No.51 and DA/DR G.O.Ms.Nos. 128 &amp; 130), Government of India Income Tax
+                slabs (FY 2025–26 &amp; FY 2026–27), Telangana Revised Pension Rules 1980, DTA Treasury manuals, and
+                Dr. MCRHRD Institute compendiums.
+              </p>
             </div>
             <div className="neu-inset-sm rounded-2xl p-4 flex items-start gap-2.5 text-xs sm:text-sm text-emerald-950">
               <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
