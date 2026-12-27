@@ -8,6 +8,11 @@ const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://tgdesk.in').repla
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/`, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${BASE_URL}/salary-calculator`, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${BASE_URL}/income-tax-calculator`, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${BASE_URL}/pension-calculator`, changeFrequency: 'monthly', priority: 0.95 },
+    { url: `${BASE_URL}/leave-applications`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/departmental-tests`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/typing-master`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${BASE_URL}/about`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${BASE_URL}/contact`, changeFrequency: 'yearly', priority: 0.5 },

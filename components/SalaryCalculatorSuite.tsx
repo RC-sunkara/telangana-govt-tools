@@ -32,9 +32,13 @@ function fmtRs(n: number) {
   return `₹${Math.round(n).toLocaleString('en-IN')}`;
 }
 
-export default function SalaryCalculatorSuite() {
+export default function SalaryCalculatorSuite({
+  initialTab = 'payslip',
+}: {
+  initialTab?: CalcTab;
+} = {}) {
   const { lang } = useLanguage();
-  const [tab, setTab] = useState<CalcTab>('payslip');
+  const [tab, setTab] = useState<CalcTab>(initialTab);
 
   // Shared Employee Pay Inputs (100% local & anonymous)
   const [cadreIdx, setCadreIdx] = useState(4); // Senior Assistant default
