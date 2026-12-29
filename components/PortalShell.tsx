@@ -10,6 +10,7 @@ import {
   Library,
   BookOpen,
   HeartPulse,
+  Scale,
   ShieldCheck,
   Menu,
   X,
@@ -23,6 +24,7 @@ import TypingMasterArena from '@/components/TypingMasterArena';
 import SyllabusDownloadsHub from '@/components/SyllabusDownloadsHub';
 import UnifiedPracticeHub from '@/components/UnifiedPracticeHub';
 import NehsGuideClient from '@/components/seo/NehsGuideClient';
+import GoDeskHub from '@/components/GoDeskHub';
 import QuickJumpSearch from '@/components/QuickJumpSearch';
 
 const ServiceLetterGenerator = dynamic(
@@ -44,7 +46,8 @@ export type HubTabId =
   | 'typing'
   | 'syllabus'
   | 'tests'
-  | 'nehs-guide';
+  | 'nehs-guide'
+  | 'go-desk';
 
 /**
  * Single Unified App Shell — ZERO duplicate menus, ZERO Hero splash,
@@ -67,6 +70,7 @@ const VALID_TABS: HubTabId[] = [
   'syllabus',
   'tests',
   'nehs-guide',
+  'go-desk',
 ];
 
 export default function PortalShell() {
@@ -126,6 +130,7 @@ export default function PortalShell() {
     { id: 'syllabus', num: '05', labelEn: 'Departmental Tests & Office Manuals', labelTe: 'డిపార్ట్‌మెంటల్ టెస్ట్ & ఆఫీస్ మాన్యువల్స్', icon: Library },
     { id: 'tests', num: '06', labelEn: 'Tests & Assignments', labelTe: 'టెస్ట్ & అసైన్‌మెంట్', icon: BookOpen },
     { id: 'nehs-guide', num: '07', labelEn: 'NEHS Health Guide', labelTe: 'NEHS హెల్త్ గైడ్', icon: HeartPulse },
+    { id: 'go-desk', num: '08', labelEn: 'G.O. Hub & Desk Tools', labelTe: 'G.O. హబ్ & డెస్క్ టూల్స్', icon: Scale },
   ];
 
   const selectTab = (id: HubTabId) => {
@@ -319,6 +324,8 @@ export default function PortalShell() {
           {activeTab === 'tests' && <UnifiedPracticeHub />}
 
           {activeTab === 'nehs-guide' && <NehsGuideClient embedded />}
+
+          {activeTab === 'go-desk' && <GoDeskHub />}
 
           {/* Balanced Slim Bottom Ads */}
           <AdSenseUnit slotId="workspace-mid-ad" format="in-feed" />

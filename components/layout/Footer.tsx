@@ -18,6 +18,9 @@ export default function Footer() {
             { path: '/leave-applications', en: 'Leave Formats', te: 'సెలవు దరఖాస్తులు' },
             { path: '/departmental-tests', en: 'Dept Tests & Manuals', te: 'డిపార్ట్‌మెంటల్ టెస్ట్' },
             { path: '/guides', en: 'IFMIS Guides', te: 'IFMIS గైడ్‌లు' },
+            { path: '/go-hub', en: 'G.O. Hub', te: 'G.O. హబ్' },
+            { path: '/bill-objections', en: 'Bill Objections', te: 'బిల్ ఆబ్జెక్షన్లు' },
+            { path: '/pay-fixation', en: 'FR 22-B / DA Ledger', te: 'FR 22-B / DA లెడ్జర్' },
             { path: '/typing-master', en: 'Typing Master', te: 'టైపింగ్ మాస్టర్' },
           ].map((tool) => (
             <Link

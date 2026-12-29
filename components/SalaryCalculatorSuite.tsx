@@ -15,6 +15,7 @@ import {
   Copy,
   Check,
   RotateCcw,
+  Scale,
 } from 'lucide-react';
 import {
   TG_MASTER_SCALE_STAGES,
@@ -34,9 +35,10 @@ import {
 } from '@/data/tgPayScaleData';
 import IncomeTaxMasterCenter from '@/components/IncomeTaxMasterCenter';
 import OfficeUtilitiesHub from '@/components/OfficeUtilitiesHub';
+import PayFixationAndArrearsStudio from '@/components/PayFixationAndArrearsStudio';
 import { useLanguage } from '@/context/LanguageContext';
 
-type CalcTab = 'payslip' | 'changes' | 'pension' | 'tax' | 'office';
+type CalcTab = 'payslip' | 'changes' | 'fixation' | 'pension' | 'tax' | 'office';
 
 function fmtRs(n: number) {
   return `₹${Math.round(n).toLocaleString('en-IN')}`;
@@ -349,6 +351,7 @@ export default function SalaryCalculatorSuite({
   const tabs: { id: CalcTab; icon: typeof Wallet; en: string; te: string }[] = [
     { id: 'payslip', icon: Wallet, en: 'Salary & Payslip', te: 'జీతం & పే-స్లిప్' },
     { id: 'changes', icon: TrendingUp, en: 'Increment / DA / PRC', te: 'ఇంక్రిమెంట్ / DA / PRC' },
+    { id: 'fixation', icon: Scale, en: 'FR 22-B / DA Ledger / Diff', te: 'FR 22-B / DA లెడ్జర్ / పోలిక' },
     { id: 'pension', icon: UserCheck, en: 'Pensioner View', te: 'పెన్షనర్ లెక్క' },
     { id: 'tax', icon: Calculator, en: 'Income Tax & Sections', te: 'ఆదాయపు పన్ను & సెక్షన్లు' },
     { id: 'office', icon: Briefcase, en: 'Office Utilities', te: 'ఆఫీస్ టూల్స్' },
@@ -923,6 +926,9 @@ export default function SalaryCalculatorSuite({
           </div>
         </div>
       )}
+
+      {/* === 2B. FR 22-B FIXATION, DA ARREAR LEDGER & CSV DIFF === */}
+      {tab === 'fixation' && <PayFixationAndArrearsStudio />}
 
       {/* === 3. PENSIONER VIEW === */}
       {tab === 'pension' && (

@@ -24,6 +24,8 @@ const QUICK_JUMP_ITEMS: QuickJumpItem[] = [
   { id: 'manuals', tab: 'syllabus', en: 'Office Manuals (40) & Dept Tests (17)', te: 'ఆఫీస్ మాన్యువల్స్ & డిపార్ట్‌మెంటల్ టెస్ట్', keywords: 'manual pdf tgpsc departmental test code pc 008 141 financial code treasury code dom mcrhrd' },
   { id: 'tests', tab: 'tests', en: 'Mock Tests & Assignments', te: 'మాక్ టెస్ట్ & అసైన్‌మెంట్', keywords: 'mock test quiz assignment practice exam questions' },
   { id: 'nehs', tab: 'nehs-guide', en: 'NEHS 1.5% Guide & Hospital Finder', te: 'NEHS 1.5% గైడ్ & ఆసుపత్రులు', keywords: 'nehs ehs health card hospital pincode 500081 506001 nabh wellness room slab helpline 104 7042420033' },
+  { id: 'go-hub', tab: 'go-desk', en: 'G.O. Hub, Objection Doctor & Glossary', te: 'G.O. హబ్, ఆబ్జెక్షన్లు & పదకోశం', keywords: 'go order 130 128 51 53 54 55 56 45 79 145 153 bill objection hoa lpc sr audit ddo calendar leave bridge glossary daily note' },
+  { id: 'fr22b', tab: 'tax-office', en: 'FR 22-B Fixation, DA Ledger & CSV Diff', te: 'FR 22-B ఫిక్సేషన్ & DA లెడ్జర్', keywords: 'fr 22b promotion fixation dni option da arrear ledger csv diff salary drop' },
 ];
 
 export default function QuickJumpSearch({
