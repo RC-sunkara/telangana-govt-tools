@@ -74,7 +74,9 @@ export default function NehsHospitalFinder() {
     const loadDirectory = async () => {
       setLoading(true);
       try {
-        const res = await fetch('/data/nehs-hospitals.json', { cache: 'force-cache' });
+        const res = await fetch('/data/nehs-hospitals.json?v=2026-12-28-788', {
+          cache: 'no-cache',
+        });
         if (!res.ok) return;
         const json = (await res.json()) as NehsDirectoryPayload;
         if (active && Array.isArray(json.hospitals)) {
