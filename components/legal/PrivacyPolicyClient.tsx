@@ -52,9 +52,9 @@ export default function PrivacyPolicyClient() {
             <section>
               <h2 className="text-lg font-bold text-slate-900">3. డిసెంబర్ 2029 వరకు పూర్తిగా ఉచితం &amp; ప్రకటనలు</h2>
               <p className="mt-1">
-                అన్ని క్యాలిక్యులేటర్లు, సెలవు దరఖాస్తులు, IFMIS ట్యుటోరియల్స్, టైపింగ్ మాస్టర్ &amp;
-                ఆఫీస్ మాన్యువల్స్ పూర్తిగా ఉచితం. ఎటువంటి పేమెంట్ గేట్‌వే లేదు; భవిష్యత్తులో సాధారణ ప్రకటనలు
-                (Google AdSense) సైట్ నిర్వహణకు సాయం చేస్తాయి.
+                అన్ని క్యాలిక్యులేటర్లు, సెలవు దరఖాస్తులు, IFMIS ట్యుటోరియల్స్, టైపింగ్ మాస్టర్, G.O. హబ్,
+                URL చెక్ &amp; ఆఫీస్ మాన్యువల్స్ పూర్తిగా ఉచితం. ఎటువంటి పేమెంట్ గేట్‌వే లేదు; సాధారణ ప్రకటనలు
+                (Google AdSense) సైట్ నిర్వహణకు సాయం చేస్తాయి. URL చెక్ &amp; CSV పోలిక పూర్తిగా మీ బ్రౌజర్‌లోనే జరుగుతాయి (సర్వర్‌కు పంపవు).
               </p>
             </section>
             <section>
@@ -110,9 +110,10 @@ export default function PrivacyPolicyClient() {
             <section>
               <h2 className="text-lg font-bold text-slate-900">3. Free AdSense-Only Mode</h2>
               <p className="mt-1">
-                All calculators, leave templates, IFMIS tutorials, Typing Master, and manuals on{' '}
-                <strong>tgdesk.in</strong> are free until December 2029 with zero payment gateways. Non-intrusive
-                advertising (such as Google AdSense) supports free hosting and maintenance.
+                All calculators, leave templates, IFMIS tutorials, Typing Master, G.O. Hub, Bill Objection Doctor,
+                URL Safety Checker, and manual summaries on <strong>tgdesk.in</strong> are free until December 2029 with
+                zero payment gateways. Non-intrusive advertising (Google AdSense) supports free hosting and maintenance.
+                URL checks and CSV slip diffs run strictly inside browser memory with zero uploads.
               </p>
             </section>
             <section>

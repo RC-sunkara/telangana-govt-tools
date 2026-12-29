@@ -271,8 +271,8 @@ export default function NehsHospitalFinder() {
             </h2>
           </div>
           {hasDirectoryData && directory?.lastUpdated && (
-            <span className="rounded-full bg-emerald-100 text-emerald-900 px-3 py-1 text-[11px] font-bold">
-              {lang === 'te' ? `చివరి అప్‌డేట్: ${directory.lastUpdated}` : `Last Verified: ${directory.lastUpdated}`}
+            <span className="rounded-full bg-amber-100 text-amber-950 border border-amber-300/70 px-3 py-1 text-[11px] font-bold">
+              {lang === 'te' ? `స్నాప్‌షాట్: ${directory.lastUpdated} — లైవ్ తనిఖీ చేయండి` : `Snapshot: ${directory.lastUpdated} — Verify Live`}
             </span>
           )}
         </div>

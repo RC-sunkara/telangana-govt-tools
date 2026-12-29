@@ -21,6 +21,11 @@ export default function Footer() {
             { path: '/go-hub', en: 'G.O. Hub', te: 'G.O. హబ్' },
             { path: '/bill-objections', en: 'Bill Objections', te: 'బిల్ ఆబ్జెక్షన్లు' },
             { path: '/pay-fixation', en: 'FR 22-B / DA Ledger', te: 'FR 22-B / DA లెడ్జర్' },
+            { path: '/portals', en: 'Official Portals', te: 'అధికారిక పోర్టల్స్' },
+            { path: '/url-check', en: 'URL Safety Check', te: 'URL సేఫ్టీ చెక్' },
+            { path: '/go-verify', en: 'G.O. Verify Helper', te: 'G.O. తనిఖీ సహాయకుడు' },
+            { path: '/helplines', en: 'Helplines Triage', te: 'హెల్ప్‌లైన్ గైడ్' },
+            { path: '/sources', en: 'Sources Ledger', te: 'మూలాల పట్టిక' },
             { path: '/typing-master', en: 'Typing Master', te: 'టైపింగ్ మాస్టర్' },
           ].map((tool) => (
             <Link

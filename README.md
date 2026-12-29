@@ -16,6 +16,14 @@ Free, anonymous, bilingual (English & everyday Telangana Telugu) workspace for T
 7. **NEHS Health Guide** — 2026 1.5% NEHS calculator, room entitlement slabs, double-deduction refund rules & hospital/wellness finder (59 Govt reference + 788 Private entries).
 8. **G.O. Hub & Office Desk Tools** — 14 verified plain-language G.O. summaries (`/go-hub`), Bill Return Doctor for 14 Treasury/STO objections + 10 pre-submission checklists (`/bill-objections`), calendar-rotated Daily Office Note (18 cards), anonymous printable 30-point SR Self-Audit, 12-month indicative DDO compliance calendar, Leave Bridge Planner & 50-term Plain-Telugu Glossary with optional browser read-aloud.
 
+## Standalone Official Directory & Safety Routes
+
+- **`/portals`** — Curated Official Telangana & Central Portal Launchpad (`Official .gov.in ↗` vs `Official Partner ↗` badges, literal hostnames, role filters, zero iframes/proxies).
+- **`/url-check`** — 100% local in-browser `.gov.in` URL Safety Checker (zero network requests; flags spoofed domains, shorteners, HTTP, IP hosts, and suspicious APKs).
+- **`/go-verify`** — G.O. Citation Builder, local lookup against `GO_INTELLIGENCE_ENTRIES`, and WhatsApp fake-forward red flags.
+- **`/helplines`** — "Before You Call Any Helpline" role-based triage ladder (docs checklist + L1→L2→L3 escalation + verified public helplines only).
+- **`/sources`** — Auto-rendered master source freshness ledger (`data/officialSources.ts`) plus editorial & AdSense cookie disclosure.
+
 ## Local Development
 
 ```bash

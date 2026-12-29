@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Scale, FileWarning, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { Scale, FileWarning, Sparkles, ExternalLink, ShieldCheck, SearchCheck, PhoneCall, BookMarked } from 'lucide-react';
 import GoIntelligenceHub from '@/components/GoIntelligenceHub';
 import BillObjectionDoctor from '@/components/BillObjectionDoctor';
 import DailyEngagementHub from '@/components/DailyEngagementHub';
@@ -56,6 +57,34 @@ export default function GoDeskHub({
           );
         })}
       </div>
+
+      <nav
+        aria-label={lang === 'te' ? 'అధికారిక పోర్టల్ మరియు భద్రతా లింకులు' : 'Official directory and safety tools'}
+        className="flex flex-wrap items-center gap-2 rounded-2xl border border-emerald-200/70 bg-emerald-50/50 p-2.5"
+      >
+        <span className="px-2 text-[11px] font-bold uppercase tracking-wide text-emerald-900">
+          {lang === 'te' ? 'డైరెక్టరీ & భద్రత:' : 'Directory & Safety:'}
+        </span>
+        {[
+          { href: '/portals', icon: ExternalLink, en: 'Official Portals', te: 'అధికారిక పోర్టల్స్' },
+          { href: '/url-check', icon: ShieldCheck, en: 'URL Safety Check', te: 'URL సేఫ్టీ చెక్' },
+          { href: '/go-verify', icon: SearchCheck, en: 'G.O. Verify Helper', te: 'G.O. తనిఖీ' },
+          { href: '/helplines', icon: PhoneCall, en: 'Helplines Triage', te: 'హెల్ప్‌లైన్ గైడ్' },
+          { href: '/sources', icon: BookMarked, en: 'Sources Ledger', te: 'మూలాల పట్టిక' },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 min-h-[36px] text-xs font-bold text-slate-800 border border-slate-200 hover:border-emerald-400 hover:text-emerald-900 transition"
+            >
+              <Icon className="h-3.5 w-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
+              <span>{lang === 'te' ? item.te : item.en}</span>
+            </Link>
+          );
+        })}
+      </nav>
 
       {subTab === 'go' && <GoIntelligenceHub embedded />}
       {subTab === 'objections' && <BillObjectionDoctor />}
