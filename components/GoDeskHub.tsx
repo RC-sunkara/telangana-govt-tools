@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Scale, FileWarning, Sparkles, ExternalLink, ShieldCheck, SearchCheck, PhoneCall, BookMarked } from 'lucide-react';
+import { Scale, FileWarning, Sparkles, ExternalLink, ShieldCheck, PhoneCall, BookMarked } from 'lucide-react';
 import GoIntelligenceHub from '@/components/GoIntelligenceHub';
 import BillObjectionDoctor from '@/components/BillObjectionDoctor';
 import DailyEngagementHub from '@/components/DailyEngagementHub';
@@ -68,7 +68,6 @@ export default function GoDeskHub({
         {[
           { href: '/portals', icon: ExternalLink, en: 'Official Portals', te: 'అధికారిక పోర్టల్స్' },
           { href: '/url-check', icon: ShieldCheck, en: 'URL Safety Check', te: 'URL సేఫ్టీ చెక్' },
-          { href: '/go-verify', icon: SearchCheck, en: 'G.O. Verify Helper', te: 'G.O. తనిఖీ' },
           { href: '/helplines', icon: PhoneCall, en: 'Helplines Triage', te: 'హెల్ప్‌లైన్ గైడ్' },
           { href: '/sources', icon: BookMarked, en: 'Sources Ledger', te: 'మూలాల పట్టిక' },
         ].map((item) => {

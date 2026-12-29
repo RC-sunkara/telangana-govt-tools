@@ -36,7 +36,6 @@ export default function Footer() {
               items: [
                 { path: '/portals', en: 'Official Portals', te: 'అధికారిక పోర్టల్స్' },
                 { path: '/url-check', en: 'URL Safety Check', te: 'URL సేఫ్టీ చెక్' },
-                { path: '/go-verify', en: 'G.O. Verify Helper', te: 'G.O. తనిఖీ సహాయకుడు' },
                 { path: '/helplines', en: 'Helplines Triage', te: 'హెల్ప్‌లైన్ గైడ్' },
                 { path: '/sources', en: 'Sources Ledger', te: 'మూలాల పట్టిక' },
               ],

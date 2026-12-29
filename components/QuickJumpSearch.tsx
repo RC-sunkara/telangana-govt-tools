@@ -30,7 +30,6 @@ const QUICK_JUMP_ITEMS: QuickJumpItem[] = [
   { id: 'fr22b', tab: 'tax-office', en: 'FR 22-B Fixation, DA Ledger & CSV Diff', te: 'FR 22-B ఫిక్సేషన్ & DA లెడ్జర్', keywords: 'fr 22b promotion fixation dni option da arrear ledger csv diff salary drop' },
   { id: 'portals', href: '/portals', en: 'Official Telangana Portals Launchpad', te: 'అధికారిక తెలంగాణ పోర్టల్స్', keywords: 'portals official gov.in ifmis goir tgpsc ag ae treasury bhubharati meeseva tsgli nps protean digilocker' },
   { id: 'url-check', href: '/url-check', en: 'Local .gov.in URL Safety Checker', te: '.gov.in URL సేఫ్టీ చెకర్', keywords: 'url check scam fake link phishing apk shortener bit.ly whatsapp link verify safety' },
-  { id: 'go-verify', href: '/go-verify', en: 'G.O. Citation Builder & Fake-Forward Check', te: 'G.O. తనిఖీ & ఫేక్ ఫార్వర్డ్ చెక్', keywords: 'go verify citation goir whatsapp forward fake order check number year' },
   { id: 'helplines', href: '/helplines', en: 'Helplines Triage & Escalation Ladder', te: 'హెల్ప్‌లైన్ ట్రయాజ్ & L1-L3 గైడ్', keywords: 'helpline call 104 7042420033 complaint escalation ddo sto dto dta gpf pension nehs rti' },
   { id: 'sources', href: '/sources', en: 'Sources Ledger & Freshness Audit', te: 'మూలాల పట్టిక & అప్‌డేట్ వివరాలు', keywords: 'sources ledger verified disclosure adsense cookies freshness links official' },
 ];

@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/pay-fixation`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/portals`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/url-check`, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/go-verify`, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/helplines`, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/sources`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/typing-master`, changeFrequency: 'daily', priority: 0.9 },

@@ -18,7 +18,6 @@ import {
   ArrowUp,
   Globe,
   Link2,
-  FileSearch,
   LifeBuoy,
   ClipboardList,
 } from 'lucide-react';
@@ -106,7 +105,6 @@ function getFontScaleServerSnapshot(): FontScaleKey {
 const DIRECTORY_LINKS: { href: string; icon: typeof Globe; labelEn: string; labelTe: string }[] = [
   { href: '/portals', icon: Globe, labelEn: 'Official Portals', labelTe: 'అధికారిక పోర్టల్స్' },
   { href: '/url-check', icon: Link2, labelEn: 'URL Safety Check', labelTe: 'URL సేఫ్టీ చెక్' },
-  { href: '/go-verify', icon: FileSearch, labelEn: 'G.O. Verify', labelTe: 'G.O. తనిఖీ' },
   { href: '/helplines', icon: LifeBuoy, labelEn: 'Helplines Triage', labelTe: 'హెల్ప్‌లైన్ గైడ్' },
   { href: '/sources', icon: ClipboardList, labelEn: 'Sources Ledger', labelTe: 'మూలాల పట్టిక' },
 ];

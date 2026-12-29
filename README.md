@@ -20,7 +20,6 @@ Free, anonymous, bilingual (English & everyday Telangana Telugu) workspace for T
 
 - **`/portals`** — Curated Official Telangana & Central Portal Launchpad (`Official .gov.in ↗` vs `Official Partner ↗` badges, literal hostnames, role filters, zero iframes/proxies).
 - **`/url-check`** — 100% local in-browser `.gov.in` URL Safety Checker (zero network requests; flags spoofed domains, shorteners, HTTP, IP hosts, and suspicious APKs).
-- **`/go-verify`** — G.O. Citation Builder, local lookup against `GO_INTELLIGENCE_ENTRIES`, and WhatsApp fake-forward red flags.
 - **`/helplines`** — "Before You Call Any Helpline" role-based triage ladder (docs checklist + L1→L2→L3 escalation + verified public helplines only).
 - **`/sources`** — Auto-rendered master source freshness ledger (`data/officialSources.ts`) plus editorial & AdSense cookie disclosure.
 

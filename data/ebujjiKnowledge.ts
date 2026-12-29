@@ -719,16 +719,15 @@ export const EBUJJI_QUICK_TOPICS: EbujjiQuickTopic[] = [
       'వెరిఫై',
       'సోర్సెస్',
     ],
-    titleEn: 'G.O. Hub, Verify Helper & Sources',
-    titleTe: 'G.O. హబ్, వెరిఫై హెల్పర్, సోర్సెస్',
+    titleEn: 'G.O. Hub & Sources Ledger',
+    titleTe: 'G.O. హబ్ & సోర్సెస్ లెడ్జర్',
     badge: 'GOIR Check',
     answerEn:
-      'Browse key orders in G.O. Hub, cross-check any G.O. via the G.O. Verify helper and official GOIR portal, and review the sources freshness ledger for update tracking.',
+      'Browse verified G.O. summaries in G.O. Hub, double-check live orders on the official GOIR portal, and review the sources freshness ledger for update tracking.',
     answerTe:
-      'ముఖ్యమైన ఉత్తర్వులను G.O. Hub లో చూడండి, ఏ G.O. అయినా G.O. Verify హెల్పర్ మరియు అధికారిక GOIR ద్వారా చెక్ చేయండి. అప్‌డేట్ వివరాలను Sources లెడ్జర్‌లో చూడొచ్చు.',
+      'ధృవీకరించిన ఉత్తర్వుల సారాంశాలను G.O. Hub లో చూడండి, అసలు ఉత్తర్వులను అధికారిక GOIR పోర్టల్‌లో చెక్ చేయండి, అప్‌డేట్ వివరాలను Sources లెడ్జర్‌లో చూడొచ్చు.',
     links: [
       { labelEn: 'G.O. Hub', labelTe: 'G.O. హబ్', href: '/go-hub' },
-      { labelEn: 'G.O. Verify Helper', labelTe: 'G.O. వెరిఫై హెల్పర్', href: '/go-verify' },
       { labelEn: 'Sources Ledger', labelTe: 'సోర్సెస్ లెడ్జర్', href: '/sources' },
       {
         labelEn: 'GOIR Official Portal',
@@ -954,18 +953,6 @@ export const EBUJJI_ROUTE_CONTEXTS: EbujjiRouteContext[] = [
       { en: 'Browse all 32 official portals', te: '32 అధికారిక పోర్టళ్లు చూడండి' },
       { en: 'Verify a G.O. number', te: 'G.O. నంబర్ చెక్ చేయండి' },
       { en: 'About e-bujji privacy', te: 'ఈ-బుజ్జి ప్రైవసీ వివరాలు' },
-    ],
-  },
-  {
-    pathPrefix: '/go-verify',
-    welcomeEn:
-      'On G.O. Verify: double-check any order reference against GOIR and our G.O. Hub.',
-    welcomeTe:
-      'G.O. వెరిఫైలో ఉన్నారు: ఏ ఉత్తర్వునైనా GOIR, G.O. హబ్‌లో చెక్ చేసి నిర్ధారించుకోండి.',
-    prompts: [
-      { en: 'Latest DA G.O.Ms.No.130', te: 'కొత్త DA G.O.Ms.No.130' },
-      { en: 'Check a .gov.in URL safely', te: '.gov.in URL సేఫ్‌గా చెక్ చేయండి' },
-      { en: 'Open sources freshness ledger', te: 'సోర్సెస్ లెడ్జర్ తెరవండి' },
     ],
   },
   {
