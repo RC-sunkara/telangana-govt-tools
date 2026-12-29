@@ -339,7 +339,7 @@ export default function PortalShell() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label={lang === 'te' ? 'పైకి వెళ్ళండి' : 'Back to top'}
-          className="no-print fixed bottom-20 lg:bottom-6 right-4 z-30 neu-btn-slate flex h-11 w-11 items-center justify-center rounded-full shadow-lg cursor-pointer"
+          className="no-print fixed bottom-36 lg:bottom-22 right-4 z-30 neu-btn-slate flex h-11 w-11 items-center justify-center rounded-full shadow-lg cursor-pointer"
         >
           <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </button>

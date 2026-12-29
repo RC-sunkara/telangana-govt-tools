@@ -4,6 +4,7 @@ import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import TopNavbar from '@/components/layout/TopNavbar';
 import Footer from '@/components/layout/Footer';
+import EbujjiAssistant from '@/components/EbujjiAssistant';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -61,6 +62,7 @@ export default function RootLayout({
           <TopNavbar />
           <div className="flex-1">{children}</div>
           <Footer />
+          <EbujjiAssistant />
         </LanguageProvider>
       </body>
     </html>

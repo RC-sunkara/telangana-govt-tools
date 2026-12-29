@@ -24,6 +24,17 @@ Free, anonymous, bilingual (English & everyday Telangana Telugu) workspace for T
 - **`/helplines`** — "Before You Call Any Helpline" role-based triage ladder (docs checklist + L1→L2→L3 escalation + verified public helplines only).
 - **`/sources`** — Auto-rendered master source freshness ledger (`data/officialSources.ts`) plus editorial & AdSense cookie disclosure.
 
+## e-bujji (`ఈ-బుజ్జి`) — Site-Wide Bilingual Voice Assistant
+
+Hovering on every page of the portal (desktop & mobile, automatically hidden when printing), **e-bujji** helps employees, pensioners, DDOs, and citizens find answers across the entire website in **English or everyday Telangana Telugu**.
+
+- **Voice Input (English / తెలుగు):** Uses the browser's built-in Web Speech API (`en-IN` / `te-IN`) when you tap the mic button.
+- **Voice Output (English / తెలుగు):** Reads replies aloud via browser `speechSynthesis` with independent **Reply Language** (`Auto` / `EN` / `తెలుగు`) and **Auto-speak** controls. Auto-detects Telugu script and Romanized Tanglish queries (e.g., *jeetham*, *selavu*, *entha*).
+- **Whole-Site Knowledge (lazy-loaded):** Searches locally across verified G.O. summaries (14), Treasury/STO bill objections (14), Plain-Telugu glossary (50), official portals (32), helpline escalation guides (12), leave templates (16), office manuals (40), TGPSC departmental tests (17), IFMIS slide guides (16), daily office notes (18), DDO calendar (12 months), SR audit checks (30), and statutory pay/tax/NEHS slabs — plus inline quick math for **NEHS 1.5%**, **DA (40.04%)**, **HRA**, and **Profession Tax**.
+- **100% Anonymous & Zero Server Calls:** Zero login, zero API keys, zero `localStorage`, and zero data sent to `tgdesk.in` servers. Runs lazily in browser memory only when opened (`lib/ebujjiEngine.ts`, `data/ebujjiKnowledge.ts`, `components/EbujjiAssistant.tsx`).
+
+> *Browser note:* Voice recognition requires a Web Speech API–enabled browser (e.g., Chrome/Edge). Telugu speech output uses the device's installed `te-IN` voice pack when available; text replies always work everywhere.
+
 ## Local Development
 
 ```bash
