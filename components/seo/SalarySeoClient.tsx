@@ -4,7 +4,7 @@ import BackHomeButton from '@/components/layout/BackHomeButton';
 import AdSenseUnit from '@/components/AdSenseUnit';
 import SalaryCalculatorSuite from '@/components/SalaryCalculatorSuite';
 import ToolFaqBlock, { type FaqItem } from '@/components/seo/ToolFaqBlock';
-import { TG_COMMON_CADRES, TG_DA_SLABS } from '@/data/tgPayScaleData';
+import { TG_COMMON_CADRES, TG_DA_SLABS, UGC_PAY_LEVELS, UGC_DA_SLABS } from '@/data/tgPayScaleData';
 import { useLanguage } from '@/context/LanguageContext';
 
 const SALARY_FAQS: FaqItem[] = [
@@ -31,6 +31,12 @@ const SALARY_FAQS: FaqItem[] = [
     qTe: 'తెలంగాణలో నెలవారీ EHS / NEHS ఎంత కట్ అవుతుంది?',
     aEn: 'Under G.O.Ms.No.79 (Fin TFR, Dt. 29.06.2026), 1.5% of Basic Pay (employees) or 1.5% of Basic Pension (pensioners) is deducted monthly, effective May 2026 salary (paid June 2026), matched equally by the State Govt. Only one deduction applies if both spouses serve/draw pension.',
     aTe: 'G.O.Ms.No.79 (Dt. 29.06.2026) ప్రకారం మే 2026 జీతం నుండి బేసిక్ పే / పెన్షన్‌లో 1.5% కట్ అవుతుంది (ప్రభుత్వం కూడా 1.5% జమ చేస్తుంది). దంపతులిద్దరూ ఉద్యోగులు/పెన్షనర్లు అయితే ఒకరికే కట్ అవుతుంది.',
+  },
+  {
+    qEn: 'Does this calculator support UGC Pay Scales for Lecturers and Professors?',
+    qTe: 'లెక్చరర్లు & ప్రొఫెసర్ల UGC పే-స్కేల్ ఇందులో ఉందా?',
+    aEn: 'Yes! Switch to "UGC 2016 / 7th CPC (Lecturers & Professors)" at the top of the calculator for official Academic Levels 10–15 (₹57,700–₹2,24,100), 3% annual matrix cells, Telangana UGC DA 53% (G.O.Ms.No.130, Dt. 06.10.2026) plus Central 7th CPC 63% ref., and TG State or Central X/Y/Z HRA slabs.',
+    aTe: 'అవును! క్యాలిక్యులేటర్ పైన "UGC 2016 / 7th CPC" ఎంచుకోండి. లెవల్ 10–15 (₹57,700–₹2,24,100), 3% ఇంక్రిమెంట్ సెల్స్, తెలంగాణ UGC DA 53% (G.O.Ms.No.130) మరియు 63% సెంట్రల్ రిఫరెన్స్, TG / X-Y-Z HRA స్లాబ్‌లు అందుబాటులో ఉన్నాయి.',
   },
   {
     qEn: 'Is my pay data stored on this website?',
@@ -185,6 +191,47 @@ export default function SalarySeoClient({ initialTab = 'payslip' }: { initialTab
                   ))}
                 </ul>
               </div>
+            </div>
+
+            {/* UGC 2016 / 7th CPC Academic Pay Matrix Reference + Worked Example */}
+            <div className="pt-4 border-t border-slate-300/60 space-y-3">
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+                {lang === 'te'
+                  ? 'UGC 2016 / 7th CPC అకడమిక్ పే మ్యాట్రిక్స్ (లెక్చరర్లు & ప్రొఫెసర్లు)'
+                  : 'UGC 2016 / 7th CPC Academic Pay Matrix (Lecturers & Professors)'}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {lang === 'te'
+                  ? 'డిగ్రీ కళాశాల లెక్చరర్లు, పాలిటెక్నిక్ అధ్యాపకులు, యూనివర్సిటీ అసిస్టెంట్/అసోసియేట్/ప్రొఫెసర్లు, లైబ్రేరియన్లు & PETలకు G.O.Ms.No.15 ప్రకారం UGC 2016 స్కేల్ వర్తిస్తుంది. G.O.Ms.No.130 (06.10.2026) ప్రకారం TG UGC DA 53% (ఉదా: Level 10 బేసిక్ ₹57,700, 53% DA ₹30,581, 24% HRA ₹13,848 → గ్రాస్ ₹1,02,129, NEHS ₹866 → అంచనా నెట్ ₹91,175).'
+                  : 'For Telangana Degree College Lecturers, Polytechnic faculty, University Professors, Librarians & Physical Education Directors under G.O.Ms.No.15 (HE): TG UGC 2016 DA is 53% (G.O.Ms.No.130, Dt. 06.10.2026; Central 7th CPC ref: 63%). Worked Entry Asst. Professor example (Level 10, ₹57,700 Basic, 53% DA ₹30,581, 24% GHMC HRA ₹13,848): Gross ₹1,02,129 − CPS ₹8,828 − TSGLI/GIS ₹1,060 − NEHS 1.5% ₹866 − PT ₹200 = ₹91,175 estimated net.'}
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs sm:text-sm text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-300 text-slate-700">
+                      <th className="py-2 pr-4 font-extrabold">Level</th>
+                      <th className="py-2 pr-4 font-extrabold">Old AGP</th>
+                      <th className="py-2 pr-4 font-extrabold">Designation</th>
+                      <th className="py-2 font-extrabold text-right">Entry – Max Basic</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200/80 text-slate-700">
+                    {UGC_PAY_LEVELS.map((lv) => (
+                      <tr key={lv.id}>
+                        <td className="py-2 pr-4 font-extrabold text-slate-900">Level {lv.id}</td>
+                        <td className="py-2 pr-4 text-slate-600">{lv.oldAgp}</td>
+                        <td className="py-2 pr-4 font-semibold">{lang === 'te' ? lv.designationTe : lv.designationEn}</td>
+                        <td className="py-2 text-right font-bold whitespace-nowrap">
+                          ₹{lv.entryPay.toLocaleString('en-IN')} – ₹{lv.maxPay.toLocaleString('en-IN')}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11px] text-slate-600">
+                <strong>UGC DA Progression:</strong> {UGC_DA_SLABS.map((d) => d.label).join(' • ')}
+              </p>
             </div>
           </div>
         )}

@@ -23,7 +23,11 @@ import {
   TG_HRA_SLABS,
   TG_COMMUTATION_FACTORS,
   TG_REQUIRED_IT_SECTIONS,
+  UGC_PAY_LEVELS,
+  UGC_DA_SLABS,
+  UGC_HRA_SLABS,
   stepMasterScale,
+  stepUgcCell,
   getTgAdditionalPensionPct,
   getTgProfessionTaxMonthly,
   calcNehsMonthly,
@@ -49,7 +53,9 @@ export default function SalaryCalculatorSuite({
   const [tab, setTab] = useState<CalcTab>(initialTab);
 
   // Shared Employee Pay Inputs (100% local & anonymous)
+  const [paySystem, setPaySystem] = useState<'state' | 'ugc'>('state');
   const [cadreIdx, setCadreIdx] = useState(4); // Senior Assistant default
+  const [ugcLevelIdx, setUgcLevelIdx] = useState(0); // Level 10 Asst. Prof / Lecturer default
   const [basicPay, setBasicPay] = useState(45960);
   const [daPct, setDaPct] = useState(40.04);
   const [hraPct, setHraPct] = useState(17);
@@ -98,8 +104,12 @@ export default function SalaryCalculatorSuite({
       if (p && p.remember === true) {
         rafId = window.requestAnimationFrame(() => {
           setRememberLocal(true);
+          if (p.paySystem === 'state' || p.paySystem === 'ugc') setPaySystem(p.paySystem);
           if (Number.isInteger(p.cadreIdx) && p.cadreIdx >= 0 && p.cadreIdx < TG_COMMON_CADRES.length) {
             setCadreIdx(p.cadreIdx);
+          }
+          if (Number.isInteger(p.ugcLevelIdx) && p.ugcLevelIdx >= 0 && p.ugcLevelIdx < UGC_PAY_LEVELS.length) {
+            setUgcLevelIdx(p.ugcLevelIdx);
           }
           if (typeof p.basicPay === 'number' && Number.isFinite(p.basicPay)) setBasicPay(Math.max(0, p.basicPay));
           if (typeof p.daPct === 'number' && Number.isFinite(p.daPct)) setDaPct(Math.max(0, p.daPct));
@@ -131,7 +141,7 @@ export default function SalaryCalculatorSuite({
           STORAGE_KEY,
           JSON.stringify({
             remember: true,
-            cadreIdx, basicPay, daPct, hraPct, cca, otherAllow,
+            paySystem, cadreIdx, ugcLevelIdx, basicPay, daPct, hraPct, cca, otherAllow,
             scheme, gpfSub, tsgli, gis, ehsMode, manualEhs, itTds, otherDed,
           })
         );
@@ -139,13 +149,45 @@ export default function SalaryCalculatorSuite({
     } catch {
       // Ignore storage errors
     }
-  }, [rememberLocal, cadreIdx, basicPay, daPct, hraPct, cca, otherAllow, scheme, gpfSub, tsgli, gis, ehsMode, manualEhs, itTds, otherDed]);
+  }, [rememberLocal, paySystem, cadreIdx, ugcLevelIdx, basicPay, daPct, hraPct, cca, otherAllow, scheme, gpfSub, tsgli, gis, ehsMode, manualEhs, itTds, otherDed]);
+
+  const switchPaySystem = (next: 'state' | 'ugc') => {
+    setPaySystem(next);
+    if (next === 'ugc') {
+      const lv = UGC_PAY_LEVELS[0];
+      setUgcLevelIdx(0);
+      setBasicPay(lv.entryPay);
+      setDaPct(53);
+      setNewDaPct(53);
+      setDrPct(53);
+      setHraPct(24);
+      setNewHraPct(24);
+      setLastBasic(144200);
+      setManualEhs(calcNehsMonthly(lv.entryPay, false));
+    } else {
+      setCadreIdx(4);
+      setBasicPay(45960);
+      setDaPct(40.04);
+      setNewDaPct(40.04);
+      setDrPct(40.04);
+      setHraPct(17);
+      setNewHraPct(17);
+      setLastBasic(72850);
+      setManualEhs(689);
+    }
+  };
 
   const resetCalculator = () => {
+    setPaySystem('state');
     setCadreIdx(4);
+    setUgcLevelIdx(0);
     setBasicPay(45960);
     setDaPct(40.04);
+    setNewDaPct(40.04);
+    setDrPct(40.04);
     setHraPct(17);
+    setNewHraPct(17);
+    setLastBasic(72850);
     setCca(0);
     setOtherAllow(0);
     setScheme('CPS');
@@ -161,12 +203,17 @@ export default function SalaryCalculatorSuite({
   };
 
   const selectedCadre = TG_COMMON_CADRES[cadreIdx] ?? TG_COMMON_CADRES[4];
+  const selectedUgcLevel = UGC_PAY_LEVELS[ugcLevelIdx] ?? UGC_PAY_LEVELS[0];
+  const activeDaSlabs = paySystem === 'ugc' ? UGC_DA_SLABS : TG_DA_SLABS;
+  const activeHraSlabs = paySystem === 'ugc' ? UGC_HRA_SLABS : TG_HRA_SLABS;
   const cadreStages = useMemo(
     () =>
-      TG_MASTER_SCALE_STAGES.filter(
-        (s) => s >= selectedCadre.min && s <= selectedCadre.max
-      ),
-    [selectedCadre]
+      paySystem === 'ugc'
+        ? selectedUgcLevel.cells
+        : TG_MASTER_SCALE_STAGES.filter(
+            (s) => s >= selectedCadre.min && s <= selectedCadre.max
+          ),
+    [paySystem, selectedUgcLevel, selectedCadre]
   );
 
   // --- Monthly Payslip Calculation ---
@@ -188,10 +235,16 @@ export default function SalaryCalculatorSuite({
   const netPay = Math.max(0, grossMonthly - totalDeductions);
 
   // --- Increment / DA / HRA / PRC Comparison ---
-  const afterIncBasic = applyIncrement ? stepMasterScale(basicPay, 1) : basicPay;
+  const afterIncBasic = applyIncrement
+    ? paySystem === 'ugc'
+      ? stepUgcCell(ugcLevelIdx, basicPay, 1)
+      : stepMasterScale(basicPay, 1)
+    : basicPay;
   const fitmentBasic =
     fitmentPct > 0
-      ? stepMasterScale(Math.round(afterIncBasic * (1 + fitmentPct / 100)), 0)
+      ? paySystem === 'ugc'
+        ? stepUgcCell(ugcLevelIdx, Math.round(afterIncBasic * (1 + fitmentPct / 100)), 0)
+        : stepMasterScale(Math.round(afterIncBasic * (1 + fitmentPct / 100)), 0)
       : afterIncBasic;
   const afterDaAmt = Math.round((fitmentBasic * newDaPct) / 100);
   const afterHraAmt = Math.round((fitmentBasic * newHraPct) / 100);
@@ -220,7 +273,8 @@ export default function SalaryCalculatorSuite({
   const monthlyPensionBeforeNehs = Math.max(0, basicPension - commutedPart + drOnPension + addQuantumAmt);
   const monthlyPensionInHand = Math.max(0, monthlyPensionBeforeNehs - pensionNehsDed);
   const dcrgRaw = Math.round(((lastBasic + Math.round((lastBasic * drPct) / 100)) * Math.max(0, Math.min(33, serviceYears)) * 0.5));
-  const dcrgPayable = Math.min(1600000, dcrgRaw);
+  const dcrgCap = paySystem === 'ugc' ? 2500000 : 1600000;
+  const dcrgPayable = Math.min(dcrgCap, dcrgRaw);
   const safeElDays = Math.min(300, Math.max(0, finalElDays));
   const elEncashment = Math.round(((lastBasic + Math.round((lastBasic * drPct) / 100)) * safeElDays) / 30);
   // Family Pension (TG Revised Pension Rules 1980: 30% Ordinary, 50% Enhanced up to 7 yrs)
@@ -229,9 +283,15 @@ export default function SalaryCalculatorSuite({
   const enhFamilyBasic = Math.max(9500, Math.round(lastBasic * 0.5));
   const enhFamilyWithDr = enhFamilyBasic + Math.round((enhFamilyBasic * drPct) / 100);
 
+  const payScaleLabel =
+    paySystem === 'ugc'
+      ? `UGC 2016 / 7th CPC (Level ${selectedUgcLevel.id} — ${selectedUgcLevel.oldAgp})`
+      : `TG State RPS 2020 (${selectedCadre.cadre})`;
+
   const downloadPayslipCsv = () => {
     const rows = [
       ['TG Employee Services Hub — Monthly Salary Slip (Estimate)', 'Amount (Rs.)'],
+      ['Pay System / Cadre', payScaleLabel],
       ['Basic Pay', basicPay],
       [`DA (${daPct}%)`, daAmt],
       [`HRA (${hraPct}%)`, hraAmt],
@@ -268,6 +328,7 @@ export default function SalaryCalculatorSuite({
   const copyPayslipSummary = async () => {
     const text = [
       `TG Salary Slip Estimate (tgdesk.in)`,
+      `Scale: ${payScaleLabel}`,
       `Basic: ${fmtRs(basicPay)} | DA (${daPct}%): ${fmtRs(daAmt)} | HRA (${hraPct}%): ${fmtRs(hraAmt)}`,
       `Gross Monthly Pay: ${fmtRs(grossMonthly)}`,
       `${scheme === 'CPS' ? 'CPS 10%' : 'GPF'}: -${fmtRs(coreRetireDed)} | TSGLI+GIS: -${fmtRs(tsgli + gis)} | NEHS: -${fmtRs(ehs)} | PT: -${fmtRs(ptAmt)}`,
@@ -304,9 +365,39 @@ export default function SalaryCalculatorSuite({
         </h1>
         <p className="text-xs sm:text-sm text-slate-600">
           {lang === 'te'
-            ? 'జీతం, పే-స్లిప్ కోతలు, ఇంక్రిమెంట్ / DA / HRA / PRC మార్పులు, పెన్షన్ & భారత ప్రభుత్వ ట్యాక్స్ స్లాబ్‌లు ఒకే చోట.'
-            : 'Estimate monthly salary, payslip deductions, increment/DA/HRA/PRC changes, pension & Govt of India income tax.'}
+            ? 'TG రాష్ట్ర RPS 2020 & UGC 2016 / 7th CPC (లెక్చరర్లు, ప్రొఫెసర్లు) జీతం, పే-స్లిప్ కోతలు, DA/HRA/PRC మార్పులు, పెన్షన్ & ట్యాక్స్.'
+            : 'Estimate monthly salary for both TG State RPS 2020 & UGC 2016 / 7th CPC (Lecturers & Professors), deductions, increments, pension & income tax.'}
         </p>
+      </div>
+
+      {/* Pay Scale System Switcher: State RPS 2020 vs UGC 2016 (Lecturers & Professors) */}
+      <div className="no-print inline-flex flex-wrap gap-1.5 rounded-2xl bg-slate-200/70 p-1 text-xs font-extrabold">
+        {([
+          {
+            id: 'state' as const,
+            en: 'TG State RPS 2020 (Employees)',
+            te: 'TG రాష్ట్ర RPS 2020 (ఉద్యోగులు)',
+          },
+          {
+            id: 'ugc' as const,
+            en: 'UGC 2016 / 7th CPC (Lecturers & Professors)',
+            te: 'UGC 2016 / 7th CPC (లెక్చరర్లు & ప్రొఫెసర్లు)',
+          },
+        ]).map((ps) => (
+          <button
+            key={ps.id}
+            type="button"
+            aria-pressed={paySystem === ps.id}
+            onClick={() => switchPaySystem(ps.id)}
+            className={`rounded-xl px-3.5 py-2 min-h-[40px] cursor-pointer transition ${
+              paySystem === ps.id
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'text-slate-700 hover:bg-white/60'
+            }`}
+          >
+            {lang === 'te' ? ps.te : ps.en}
+          </button>
+        ))}
       </div>
 
       {/* Sub-Tabs */}
@@ -335,34 +426,61 @@ export default function SalaryCalculatorSuite({
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
           <div className="xl:col-span-7 neu-raised rounded-3xl p-5 space-y-4">
             <h2 className="text-base font-extrabold text-slate-900">
-              {lang === 'te' ? 'మీ పే స్కేల్ & భత్యాలు' : '1. Pay Scale & Earnings (RPS 2020)'}
+              {paySystem === 'ugc'
+                ? (lang === 'te' ? '1. UGC 2016 అకడమిక్ పే స్కేల్ & భత్యాలు' : '1. UGC 2016 / 7th CPC Academic Pay & Earnings')
+                : (lang === 'te' ? 'మీ పే స్కేల్ & భత్యాలు' : '1. Pay Scale & Earnings (RPS 2020)')}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <label className="block">
-                <span className="font-bold text-slate-700">
-                  {lang === 'te' ? 'కేడర్ / పోస్ట్' : 'Cadre / Scale'}
-                </span>
-                <select
-                  value={cadreIdx}
-                  onChange={(e) => {
-                    const idx = Number(e.target.value);
-                    setCadreIdx(idx);
-                    setBasicPay(TG_COMMON_CADRES[idx].defaultBasic);
-                  }}
-                  className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm font-semibold"
-                >
-                  {TG_COMMON_CADRES.map((c, idx) => (
-                    <option key={c.cadre} value={idx}>
-                      {lang === 'te' ? c.cadreTe : c.cadre} ({fmtRs(c.min)}–{fmtRs(c.max)})
-                    </option>
-                  ))}
-                </select>
-              </label>
+              {paySystem === 'ugc' ? (
+                <label className="block">
+                  <span className="font-bold text-slate-700">
+                    {lang === 'te' ? 'UGC అకడమిక్ లెవల్ / హోదా' : 'UGC Academic Level / Cadre'}
+                  </span>
+                  <select
+                    value={ugcLevelIdx}
+                    onChange={(e) => {
+                      const idx = Number(e.target.value);
+                      setUgcLevelIdx(idx);
+                      setBasicPay(UGC_PAY_LEVELS[idx].entryPay);
+                    }}
+                    className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm font-semibold"
+                  >
+                    {UGC_PAY_LEVELS.map((lv, idx) => (
+                      <option key={lv.id} value={idx}>
+                        {lang === 'te' ? lv.designationTe : lv.designationEn} ({fmtRs(lv.entryPay)}–{fmtRs(lv.maxPay)})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : (
+                <label className="block">
+                  <span className="font-bold text-slate-700">
+                    {lang === 'te' ? 'కేడర్ / పోస్ట్' : 'Cadre / Scale'}
+                  </span>
+                  <select
+                    value={cadreIdx}
+                    onChange={(e) => {
+                      const idx = Number(e.target.value);
+                      setCadreIdx(idx);
+                      setBasicPay(TG_COMMON_CADRES[idx].defaultBasic);
+                    }}
+                    className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm font-semibold"
+                  >
+                    {TG_COMMON_CADRES.map((c, idx) => (
+                      <option key={c.cadre} value={idx}>
+                        {lang === 'te' ? c.cadreTe : c.cadre} ({fmtRs(c.min)}–{fmtRs(c.max)})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
 
               <label className="block">
                 <span className="font-bold text-slate-700">
-                  {lang === 'te' ? 'బేసిక్ పే (RPS 2020 స్టేజ్)' : 'Basic Pay Stage'}
+                  {paySystem === 'ugc'
+                    ? (lang === 'te' ? `బేసిక్ పే (లెవల్ ${selectedUgcLevel.id} సెల్)` : `Basic Pay Cell (Level ${selectedUgcLevel.id})`)
+                    : (lang === 'te' ? 'బేసిక్ పే (RPS 2020 స్టేజ్)' : 'Basic Pay Stage')}
                 </span>
                 <select
                   value={cadreStages.includes(basicPay) ? basicPay : ''}
@@ -374,9 +492,9 @@ export default function SalaryCalculatorSuite({
                   {!cadreStages.includes(basicPay) && (
                     <option value="">Custom: {fmtRs(basicPay)}</option>
                   )}
-                  {cadreStages.map((s) => (
+                  {cadreStages.map((s, idx) => (
                     <option key={s} value={s}>
-                      {fmtRs(s)}
+                      {paySystem === 'ugc' ? `Cell ${idx + 1} — ${fmtRs(s)}` : fmtRs(s)}
                     </option>
                   ))}
                 </select>
@@ -404,7 +522,7 @@ export default function SalaryCalculatorSuite({
                   onChange={(e) => setHraPct(Number(e.target.value))}
                   className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm font-semibold"
                 >
-                  {TG_HRA_SLABS.map((h) => (
+                  {activeHraSlabs.map((h) => (
                     <option key={h.pct} value={h.pct}>
                       {lang === 'te' ? h.labelTe : h.labelEn}
                     </option>
@@ -436,7 +554,7 @@ export default function SalaryCalculatorSuite({
             </div>
 
             <div className="flex flex-wrap gap-1.5">
-              {TG_DA_SLABS.map((d) => (
+              {activeDaSlabs.map((d) => (
                 <button
                   key={d.ratePercent}
                   type="button"
@@ -732,7 +850,7 @@ export default function SalaryCalculatorSuite({
                 onChange={(e) => setNewHraPct(Number(e.target.value))}
                 className="neu-inset mt-1 w-full rounded-xl px-3 py-2 min-h-[42px] text-sm font-semibold"
               >
-                {TG_HRA_SLABS.map((h) => (
+                {activeHraSlabs.map((h) => (
                   <option key={h.pct} value={h.pct}>
                     {lang === 'te' ? h.labelTe : h.labelEn}
                   </option>
@@ -889,7 +1007,9 @@ export default function SalaryCalculatorSuite({
               <p className="text-[11px] text-slate-500">Restored after 15 years</p>
             </div>
             <div className="neu-inset-sm rounded-2xl p-4">
-              <p className="text-xs font-bold text-emerald-700">Gratuity / DCRG (Cap ₹16L)</p>
+              <p className="text-xs font-bold text-emerald-700">
+                {`Gratuity / DCRG (Cap ${paySystem === 'ugc' ? '₹25L' : '₹16L'})`}
+              </p>
               <p className="text-2xl font-extrabold text-emerald-950 mt-1">{fmtRs(dcrgPayable)}</p>
               <p className="text-[11px] text-slate-500">Raw: {fmtRs(dcrgRaw)}</p>
             </div>

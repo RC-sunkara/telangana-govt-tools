@@ -286,3 +286,108 @@ export const NEHS_WELLNESS_CENTRES: string[] = [
   'Vanasthalipuram',
   'Warangal',
 ];
+
+/**
+ * UGC Revised Pay Scales 2016 / 7th CPC Academic Pay Matrix (Telangana G.O.Ms.No.15, HE)
+ * For Degree College Lecturers, Polytechnic Lecturers, University Asst/Assoc/Full Professors,
+ * Librarians & Directors of Physical Education.
+ */
+function buildUgcCells(entryPay: number, count: number): number[] {
+  const cells = [entryPay];
+  for (let i = 1; i < count; i++) {
+    cells.push(Math.round((cells[i - 1] * 1.03) / 100) * 100);
+  }
+  return cells;
+}
+
+export interface UgcPayLevel {
+  id: '10' | '11' | '12' | '13A' | '14' | '15';
+  oldAgp: string;
+  designationEn: string;
+  designationTe: string;
+  entryPay: number;
+  maxPay: number;
+  cells: number[];
+}
+
+export const UGC_PAY_LEVELS: UgcPayLevel[] = [
+  {
+    id: '10',
+    oldAgp: 'AGP ₹6,000',
+    designationEn: 'Level 10 — Assistant Professor / Lecturer (Entry)',
+    designationTe: 'లెవల్ 10 — అసిస్టెంట్ ప్రొఫెసర్ / లెక్చరర్',
+    entryPay: 57700,
+    maxPay: 182400,
+    cells: buildUgcCells(57700, 40),
+  },
+  {
+    id: '11',
+    oldAgp: 'AGP ₹7,000',
+    designationEn: 'Level 11 — Asst. Professor (Senior Scale)',
+    designationTe: 'లెవల్ 11 — అసిస్టెంట్ ప్రొఫెసర్ (సీనియర్ స్కేల్)',
+    entryPay: 68900,
+    maxPay: 205500,
+    cells: buildUgcCells(68900, 38),
+  },
+  {
+    id: '12',
+    oldAgp: 'AGP ₹8,000',
+    designationEn: 'Level 12 — Asst. Professor (Selection Grade)',
+    designationTe: 'లెవల్ 12 — అసిస్టెంట్ ప్రొఫెసర్ (సెలక్షన్ గ్రేడ్)',
+    entryPay: 79800,
+    maxPay: 211500,
+    cells: buildUgcCells(79800, 34),
+  },
+  {
+    id: '13A',
+    oldAgp: 'AGP ₹9,000',
+    designationEn: 'Level 13A — Associate Professor',
+    designationTe: 'లెవల్ 13A — అసోసియేట్ ప్రొఫెసర్',
+    entryPay: 131400,
+    maxPay: 217100,
+    cells: buildUgcCells(131400, 18),
+  },
+  {
+    id: '14',
+    oldAgp: 'AGP ₹10,000',
+    designationEn: 'Level 14 — Professor / Principal (UG)',
+    designationTe: 'లెవల్ 14 — ప్రొఫెసర్ / ప్రిన్సిపాల్ (UG)',
+    entryPay: 144200,
+    maxPay: 218200,
+    cells: buildUgcCells(144200, 15),
+  },
+  {
+    id: '15',
+    oldAgp: 'HAG Scale',
+    designationEn: 'Level 15 — Senior Professor',
+    designationTe: 'లెవల్ 15 — సీనియర్ ప్రొఫెసర్',
+    entryPay: 182200,
+    maxPay: 224100,
+    cells: buildUgcCells(182200, 8),
+  },
+];
+
+export const UGC_DA_SLABS = [
+  { ratePercent: 46, label: '46% (TG G.O.Ms.No.2 — UGC 2016)' },
+  { ratePercent: 50, label: '50% (TG G.O.Ms.No.128 — UGC 2016)' },
+  { ratePercent: 53, label: '53% (TG G.O.Ms.No.130 — UGC 2016)' },
+  { ratePercent: 63, label: '63% (Central 7th CPC Ref. — Jul 2026)' },
+];
+
+export const UGC_HRA_SLABS = [
+  { pct: 24, labelEn: '24% — GHMC Limits (TG State Slab)', labelTe: '24% — GHMC (TG రాష్ట్ర స్లాబ్)' },
+  { pct: 17, labelEn: '17% — Warangal, Karimnagar, Khammam, Nizamabad, MBNR', labelTe: '17% — ప్రధాన నగరాలు (TG)' },
+  { pct: 13, labelEn: '13% — District HQs & Towns (50k–2L)', labelTe: '13% — జిల్లా కేంద్రాలు (TG)' },
+  { pct: 11, labelEn: '11% — Other Mandals / Villages', labelTe: '11% — ఇతర మండలాలు/గ్రామాలు' },
+  { pct: 30, labelEn: '30% — Central X-Class City (post-50% DA)', labelTe: '30% — కేంద్ర X-క్లాస్ (50% DA తర్వాత)' },
+  { pct: 20, labelEn: '20% — Central Y-Class City (post-50% DA)', labelTe: '20% — కేంద్ర Y-క్లాస్' },
+  { pct: 10, labelEn: '10% — Central Z-Class City (post-50% DA)', labelTe: '10% — కేంద్ర Z-క్లాస్' },
+];
+
+export function stepUgcCell(levelIdx: number, currentBasic: number, cellsToAdd: number): number {
+  const level = UGC_PAY_LEVELS[levelIdx] ?? UGC_PAY_LEVELS[0];
+  const idx = level.cells.findIndex((c) => c >= currentBasic);
+  if (idx === -1) return level.cells[level.cells.length - 1];
+  const next = Math.min(idx + cellsToAdd, level.cells.length - 1);
+  return level.cells[next];
+}

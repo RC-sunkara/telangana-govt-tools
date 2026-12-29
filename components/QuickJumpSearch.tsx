@@ -14,7 +14,7 @@ interface QuickJumpItem {
 }
 
 const QUICK_JUMP_ITEMS: QuickJumpItem[] = [
-  { id: 'salary', tab: 'tax-office', en: 'Salary & Payslip (40.04% DA)', te: 'జీతం & పే-స్లిప్ (40.04% DA)', keywords: 'salary payslip basic da hra pt cps gpf tsgli gis gross net rps 2020' },
+  { id: 'salary', tab: 'tax-office', en: 'Salary & Payslip (RPS 2020 & UGC 2016)', te: 'జీతం & పే-స్లిప్ (RPS 2020 & UGC)', keywords: 'salary payslip basic da hra pt cps gpf tsgli gis gross net rps 2020 ugc 2016 7th cpc lecturer professor academic level 10 11 12 13a 14 15 57700 131400 144200' },
   { id: 'pension', tab: 'tax-office', en: 'Increment / DA / PRC & Pension', te: 'ఇంక్రిమెంట్ / PRC & పెన్షన్', keywords: 'increment prc fitment arrears pension gratuity dcrg commutation family pension 75' },
   { id: 'tax', tab: 'tax-office', en: 'Income Tax & Sections (80C / 80D)', te: 'ఆదాయపు పన్ను & సెక్షన్లు', keywords: 'income tax tds 80c 80d 80ccd 10e hra new regime old regime form 16' },
   { id: 'leave', tab: 'govt-letters', en: 'Leave Formats (CL, EL, Medical, CCL)', te: 'సెలవు దరఖాస్తులు (16 ఫార్మాట్లు)', keywords: 'leave cl el oh medical hpl maternity paternity ccl scl eol joining report noc sr' },

@@ -42,7 +42,7 @@ export default function AboutClient() {
                 <Calculator className="h-5 w-5 text-emerald-700" aria-hidden="true" />
                 <h2 className="font-bold text-slate-900 text-sm">సాలరీ, ట్యాక్స్ &amp; పెన్షన్</h2>
                 <p className="text-xs text-slate-600">
-                  RPS 2020 పే-స్కేల్, 40.04% DA, HRA, CPS/GPF కోతలు, ఇంక్రిమెంట్ / PRC పోలిక &amp; భారత ప్రభుత్వ ట్యాక్స్ స్లాబ్‌లు.
+                  RPS 2020 (40.04% DA) &amp; UGC 2016 / 7th CPC (లెక్చరర్లు, ప్రొఫెసర్లు — 53% DA), HRA, CPS/GPF, NEHS 1.5%, పెన్షన్ &amp; ట్యాక్స్ స్లాబ్‌లు.
                 </p>
               </div>
               <div className="neu-inset-sm rounded-2xl p-4 space-y-1">
@@ -73,8 +73,7 @@ export default function AboutClient() {
                 <Calculator className="h-5 w-5 text-emerald-700" aria-hidden="true" />
                 <h2 className="font-bold text-slate-900 text-sm">Salary, Tax &amp; Pension</h2>
                 <p className="text-xs text-slate-600">
-                  RPS 2020 Master Scale, 40.04% DA, HRA, CPS/GPF deductions, Increment/PRC comparison, pension &amp;
-                  Govt of India income tax calculators.
+                  RPS 2020 Master Scale (40.04% DA) &amp; UGC 2016 / 7th CPC Academic Matrix Levels 10–15 (53% TG DA / 63% Central ref), HRA, NEHS 1.5%, Increment/PRC, pension &amp; income tax calculators.
                 </p>
               </div>
               <div className="neu-inset-sm rounded-2xl p-4 space-y-1">
