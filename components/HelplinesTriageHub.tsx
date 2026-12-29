@@ -120,9 +120,9 @@ export default function HelplinesTriageHub() {
   const escalationSteps = activeItem ? (lang === 'te' ? activeItem.escalationTe : activeItem.escalationEn) : [];
 
   return (
-    <div className="w-full min-w-0 space-y-6 text-slate-800">
+    <div className="w-full min-w-0 space-y-4 sm:space-y-5 text-slate-800">
       <header className="space-y-4">
-        <div className="neu-raised min-w-0 rounded-3xl p-5 sm:p-7">
+        <div className="neu-raised min-w-0 rounded-3xl p-4 sm:p-5">
           <div className="flex items-start gap-3">
             <div className="neu-inset-sm mt-0.5 shrink-0 rounded-2xl p-3 text-emerald-700" aria-hidden="true">
               <Phone className="h-6 w-6" />
@@ -131,9 +131,9 @@ export default function HelplinesTriageHub() {
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
                 {t('Unofficial anonymous triage guide', 'అనధికారిక, అనామక మార్గదర్శిని')}
               </p>
-              <h2 className="mt-1 break-words text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="mt-1 break-words text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                 {t('Helplines Triage Hub', 'హెల్ప్‌లైన్ triage కేంద్రం')}
-              </h2>
+              </h1>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
                 {t(
                   'Pick your issue to see what to keep ready, who to approach first, and where to verify.',
@@ -142,40 +142,39 @@ export default function HelplinesTriageHub() {
               </p>
             </div>
           </div>
+          <aside
+            className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/90 px-3 py-2 text-xs font-semibold text-amber-950"
+            aria-label={t('Before you call any helpline', 'ఏ హెల్ప్‌లైన్‌కు కాల్ చేసే ముందు')}
+          >
+            <h3 className="font-extrabold">{t('Before You Call Any Helpline', 'ఏ హెల్ప్‌లైన్‌కు కాల్ చేసే ముందు')}</h3>
+            <ul className="mt-1.5 grid gap-1.5 sm:grid-cols-2">
+              <li>
+                {t(
+                  'This is an independent, unofficial triage guide — not an official government service.',
+                  'ఇది స్వతంత్ర, అనధికారిక మార్గదర్శిని మాత్రమే — ఇది అధికారిక ప్రభుత్వ సేవ కాదు.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'Anonymous: nothing you tick or type is sent or saved. No personal numbers are stored here.',
+                  'అనామకం: మీరు టిక్ చేసేది లేదా టైప్ చేసేది ఏదీ పంపబడదు లేదా భద్రపరచబడదు. ఇక్కడ వ్యక్తిగత నంబర్లు నిల్వ చేయబడవు.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'Verify live contact details, timings and office names on the official portal before calling.',
+                  'కాల్ చేసే ముందు అధికారిక పోర్టల్‌లో ప్రత్యక్ష సంప్రదింపు వివరాలు, సమయాలు మరియు కార్యాలయ పేర్లను నిర్ధారించుకోండి.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'Never share OTPs, passwords or bank details with anyone who calls you.',
+                  'మీకు కాల్ చేసిన ఎవరితోనూ OTP, పాస్‌వర్డ్ లేదా బ్యాంక్ వివరాలు పంచుకోవద్దు.'
+                )}
+              </li>
+            </ul>
+          </aside>
         </div>
-
-        <aside
-          className="neu-raised min-w-0 rounded-2xl border-l-4 border-amber-500 bg-amber-50/80 p-4 text-sm leading-6 text-amber-950 sm:px-5"
-          aria-label={t('Before you call any helpline', 'ఏ హెల్ప్‌లైన్‌కు కాల్ చేసే ముందు')}
-        >
-          <h3 className="font-extrabold">{t('Before You Call Any Helpline', 'ఏ హెల్ప్‌లైన్‌కు కాల్ చేసే ముందు')}</h3>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>
-              {t(
-                'This is an independent, unofficial triage guide — not an official government service.',
-                'ఇది స్వతంత్ర, అనధికారిక మార్గదర్శిని మాత్రమే — ఇది అధికారిక ప్రభుత్వ సేవ కాదు.'
-              )}
-            </li>
-            <li>
-              {t(
-                'Anonymous: nothing you tick or type is sent or saved. No personal numbers are stored here.',
-                'అనామకం: మీరు టిక్ చేసేది లేదా టైప్ చేసేది ఏదీ పంపబడదు లేదా భద్రపరచబడదు. ఇక్కడ వ్యక్తిగత నంబర్లు నిల్వ చేయబడవు.'
-              )}
-            </li>
-            <li>
-              {t(
-                'Verify live contact details, timings and office names on the official portal before calling.',
-                'కాల్ చేసే ముందు అధికారిక పోర్టల్‌లో ప్రత్యక్ష సంప్రదింపు వివరాలు, సమయాలు మరియు కార్యాలయ పేర్లను నిర్ధారించుకోండి.'
-              )}
-            </li>
-            <li>
-              {t(
-                'Never share OTPs, passwords or bank details with anyone who calls you.',
-                'మీకు కాల్ చేసిన ఎవరితోనూ OTP, పాస్‌వర్డ్ లేదా బ్యాంక్ వివరాలు పంచుకోవద్దు.'
-              )}
-            </li>
-          </ul>
-        </aside>
       </header>
 
       <section className="neu-raised min-w-0 rounded-3xl p-4 sm:p-6" aria-label={t('Search and role filters', 'శోధన మరియు పాత్ర ఫిల్టర్లు')}>

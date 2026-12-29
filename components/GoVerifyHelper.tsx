@@ -168,9 +168,9 @@ export default function GoVerifyHelper() {
     'neu-inset min-w-0 w-full rounded-xl px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-emerald-600/30';
 
   return (
-    <div className="w-full min-w-0 space-y-6 text-slate-800">
+    <div className="w-full min-w-0 space-y-4 sm:space-y-5 text-slate-800">
       <header className="space-y-4">
-        <div className="neu-raised min-w-0 rounded-3xl p-5 sm:p-7">
+        <div className="neu-raised min-w-0 rounded-3xl p-4 sm:p-5">
           <div className="flex items-start gap-3">
             <div className="neu-inset-sm mt-0.5 shrink-0 rounded-2xl p-3 text-emerald-700" aria-hidden="true">
               <FileSearch className="h-6 w-6" />
@@ -179,9 +179,9 @@ export default function GoVerifyHelper() {
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
                 {t('G.O. citation checker • independent tool', 'G.O. ఉదహరణ తనిఖీ • స్వతంత్ర సాధనం')}
               </p>
-              <h2 className="mt-1 break-words text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="mt-1 break-words text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                 {t('G.O. Verification Helper', 'G.O. ధృవీకరణ సహాయకం')}
-              </h2>
+              </h1>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
                 {t(
                   'Build a clean G.O. citation, check it against the local guide, and follow the official lookup steps before you act on any forwarded order.',
@@ -190,19 +190,16 @@ export default function GoVerifyHelper() {
               </p>
             </div>
           </div>
-        </div>
-
-        <aside
-          className="neu-raised min-w-0 rounded-2xl border-l-4 border-amber-500 bg-amber-50/80 p-4 text-sm leading-6 text-amber-950 sm:px-5"
-          aria-label={t('Important disclaimer', 'ముఖ్యమైన నిరాకరణ')}
-        >
-          <p className="font-bold">
+          <aside
+            className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/90 px-3 py-2 text-xs font-semibold text-amber-950"
+            aria-label={t('Important disclaimer', 'ముఖ్యమైన నిరాకరణ')}
+          >
             {t(
               'Unofficial, independent helper. Not affiliated with the Government of Telangana. The final word is always the official order on goir.telangana.gov.in.',
               'ఇది అనధికారిక, స్వతంత్ర సహాయకం. తెలంగాణ ప్రభుత్వంతో అనుబంధం లేదు. తుది నిర్ణయం ఎల్లప్పుడూ goir.telangana.gov.in లోని అధికారిక ఉత్తర్వే.'
             )}
-          </p>
-        </aside>
+          </aside>
+        </div>
       </header>
 
       <section className="neu-raised min-w-0 rounded-3xl p-4 sm:p-6" aria-labelledby="go-builder-heading">

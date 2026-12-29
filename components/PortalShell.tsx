@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import {
   Building2,
   FileText,
@@ -15,6 +16,11 @@ import {
   Menu,
   X,
   ArrowUp,
+  Globe,
+  Link2,
+  FileSearch,
+  LifeBuoy,
+  ClipboardList,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import AdSenseUnit from '@/components/AdSenseUnit';
@@ -73,11 +79,44 @@ const VALID_TABS: HubTabId[] = [
   'go-desk',
 ];
 
+type FontScaleKey = 'sm' | 'md' | 'lg';
+const FONT_SCALE_KEY = 'tg_font_scale_v1';
+
+function subscribeFontScale(cb: () => void) {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === FONT_SCALE_KEY) cb();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => window.removeEventListener('storage', onStorage);
+}
+
+function getFontScaleSnapshot(): FontScaleKey {
+  try {
+    const s = window.localStorage.getItem(FONT_SCALE_KEY);
+    return s === 'sm' || s === 'lg' ? s : 'md';
+  } catch {
+    return 'md';
+  }
+}
+
+function getFontScaleServerSnapshot(): FontScaleKey {
+  return 'md';
+}
+
+const DIRECTORY_LINKS: { href: string; icon: typeof Globe; labelEn: string; labelTe: string }[] = [
+  { href: '/portals', icon: Globe, labelEn: 'Official Portals', labelTe: 'అధికారిక పోర్టల్స్' },
+  { href: '/url-check', icon: Link2, labelEn: 'URL Safety Check', labelTe: 'URL సేఫ్టీ చెక్' },
+  { href: '/go-verify', icon: FileSearch, labelEn: 'G.O. Verify', labelTe: 'G.O. తనిఖీ' },
+  { href: '/helplines', icon: LifeBuoy, labelEn: 'Helplines Triage', labelTe: 'హెల్ప్‌లైన్ గైడ్' },
+  { href: '/sources', icon: ClipboardList, labelEn: 'Sources Ledger', labelTe: 'మూలాల పట్టిక' },
+];
+
 export default function PortalShell() {
   const { lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<HubTabId>('tax-office');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const drawerFontScale = useSyncExternalStore(subscribeFontScale, getFontScaleSnapshot, getFontScaleServerSnapshot);
 
   // Sync active tab with URL hash so refresh (F5), browser Back/Forward & shared links keep tab state
   useEffect(() => {
@@ -205,16 +244,22 @@ export default function PortalShell() {
                     { id: 'sm', label: 'A-' },
                     { id: 'md', label: 'A' },
                     { id: 'lg', label: 'A+' },
-                  ] as const).map((btn) => (
-                    <button
-                      key={btn.id}
-                      type="button"
-                      onClick={() => applyDrawerFontScale(btn.id)}
-                      className="rounded-lg bg-white/80 hover:bg-slate-900 hover:text-white px-2.5 py-1 min-h-[32px] text-slate-800 cursor-pointer transition"
-                    >
-                      {btn.label}
-                    </button>
-                  ))}
+                  ] as const).map((btn) => {
+                    const active = drawerFontScale === btn.id;
+                    return (
+                      <button
+                        key={btn.id}
+                        type="button"
+                        onClick={() => applyDrawerFontScale(btn.id)}
+                        aria-pressed={active}
+                        className={`rounded-lg px-2.5 py-1 min-h-[32px] cursor-pointer transition ${
+                          active ? 'bg-slate-900 text-white' : 'bg-white/80 text-slate-800 hover:bg-slate-900 hover:text-white'
+                        }`}
+                      >
+                        {btn.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
               <QuickJumpSearch onSelectTab={selectTab} />
@@ -236,6 +281,28 @@ export default function PortalShell() {
                         {lang === 'te' ? item.labelTe : item.labelEn}
                       </span>
                     </button>
+                  );
+                })}
+              </nav>
+              <nav
+                aria-label={lang === 'te' ? 'డైరెక్టరీ & భద్రత' : 'Directory & Safety'}
+                className="space-y-2 pt-2 border-t border-slate-300/60"
+              >
+                <p className="px-1 pt-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">
+                  {lang === 'te' ? 'డైరెక్టరీ & భద్రత' : 'Directory & Safety'}
+                </p>
+                {DIRECTORY_LINKS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setDrawerOpen(false)}
+                      className="w-full flex items-center gap-3 rounded-xl px-3.5 py-3 min-h-[42px] text-left text-sm font-bold text-slate-800 neu-btn hover:bg-white hover:text-emerald-800"
+                    >
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="leading-snug">{lang === 'te' ? item.labelTe : item.labelEn}</span>
+                    </Link>
                   );
                 })}
               </nav>
@@ -280,6 +347,28 @@ export default function PortalShell() {
                 </button>
               );
             })}
+
+            <nav
+              aria-label={lang === 'te' ? 'డైరెక్టరీ & భద్రత' : 'Directory & Safety'}
+              className="mt-2 pt-2 border-t border-slate-300/50 space-y-0.5"
+            >
+              <p className="px-3 pt-1 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">
+                {lang === 'te' ? 'డైరెక్టరీ & భద్రత' : 'Directory & Safety'}
+              </p>
+              {DIRECTORY_LINKS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="w-full flex items-center gap-2.5 rounded-2xl px-3 py-2 min-h-[38px] text-xs font-bold text-slate-700 hover:bg-white/60 hover:text-emerald-800"
+                  >
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="leading-snug flex-1">{lang === 'te' ? item.labelTe : item.labelEn}</span>
+                  </Link>
+                );
+              })}
+            </nav>
 
             <div className="mt-2 pt-3 border-t border-slate-300/50 px-2 pb-1 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

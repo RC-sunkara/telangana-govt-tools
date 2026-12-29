@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
-import { Cookie, ExternalLink, Info, Lock, ShieldCheck } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Cookie, ExternalLink, Info, Lock, Search, ShieldCheck } from 'lucide-react';
 import { OFFICIAL_SOURCES, type OfficialSourceEntry } from '@/data/officialSources';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -25,6 +25,8 @@ const STATUS_LABELS: Record<OfficialSourceEntry['httpStatus'], [string, string]>
   'Manual Check': ['Manual Check', 'మాన్యువల్ తనిఖీ'],
 };
 
+type SourceFilter = 'all' | 'gov-in' | 'partner' | 'manual';
+
 function hostnameOf(url: string) {
   try {
     return new URL(url).hostname;
@@ -35,6 +37,8 @@ function hostnameOf(url: string) {
 
 export default function SourcesLedgerView() {
   const { t } = useLanguage();
+  const [filter, setFilter] = useState<SourceFilter>('all');
+  const [query, setQuery] = useState('');
 
   const metrics = useMemo(() => {
     const total = OFFICIAL_SOURCES.length;
@@ -51,9 +55,52 @@ export default function SourcesLedgerView() {
     ];
   }, [t]);
 
+  const filterCounts = useMemo(
+    () => ({
+      all: OFFICIAL_SOURCES.length,
+      'gov-in': OFFICIAL_SOURCES.filter((entry) => entry.badge === 'gov-in').length,
+      partner: OFFICIAL_SOURCES.filter((entry) => entry.badge === 'partner').length,
+      manual: OFFICIAL_SOURCES.filter(
+        (entry) => entry.httpStatus === 'Manual Check' || entry.needsManualCheck
+      ).length,
+    }),
+    []
+  );
+
+  const filteredSources = useMemo(() => {
+    const term = query.trim().toLocaleLowerCase();
+    return OFFICIAL_SOURCES.filter((entry) => {
+      const matchesFilter =
+        filter === 'all' ||
+        (filter === 'gov-in' && entry.badge === 'gov-in') ||
+        (filter === 'partner' && entry.badge === 'partner') ||
+        (filter === 'manual' &&
+          (entry.httpStatus === 'Manual Check' || entry.needsManualCheck));
+      const matchesSearch =
+        !term ||
+        [entry.nameEn, entry.nameTe, entry.deptEn, entry.deptTe, hostnameOf(entry.url)]
+          .join(' ')
+          .toLocaleLowerCase()
+          .includes(term);
+      return matchesFilter && matchesSearch;
+    });
+  }, [filter, query]);
+
+  const resetFilters = () => {
+    setFilter('all');
+    setQuery('');
+  };
+
+  const filters: { id: SourceFilter; label: [string, string] }[] = [
+    { id: 'all', label: ['All', 'అన్నీ'] },
+    { id: 'gov-in', label: ['Official .gov.in', 'అధికారిక .gov.in'] },
+    { id: 'partner', label: ['Official Partner', 'అధికారిక భాగస్వామి'] },
+    { id: 'manual', label: ['Manual Check', 'మాన్యువల్ తనిఖీ'] },
+  ];
+
   return (
-    <div className="w-full min-w-0 space-y-6 text-slate-800">
-      <header className="neu-raised min-w-0 rounded-3xl p-5 sm:p-7">
+    <div className="w-full min-w-0 space-y-4 sm:space-y-5 text-slate-800">
+      <header className="neu-raised min-w-0 rounded-3xl p-4 sm:p-5">
         <div className="flex items-start gap-3">
           <div className="neu-inset-sm mt-0.5 shrink-0 rounded-2xl p-3 text-emerald-700" aria-hidden="true">
             <ShieldCheck className="h-6 w-6" />
@@ -62,9 +109,9 @@ export default function SourcesLedgerView() {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
               {t('Sources ledger • independent directory', 'మూలాల జాబితా • స్వతంత్ర డైరెక్టరీ')}
             </p>
-            <h2 className="mt-1 break-words text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="mt-1 break-words text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
               {t('Official Sources Ledger', 'అధికారిక మూలాల జాబితా')}
-            </h2>
+            </h1>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
               {t(
                 'Every portal listed here, with its hostname, status from our last manual check and the date it was last verified.',
@@ -73,20 +120,72 @@ export default function SourcesLedgerView() {
             </p>
           </div>
         </div>
+        <aside
+          className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/90 px-3 py-2 text-xs font-semibold text-amber-950"
+          aria-label={t('Important unofficial-directory disclaimer', 'అనధికారిక డైరెక్టరీ నిరాకరణ')}
+        >
+          {t(
+            'Independent, unofficial directory — not run by, endorsed by, or affiliated with the Government of Telangana or India. Verify the destination hostname before sharing information.',
+            'స్వతంత్ర, అనధికారిక డైరెక్టరీ — తెలంగాణ లేదా భారత ప్రభుత్వాలు దీన్ని నిర్వహించడం, ఆమోదించడం లేదా దీనితో అనుబంధం కలిగి ఉండటం లేదు. సమాచారం పంచుకునే ముందు గమ్య హోస్ట్‌నేమ్‌ను నిర్ధారించండి.'
+          )}
+        </aside>
       </header>
 
-      <section className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-5" aria-label={t('Summary metrics', 'సారాంశ గణాంకాలు')}>
+      <section className="grid min-w-0 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5" aria-label={t('Summary metrics', 'సారాంశ గణాంకాలు')}>
         {metrics.map((metric) => (
           <div key={metric.key} className="neu-raised min-w-0 rounded-2xl p-4 text-center">
-            <p className="text-2xl font-extrabold text-slate-900">{metric.value}</p>
+            <p className="tabular-nums text-2xl font-extrabold text-slate-900">{metric.value}</p>
             <p className="mt-1 break-words text-xs font-semibold leading-tight text-slate-600">{metric.label}</p>
           </div>
         ))}
       </section>
 
       <section className="neu-raised min-w-0 rounded-3xl p-4 sm:p-6" aria-label={t('Portal list', 'పోర్టల్ జాబితా')}>
+        <div className="mb-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-wrap gap-2" role="group" aria-label={t('Quick source filters', 'మూలాల త్వరిత వడపోతలు')}>
+            {filters.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={filter === id}
+                onClick={() => setFilter(id)}
+                className={`min-h-10 rounded-full px-3 py-2 text-xs font-semibold leading-tight transition focus:outline-none focus:ring-2 focus:ring-emerald-600/50 focus:ring-offset-2 sm:text-sm ${
+                  filter === id ? 'neu-btn-emerald' : 'neu-btn text-slate-700'
+                }`}
+              >
+                {t(`${label[0]} (${filterCounts[id]})`, `${label[1]} (${filterCounts[id]})`)}
+              </button>
+            ))}
+          </div>
+          <label className="neu-inset flex min-h-10 min-w-0 items-center gap-2 rounded-xl px-3 py-2 sm:w-64 sm:shrink-0">
+            <Search className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t('Search sources…', 'మూలాలను వెతకండి…')}
+              aria-label={t('Search by name, department or hostname', 'పేరు, శాఖ లేదా హోస్ట్‌నేమ్ ద్వారా వెతకండి')}
+              className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-600/40"
+            />
+          </label>
+        </div>
+        {filteredSources.length === 0 ? (
+          <div className="neu-inset-sm rounded-2xl px-4 py-8 text-center">
+            <p className="font-semibold text-slate-700">
+              {t('No sources match your search and filter.', 'మీ శోధన మరియు వడపోతకు మూలాలు సరిపోలలేదు.')}
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="neu-btn-slate mt-3 min-h-10 rounded-xl px-4 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/50"
+            >
+              {t('Reset', 'రీసెట్')}
+            </button>
+          </div>
+        ) : (
+        <>
         <div className="space-y-4 md:hidden">
-          {OFFICIAL_SOURCES.map((entry) => {
+          {filteredSources.map((entry) => {
             const hostname = hostnameOf(entry.url);
             return (
               <article key={entry.id} className="neu-inset-sm min-w-0 rounded-2xl p-4">
@@ -96,6 +195,9 @@ export default function SourcesLedgerView() {
                 </p>
                 <p className="mt-2 break-words text-xs text-slate-600">
                   {t('Department', 'శాఖ')}: {entry.deptEn}
+                </p>
+                <p className="mt-1 break-words text-xs text-slate-500" lang="te">
+                  {entry.deptTe}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${BADGE_CLASSES[entry.badge]}`}>
@@ -137,7 +239,7 @@ export default function SourcesLedgerView() {
               </tr>
             </thead>
             <tbody>
-              {OFFICIAL_SOURCES.map((entry) => {
+              {filteredSources.map((entry) => {
                 const hostname = hostnameOf(entry.url);
                 return (
                   <tr key={entry.id} className="neu-inset-sm align-top">
@@ -177,7 +279,7 @@ export default function SourcesLedgerView() {
                         href={entry.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Open ${hostname} in new tab`}
+                        aria-label={t(`Open ${hostname} in new tab`, `${hostname} ను కొత్త ట్యాబ్‌లో తెరవండి`)}
                         className="neu-btn inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600/30"
                       >
                         <span>{t('Open', 'తెరవండి')}</span>
@@ -190,6 +292,8 @@ export default function SourcesLedgerView() {
             </tbody>
           </table>
         </div>
+        </>
+        )}
       </section>
 
       <section className="neu-raised min-w-0 rounded-3xl p-5 sm:p-7" aria-labelledby="sources-editorial-heading">

@@ -59,8 +59,14 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col neu-surface text-slate-900 font-sans antialiased">
         <LanguageProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-slate-900 focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
           <TopNavbar />
-          <div className="flex-1">{children}</div>
+          <div id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">{children}</div>
           <Footer />
           <EbujjiAssistant />
         </LanguageProvider>

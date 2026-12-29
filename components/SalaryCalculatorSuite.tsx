@@ -358,7 +358,28 @@ export default function SalaryCalculatorSuite({
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 tabular-nums">
+      {tab === 'payslip' && (
+        <div className="lg:hidden sticky top-[62px] z-20 flex items-center justify-between gap-2 rounded-2xl bg-slate-900/95 backdrop-blur px-3.5 py-2.5 text-white shadow-md no-print">
+          <div className="min-w-0">
+            <div className="flex items-baseline gap-2 whitespace-nowrap">
+              <span className="text-[10px] font-semibold text-slate-300">Net Take-Home</span>
+              <span className="text-sm font-extrabold tabular-nums">{fmtRs(netPay)}</span>
+            </div>
+            <p className="whitespace-nowrap text-[10px] text-slate-300">
+              Gross {fmtRs(grossMonthly)} · Ded {fmtRs(totalDeductions)}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => document.getElementById('payslip-summary-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="shrink-0 rounded-full bg-emerald-500 px-3 py-1 text-xs font-extrabold text-white min-h-[34px] cursor-pointer"
+          >
+            View Slip
+          </button>
+        </div>
+      )}
+
       {/* Header */}
       <div>
         <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
@@ -404,7 +425,7 @@ export default function SalaryCalculatorSuite({
       </div>
 
       {/* Sub-Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 snap-x scroll-smooth lg:flex-wrap lg:overflow-visible">
         {tabs.map((t) => {
           const Icon = t.icon;
           const active = tab === t.id;
@@ -413,7 +434,7 @@ export default function SalaryCalculatorSuite({
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 min-h-[42px] text-xs font-bold cursor-pointer ${
+              className={`inline-flex shrink-0 snap-start whitespace-nowrap items-center gap-1.5 rounded-xl px-3.5 py-2.5 min-h-[42px] text-xs font-bold cursor-pointer ${
                 active ? 'neu-btn-emerald' : 'neu-btn text-slate-800'
               }`}
             >
@@ -436,7 +457,7 @@ export default function SalaryCalculatorSuite({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {paySystem === 'ugc' ? (
-                <label className="block">
+                <label className="block sm:col-span-2">
                   <span className="font-bold text-slate-700">
                     {lang === 'te' ? 'UGC అకడమిక్ లెవల్ / హోదా' : 'UGC Academic Level / Cadre'}
                   </span>
@@ -447,7 +468,7 @@ export default function SalaryCalculatorSuite({
                       setUgcLevelIdx(idx);
                       setBasicPay(UGC_PAY_LEVELS[idx].entryPay);
                     }}
-                    className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm font-semibold"
+                    className="neu-inset mt-1 min-w-0 w-full rounded-xl px-3 pr-8 py-2.5 min-h-[44px] text-ellipsis text-sm font-semibold tabular-nums"
                   >
                     {UGC_PAY_LEVELS.map((lv, idx) => (
                       <option key={lv.id} value={idx}>
@@ -457,7 +478,7 @@ export default function SalaryCalculatorSuite({
                   </select>
                 </label>
               ) : (
-                <label className="block">
+                <label className="block sm:col-span-2">
                   <span className="font-bold text-slate-700">
                     {lang === 'te' ? 'కేడర్ / పోస్ట్' : 'Cadre / Scale'}
                   </span>
@@ -468,7 +489,7 @@ export default function SalaryCalculatorSuite({
                       setCadreIdx(idx);
                       setBasicPay(TG_COMMON_CADRES[idx].defaultBasic);
                     }}
-                    className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm font-semibold"
+                    className="neu-inset mt-1 min-w-0 w-full rounded-xl px-3 pr-8 py-2.5 min-h-[44px] text-ellipsis text-sm font-semibold tabular-nums"
                   >
                     {TG_COMMON_CADRES.map((c, idx) => (
                       <option key={c.cadre} value={idx}>
@@ -490,7 +511,7 @@ export default function SalaryCalculatorSuite({
                   onChange={(e) => {
                     if (e.target.value) setBasicPay(Number(e.target.value));
                   }}
-                  className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm font-bold"
+                  className="neu-inset mt-1 min-w-0 w-full rounded-xl px-3 pr-8 py-2.5 min-h-[44px] text-ellipsis text-sm font-bold tabular-nums"
                 >
                   {!cadreStages.includes(basicPay) && (
                     <option value="">Custom: {fmtRs(basicPay)}</option>
@@ -516,14 +537,14 @@ export default function SalaryCalculatorSuite({
                 </div>
               </label>
 
-              <label className="block">
+              <label className="block sm:col-span-2">
                 <span className="font-bold text-slate-700">
                   {lang === 'te' ? 'HRA స్లాబ్' : 'HRA Slab'}
                 </span>
                 <select
                   value={hraPct}
                   onChange={(e) => setHraPct(Number(e.target.value))}
-                  className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm font-semibold"
+                  className="neu-inset mt-1 min-w-0 w-full rounded-xl px-3 pr-8 py-2.5 min-h-[44px] text-ellipsis text-sm font-semibold tabular-nums"
                 >
                   {activeHraSlabs.map((h) => (
                     <option key={h.pct} value={h.pct}>
@@ -699,7 +720,7 @@ export default function SalaryCalculatorSuite({
           </div>
 
           {/* Official Clean Payslip Summary Card */}
-          <div className="print-only-area xl:col-span-5 neu-raised rounded-3xl p-5 space-y-4">
+          <div id="payslip-summary-card" className="print-only-area xl:col-span-5 neu-raised rounded-3xl p-5 space-y-4 scroll-mt-32">
             <div className="bg-slate-900 text-white rounded-2xl p-4 space-y-1">
               <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
                 {lang === 'te' ? 'నెలవారీ చేతికి వచ్చే జీతం (Net Pay)' : 'Estimated Net Take-Home Pay'}
@@ -851,7 +872,7 @@ export default function SalaryCalculatorSuite({
               <select
                 value={newHraPct}
                 onChange={(e) => setNewHraPct(Number(e.target.value))}
-                className="neu-inset mt-1 w-full rounded-xl px-3 py-2 min-h-[42px] text-sm font-semibold"
+                className="neu-inset mt-1 min-w-0 w-full rounded-xl px-3 pr-8 py-2 min-h-[44px] text-ellipsis text-sm font-semibold tabular-nums"
               >
                 {activeHraSlabs.map((h) => (
                   <option key={h.pct} value={h.pct}>

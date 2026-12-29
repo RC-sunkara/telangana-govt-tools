@@ -117,7 +117,7 @@ export default function OfficialPortalsHub() {
   return (
     <div className="w-full min-w-0 space-y-5 text-slate-800">
       <header className="space-y-4">
-        <div className="neu-raised min-w-0 rounded-3xl p-5 sm:p-7">
+        <div className="neu-raised min-w-0 rounded-3xl p-4 sm:p-5">
           <div className="flex min-w-0 items-start gap-3">
             <div className="neu-inset-sm shrink-0 rounded-2xl p-3 text-emerald-700" aria-hidden="true">
               <ShieldCheck className="h-6 w-6" />
@@ -126,9 +126,9 @@ export default function OfficialPortalsHub() {
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700">
                 {t('Verified source directory', 'ధృవీకరించిన అధికారిక పోర్టల్‌లు')}
               </p>
-              <h2 className="mt-1 break-words text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="mt-1 break-words text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                 {t('Official Portals Hub', 'అధికారిక పోర్టల్‌ల కేంద్రం')}
-              </h2>
+              </h1>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
                 {t(
                   'Find the right government portal and check its exact hostname before you sign in.',
@@ -137,18 +137,16 @@ export default function OfficialPortalsHub() {
               </p>
             </div>
           </div>
-        </div>
-        <aside
-          className="neu-raised min-w-0 rounded-2xl border-l-4 border-amber-500 bg-amber-50/90 p-4 text-sm leading-6 text-amber-950 sm:px-5"
-          aria-label={t('Important unofficial-directory disclaimer', 'అనధికారిక డైరెక్టరీ నిరాకరణ')}
-        >
-          <p className="font-bold">
+          <aside
+            className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/90 px-3 py-2 text-xs font-semibold text-amber-950"
+            aria-label={t('Important unofficial-directory disclaimer', 'అనధికారిక డైరెక్టరీ నిరాకరణ')}
+          >
             {t(
               'Independent unofficial guide — NOT affiliated with Govt of Telangana. Always check the browser address bar before signing in.',
               'స్వతంత్ర అనధికారిక మార్గదర్శి — తెలంగాణ ప్రభుత్వంతో అనుబంధం లేదు. లాగిన్‌కు ముందు బ్రౌజర్ అడ్రస్ బార్‌ను తప్పనిసరిగా తనిఖీ చేయండి.'
             )}
-          </p>
-        </aside>
+          </aside>
+        </div>
       </header>
 
       <section

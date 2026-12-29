@@ -461,11 +461,7 @@ function retrievalReply(matches: ScoredEntry[], lang: 'en' | 'te'): EbujjiReply 
   const title = lang === 'te' ? top.entry.titleTe : top.entry.titleEn;
   const body = lang === 'te' ? top.entry.bodyTe : top.entry.bodyEn;
   const shortBody = body.split(/[.!?।]/u).map((part) => part.trim()).find(Boolean) ?? body;
-  const relatedTitles = related.map((match) => lang === 'te' ? match.entry.titleTe : match.entry.titleEn);
-  const text = [
-    `${title}: ${shortBody}`,
-    ...(relatedTitles.length ? [lang === 'te' ? `ఇంకా సంబంధితవి: ${relatedTitles.join('; ')}.` : `Also related: ${relatedTitles.join('; ')}.`] : []),
-  ].join(' ');
+  const text = `${title}: ${shortBody}`;
   const links = [top.entry.link, ...related.map((match) => match.entry.link)].filter(
     (link): link is EbujjiActionLink => link !== undefined,
   );

@@ -357,7 +357,14 @@ export default function EbujjiAssistant() {
       );
     }
     return (
-      <Link key={`${l.href}-${label}`} href={l.href} className={LINK_CHIP}>
+      <Link
+        key={`${l.href}-${label}`}
+        href={l.href}
+        onClick={() => {
+          if (window.innerWidth < 1024) closePanel();
+        }}
+        className={LINK_CHIP}
+      >
         {label}
       </Link>
     );
@@ -411,7 +418,7 @@ export default function EbujjiAssistant() {
                   e-bujji <span className="font-medium text-emerald-200">(ఈ-బుజ్జి)</span>
                 </span>
               </p>
-              <p className="truncate text-[11px] text-slate-300">TG Desk • Local &amp; anonymous</p>
+              <p className="truncate text-[11px] text-slate-300">Local &amp; anonymous</p>
             </div>
             <button
               type="button"
@@ -448,7 +455,7 @@ export default function EbujjiAssistant() {
             </button>
           </header>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 bg-white px-4 py-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-200 bg-white px-3 py-1.5">
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Voice in:</span>
               <div className="flex gap-1 rounded-full bg-slate-100 p-0.5">
@@ -593,8 +600,8 @@ export default function EbujjiAssistant() {
                 <Send size={18} aria-hidden="true" />
               </button>
             </div>
-            <p className="mt-2 text-center text-[10px] text-slate-500">
-              Runs locally in your browser • Zero login • Nothing saved on server
+            <p className="mt-2 truncate whitespace-nowrap text-center text-[10px] text-slate-500">
+              100% browser-local • Zero login • Nothing saved
             </p>
           </form>
         </div>
