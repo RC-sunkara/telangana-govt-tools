@@ -59,6 +59,7 @@ export default function NehsHospitalFinder() {
   const [directory, setDirectory] = useState<NehsDirectoryPayload | null>(null);
   const [loading, setLoading] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
+  const [autoDistrictPrefix, setAutoDistrictPrefix] = useState<string | null>(null);
 
   const copyHelpline = async (num: string) => {
     try {
@@ -97,6 +98,58 @@ export default function NehsHospitalFinder() {
     () => !!directory?.hospitals?.some((h) => !!h.pincode),
     [directory]
   );
+
+  // Live hospital counts per district for dropdown & sibling zone chips
+  const districtCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const h of directory?.hospitals ?? []) {
+      const key = h.district.toLowerCase();
+      counts[key] = (counts[key] ?? 0) + 1;
+    }
+    return counts;
+  }, [directory]);
+
+  // User-friendly 2-way PIN <-> District sync (100% local, zero external API calls)
+  const handlePinChange = (raw: string) => {
+    const cleaned = raw.replace(/\D/g, '').slice(0, 6);
+    setPinInput(cleaned);
+    setVisibleCount(PAGE_SIZE);
+
+    const nextLookup = resolveTgPincode(cleaned);
+    if (cleaned.length === 0) {
+      setDistrictFilter('ALL');
+      setAutoDistrictPrefix(null);
+      return;
+    }
+    if (nextLookup.status === 'matched' && nextLookup.info) {
+      const validDistricts = nextLookup.info.districts;
+      const alreadyInZone =
+        districtFilter !== 'ALL' && validDistricts.includes(districtFilter);
+      if (!alreadyInZone || autoDistrictPrefix !== nextLookup.info.prefix) {
+        setDistrictFilter(validDistricts[0]);
+      }
+      setAutoDistrictPrefix(nextLookup.info.prefix);
+    } else {
+      setAutoDistrictPrefix(null);
+    }
+  };
+
+  const handleDistrictChange = (nextDistrict: string) => {
+    setDistrictFilter(nextDistrict);
+    setVisibleCount(PAGE_SIZE);
+    setAutoDistrictPrefix(null);
+    if (nextDistrict === 'ALL') {
+      setPinInput('');
+      return;
+    }
+    if (
+      pinLookup.status === 'matched' &&
+      pinLookup.info &&
+      !pinLookup.info.districts.includes(nextDistrict)
+    ) {
+      setPinInput('');
+    }
+  };
 
   const filteredResults = useMemo(() => {
     if (!hasDirectoryData || !directory) {
@@ -162,8 +215,8 @@ export default function NehsHospitalFinder() {
             <MapPin className="h-5 w-5 text-emerald-700 shrink-0" aria-hidden="true" />
             <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
               {lang === 'te'
-                ? 'పిన్ కోడ్ ద్వారా NEHS ఆసుపత్రులు & వెల్‌నెస్ సెంటర్ చెకర్'
-                : 'NEHS Network Hospital & Wellness Centre Finder (By PIN Code)'}
+                ? 'పిన్ కోడ్ లేదా జిల్లా ద్వారా NEHS ఆసుపత్రులు వెతకండి'
+                : 'NEHS Network Hospital Finder (PIN Code or District)'}
             </h2>
           </div>
           {hasDirectoryData && directory?.lastUpdated && (
@@ -174,8 +227,8 @@ export default function NehsHospitalFinder() {
         </div>
         <p className="text-xs sm:text-sm text-slate-600">
           {lang === 'te'
-            ? 'మీ 6-అంకెల తెలంగాణ పిన్ కోడ్ (500001–509999) నమోదు చేసి మీ జిల్లా, దగ్గరలోని వెల్‌నెస్ సెంటర్ & ఆసుపత్రుల వివరాలను తెలుసుకోండి. పిన్ కోడ్ ఎక్కడా సేవ్ కాదు.'
-            : 'Enter any Telangana 6-digit PIN code (500001–509999) to identify matching districts, nearest Wellness Centre, and network hospitals. Lookup runs 100% locally in your browser.'}
+            ? '6-అంకెల పిన్ కోడ్ (500001–509999) నమోదు చేయగానే జిల్లా ఆటోమేటిక్‌గా ఎంపికై ఆసుపత్రులు వెంటనే చూపిస్తాయి — లేదా నేరుగా జిల్లా ఎంచుకోండి. 100% మీ బ్రౌజర్‌లోనే.'
+            : 'Enter any Telangana 6-digit PIN code (500001–509999) to auto-select its district and search hospitals instantly — or pick any district directly. 100% local in your browser.'}
         </p>
       </div>
 
@@ -191,10 +244,7 @@ export default function NehsHospitalFinder() {
               inputMode="numeric"
               maxLength={6}
               value={pinInput}
-              onChange={(e) => {
-                setPinInput(e.target.value.replace(/\D/g, '').slice(0, 6));
-                setVisibleCount(PAGE_SIZE);
-              }}
+              onChange={(e) => handlePinChange(e.target.value)}
               placeholder="e.g., 500081"
               className="neu-inset w-full rounded-xl pl-3 pr-9 py-2.5 min-h-[42px] text-sm font-extrabold tracking-wider"
               aria-label="Enter 6-digit Telangana PIN code"
@@ -202,7 +252,7 @@ export default function NehsHospitalFinder() {
             {pinInput ? (
               <button
                 type="button"
-                onClick={() => { setPinInput(''); setVisibleCount(PAGE_SIZE); }}
+                onClick={() => handlePinChange('')}
                 aria-label="Clear PIN code"
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-800 cursor-pointer"
               >
@@ -215,23 +265,34 @@ export default function NehsHospitalFinder() {
         </label>
 
         <label className="block">
-          <span className="font-bold text-slate-700">
-            {lang === 'te' ? 'జిల్లా ఫిల్టర్ (33 జిల్లాలు)' : 'District Filter (33 Districts)'}
-          </span>
+          <div className="flex items-center justify-between gap-1">
+            <span className="font-bold text-slate-700">
+              {lang === 'te' ? 'జిల్లా (33 జిల్లాలు)' : 'District (33 Districts)'}
+            </span>
+            {autoDistrictPrefix && districtFilter !== 'ALL' && (
+              <span className="rounded-full bg-emerald-100 text-emerald-800 px-1.5 py-0.5 text-[10px] font-extrabold">
+                {lang === 'te' ? `పిన్ ${autoDistrictPrefix}xxx నుండి ఆటో` : `Auto: ${autoDistrictPrefix}xxx`}
+              </span>
+            )}
+          </div>
           <select
             value={districtFilter}
-            onChange={(e) => {
-              setDistrictFilter(e.target.value);
-              setVisibleCount(PAGE_SIZE);
-            }}
+            onChange={(e) => handleDistrictChange(e.target.value)}
             className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm font-semibold"
           >
-            <option value="ALL">{lang === 'te' ? 'అన్ని జిల్లాలు' : 'All Telangana Districts'}</option>
-            {TG_ALL_DISTRICTS.map((d) => (
-              <option key={d} value={d}>
-                {d}
-              </option>
-            ))}
+            <option value="ALL">
+              {lang === 'te'
+                ? `అన్ని జిల్లాలు (${directory?.hospitals?.length ?? 0})`
+                : `All Telangana Districts (${directory?.hospitals?.length ?? 0})`}
+            </option>
+            {TG_ALL_DISTRICTS.map((d) => {
+              const cnt = districtCounts[d.toLowerCase()];
+              return (
+                <option key={d} value={d}>
+                  {cnt !== undefined ? `${d} (${cnt})` : d}
+                </option>
+              );
+            })}
           </select>
         </label>
 
@@ -307,7 +368,7 @@ export default function NehsHospitalFinder() {
         </span>
         {[
           { pin: '500081', label: '500081 (Hyderabad)' },
-          { pin: '506001', label: '506001 (Warangal)' },
+          { pin: '506001', label: '506001 (Hanumakonda)' },
           { pin: '505001', label: '505001 (Karimnagar)' },
           { pin: '507001', label: '507001 (Khammam)' },
           { pin: '509001', label: '509001 (Mahabubnagar)' },
@@ -315,11 +376,12 @@ export default function NehsHospitalFinder() {
           <button
             key={sample.pin}
             type="button"
-            onClick={() => {
-              setPinInput(sample.pin);
-              setVisibleCount(PAGE_SIZE);
-            }}
-            className="rounded-lg bg-white/70 hover:bg-white border border-slate-200/90 px-2.5 py-1 font-semibold text-slate-700 cursor-pointer"
+            onClick={() => handlePinChange(sample.pin)}
+            className={`rounded-lg border px-2.5 py-1 font-semibold cursor-pointer transition ${
+              pinInput === sample.pin
+                ? 'bg-emerald-700 border-emerald-700 text-white'
+                : 'bg-white/70 hover:bg-white border-slate-200/90 text-slate-700'
+            }`}
           >
             {sample.label}
           </button>
@@ -344,16 +406,58 @@ export default function NehsHospitalFinder() {
 
       {pinLookup.status === 'matched' && pinLookup.info && (
         <div className="neu-inset-sm rounded-2xl p-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
               {lang === 'te'
                 ? `పిన్ ప్రిఫిక్స్ ${pinLookup.info.prefix}xxx • ${pinLookup.info.regionTe}`
                 : `PIN Prefix ${pinLookup.info.prefix}xxx • ${pinLookup.info.regionEn}`}
             </p>
-            <p className="font-bold text-slate-900">
-              {lang === 'te' ? 'సరిపోయే జిల్లాలు:' : 'Matching District(s):'}{' '}
-              <span className="text-emerald-800">{pinLookup.info.districts.join(', ')}</span>
+            <p className="text-[11px] font-semibold text-slate-700">
+              {lang === 'te'
+                ? 'ఆటోమేటిక్‌గా జిల్లా ఎంపికైంది — పక్క జిల్లాకు మారడానికి క్లిక్ చేయండి:'
+                : 'Auto-assigned district — tap any sibling district in this PIN zone:'}
             </p>
+            <div className="flex flex-wrap gap-1.5">
+              {pinLookup.info.districts.map((dist) => {
+                const cnt = districtCounts[dist.toLowerCase()] ?? 0;
+                const active = districtFilter === dist;
+                return (
+                  <button
+                    key={dist}
+                    type="button"
+                    onClick={() => {
+                      setDistrictFilter(dist);
+                      setVisibleCount(PAGE_SIZE);
+                    }}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer transition border ${
+                      active
+                        ? 'bg-emerald-700 text-white border-emerald-700'
+                        : 'bg-white text-slate-800 border-slate-300 hover:bg-emerald-50'
+                    }`}
+                  >
+                    {hasDirectoryData ? `${dist} (${cnt})` : dist}
+                  </button>
+                );
+              })}
+              {pinLookup.info.districts.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDistrictFilter('ALL');
+                    setVisibleCount(PAGE_SIZE);
+                  }}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer transition border ${
+                    districtFilter === 'ALL'
+                      ? 'bg-slate-900 text-white border-slate-900'
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  }`}
+                >
+                  {lang === 'te'
+                    ? `అన్నీ (${pinLookup.info.prefix}xxx)`
+                    : `All in ${pinLookup.info.prefix}xxx`}
+                </button>
+              )}
+            </div>
             <p className="text-[11px] text-slate-500">
               {lang === 'te'
                 ? 'సరిహద్దు మండలాలలో పక్క జిల్లాల పిన్ కోడ్ ఓవర్‌ల్యాప్ ఉండవచ్చు.'
@@ -400,13 +504,17 @@ export default function NehsHospitalFinder() {
                 ? (lang === 'te'
                   ? `మొత్తం ${totalMatches} ఆసుపత్రులు దొరికాయి (ఖచ్చితమైన పిన్: ${filteredResults.exactPin.length})`
                   : `Found ${totalMatches} institutional hospital(s) (${filteredResults.exactPin.length} exact PIN match${filteredResults.exactPin.length === 1 ? '' : 'es'})`)
-                : pinLookup.status === 'matched' && pinLookup.info
+                : districtFilter !== 'ALL'
                   ? (lang === 'te'
-                    ? `పిన్ ${pinLookup.info.prefix}xxx జిల్లాల వారీగా ${totalMatches} ఆసుపత్రులు (అధికారిక జాబితా జిల్లా ఆధారంగా ఉంటుంది)`
-                    : `Showing ${totalMatches} hospital(s) across matching district(s) for PIN ${pinLookup.info.prefix}xxx (official NEHS list is indexed by District, not PIN)`)
-                  : (lang === 'te'
-                    ? `మొత్తం ${totalMatches} ఎంప్యానెల్ ఆసుపత్రులు (వ్యక్తిగత వివరాలు లేవు)`
-                    : `Showing ${totalMatches} empanelled institutional hospital(s) (zero personal staff data)`)}
+                    ? `${districtFilter} జిల్లాలో ${totalMatches} ఆసుపత్రులు${pinLookup.pin ? ` (పిన్ ${pinLookup.pin} నుండి ఆటో-సెలెక్ట్)` : ''}`
+                    : `Showing ${totalMatches} hospital(s) in ${districtFilter}${pinLookup.pin ? ` (auto-assigned from PIN ${pinLookup.pin})` : ''}`)
+                  : pinLookup.status === 'matched' && pinLookup.info
+                    ? (lang === 'te'
+                      ? `పిన్ ${pinLookup.info.prefix}xxx జిల్లాలన్నింటిలో ${totalMatches} ఆసుపత్రులు`
+                      : `Showing ${totalMatches} hospital(s) across all ${pinLookup.info.prefix}xxx districts`)
+                    : (lang === 'te'
+                      ? `మొత్తం ${totalMatches} ఎంప్యానెల్ ఆసుపత్రులు (వ్యక్తిగత వివరాలు లేవు)`
+                      : `Showing ${totalMatches} empanelled institutional hospital(s) (zero personal staff data)`)}
             </span>
           </div>
 
