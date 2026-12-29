@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { X, PlaySquare, ExternalLink, Copy, Check } from 'lucide-react';
-import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 
 export interface VimeoModalVideo {
@@ -54,6 +53,9 @@ export default function VimeoPlayerModal({ video, onClose }: VimeoPlayerModalPro
       role="dialog"
       aria-modal="true"
       aria-label={video.title}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div className="flex flex-col w-full max-w-4xl rounded-3xl border border-slate-700 bg-slate-900 text-white shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-slate-800">

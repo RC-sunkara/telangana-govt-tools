@@ -46,7 +46,7 @@ export default function UnifiedPracticeHub() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [timerOn, setTimerOn] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(15 * 60);
+  const [secondsLeft, setSecondsLeft] = useState(MOCK_TEST_SETS[0].durationMins * 60);
   const [readerPdf, setReaderPdf] = useState<OfficialGovtPdf | null>(null);
 
   // Shuffled Scenario Assignments
@@ -190,6 +190,7 @@ export default function UnifiedPracticeHub() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            aria-pressed={subMode === 'mock'}
             onClick={() => setSubMode('mock')}
             className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold cursor-pointer ${
               subMode === 'mock' ? 'neu-btn-slate text-white' : 'neu-btn text-slate-800'
@@ -204,6 +205,7 @@ export default function UnifiedPracticeHub() {
           </button>
           <button
             type="button"
+            aria-pressed={subMode === 'assignments'}
             onClick={() => setSubMode('assignments')}
             className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold cursor-pointer ${
               subMode === 'assignments' ? 'neu-btn-slate text-white' : 'neu-btn text-slate-800'
@@ -230,6 +232,7 @@ export default function UnifiedPracticeHub() {
                 <button
                   key={s.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => switchSet(s.id)}
                   className={`text-left rounded-2xl px-4 py-3 min-h-[44px] cursor-pointer transition ${
                     active ? 'neu-btn-emerald' : 'neu-btn text-slate-800'
@@ -258,7 +261,14 @@ export default function UnifiedPracticeHub() {
                 : `Answered: ${answeredCount} / ${displayedQs.length}`}
             </span>
 
-            <div className="flex-1 min-w-[120px] max-w-xs h-2.5 rounded-full neu-inset overflow-hidden">
+            <div
+              role="progressbar"
+              aria-label={lang === 'te' ? 'సమాధానమిచ్చిన ప్రశ్నలు' : 'Questions answered'}
+              aria-valuemin={0}
+              aria-valuemax={displayedQs.length}
+              aria-valuenow={answeredCount}
+              className="flex-1 min-w-[120px] max-w-xs h-2.5 rounded-full neu-inset overflow-hidden"
+            >
               <div
                 className="h-full rounded-full bg-emerald-600 transition-all duration-300"
                 style={{
@@ -271,6 +281,12 @@ export default function UnifiedPracticeHub() {
               <button
                 type="button"
                 disabled={submitted}
+                aria-pressed={timerOn}
+                aria-label={
+                  timerOn
+                    ? (lang === 'te' ? `టైమర్ ఆపు (${mins}:${secs})` : `Pause timer (${mins}:${secs})`)
+                    : (lang === 'te' ? `టైమర్ ప్రారంభించు (${mins}:${secs})` : `Start timer (${mins}:${secs})`)
+                }
                 onClick={() => setTimerOn((v) => !v)}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 min-h-[38px] text-xs font-bold cursor-pointer disabled:opacity-50 ${
                   timerOn ? 'neu-btn-slate text-amber-300' : 'neu-btn text-slate-800'
@@ -343,15 +359,22 @@ export default function UnifiedPracticeHub() {
                           key={`${q.id}-${origIdx}`}
                           type="button"
                           disabled={submitted}
+                          aria-pressed={isSelected}
                           onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: origIdx }))}
                           className={`flex items-center justify-between gap-2 text-left text-xs sm:text-sm px-4 py-3 min-h-[44px] rounded-xl cursor-pointer disabled:cursor-default ${cls}`}
                         >
                           <span>{opt}</span>
                           {submitted && isCorrect && (
-                            <CheckCircle2 className="h-4 w-4 text-white shrink-0" aria-hidden="true" />
+                            <>
+                              <span className="sr-only"> (Correct)</span>
+                              <CheckCircle2 className="h-4 w-4 text-white shrink-0" aria-hidden="true" />
+                            </>
                           )}
                           {submitted && isSelected && !isCorrect && (
-                            <XCircle className="h-4 w-4 text-rose-600 shrink-0" aria-hidden="true" />
+                            <>
+                              <span className="sr-only"> (Incorrect)</span>
+                              <XCircle className="h-4 w-4 text-rose-600 shrink-0" aria-hidden="true" />
+                            </>
                           )}
                         </button>
                       );
@@ -458,12 +481,15 @@ export default function UnifiedPracticeHub() {
                         <button
                           key={opt}
                           type="button"
+                          aria-pressed={isPicked}
                           onClick={() =>
                             setAssignAnswers((prev) => ({ ...prev, [mod.id]: optIdx }))
                           }
                           className={`text-left text-xs sm:text-sm px-4 py-3 min-h-[44px] rounded-xl cursor-pointer ${cls}`}
                         >
                           {opt}
+                          {picked !== undefined && isRight && <span className="sr-only"> (Correct)</span>}
+                          {picked !== undefined && isPicked && !isRight && <span className="sr-only"> (Incorrect)</span>}
                         </button>
                       );
                     })}

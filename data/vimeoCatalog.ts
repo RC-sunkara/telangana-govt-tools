@@ -84,7 +84,7 @@ const RAW_VIMEO_VIDEOS: Omit<VimeoTutorialVideo, 'durationLabel'>[] = [
 
   // Works / DWA / WAMIS
   { id: '779176057', title: 'How to Submit Work Bill (DWA)', durationSec: 409, category: 'works-wamis', tutorialSlug: 'ifmis-works-bill-submission', pdfIds: ['tds-gst', 'mcr-pr-eng'], bookIds: ['tg-financial-code'] },
-  { id: '1236455249', title: 'WAAMIS E-MBook Mobile App Tutorial', durationSec: 161, category: 'works-wamis', tutorialSlug: 'ifmis-works-bill-submission', pdfIds: ['mcr-pr-eng'] },
+  { id: '1236455249', title: 'WAMIS E-MBook Mobile App Tutorial', durationSec: 161, category: 'works-wamis', tutorialSlug: 'ifmis-works-bill-submission', pdfIds: ['mcr-pr-eng'] },
   { id: '1235787718', title: 'WAMIS E-MB Abstract Tutorial', durationSec: 105, category: 'works-wamis', pdfIds: ['mcr-pr-eng'] },
   { id: '1235785106', title: 'WAMIS Work ID Creation', durationSec: 73, category: 'works-wamis', pdfIds: ['mcr-pr-eng'] },
   { id: '1224369408', title: 'WAMIS Agreement Creation Tutorial', durationSec: 170, category: 'works-wamis', pdfIds: ['mcr-pr-eng'] },

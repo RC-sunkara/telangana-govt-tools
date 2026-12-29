@@ -19,7 +19,7 @@ const QUICK_JUMP_ITEMS: QuickJumpItem[] = [
   { id: 'tax', tab: 'tax-office', en: 'Income Tax & Sections (80C / 80D)', te: 'ఆదాయపు పన్ను & సెక్షన్లు', keywords: 'income tax tds 80c 80d 80ccd 10e hra new regime old regime form 16' },
   { id: 'leave', tab: 'govt-letters', en: 'Leave Formats (CL, EL, Medical, CCL)', te: 'సెలవు దరఖాస్తులు (16 ఫార్మాట్లు)', keywords: 'leave cl el oh medical hpl maternity paternity ccl scl eol joining report noc sr' },
   { id: 'nehs-refund', tab: 'govt-letters', en: 'NEHS Double-Cut Refund Letter', te: 'NEHS డబుల్-కట్ రిఫండ్ లేఖ', keywords: 'nehs ehs refund double deduction go 79 spouse dual pension ddo sto update mobile' },
-  { id: 'ifmis', tab: 'ifmis-tutorials', en: 'IFMIS Videos (61) & Slide Guides (16)', te: 'IFMIS వీడియోలు & గైడ్‌లు', keywords: 'ifmis video bill form 47 hoa esign treasury checklist ddo contingent works' },
+  { id: 'ifmis', tab: 'ifmis-tutorials', en: 'IFMIS Videos (62) & Slide Guides (16)', te: 'IFMIS వీడియోలు & గైడ్‌లు', keywords: 'ifmis video bill form 47 hoa esign treasury checklist ddo contingent works' },
   { id: 'typing', tab: 'typing', en: 'Typing Master (EN / తెలుగు)', te: 'టైపింగ్ మాస్టర్', keywords: 'typing speed wpm practice accuracy telugu english keyboard' },
   { id: 'manuals', tab: 'syllabus', en: 'Office Manuals (40) & Dept Tests (17)', te: 'ఆఫీస్ మాన్యువల్స్ & డిపార్ట్‌మెంటల్ టెస్ట్', keywords: 'manual pdf tgpsc departmental test code pc 008 141 financial code treasury code dom mcrhrd' },
   { id: 'tests', tab: 'tests', en: 'Mock Tests & Assignments', te: 'మాక్ టెస్ట్ & అసైన్‌మెంట్', keywords: 'mock test quiz assignment practice exam questions' },
@@ -56,7 +56,7 @@ export default function QuickJumpSearch({
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={lang === 'te' ? 'త్వరిత శోధన (DA, NEHS...)' : 'Quick jump (DA, 500081...)'}
+          placeholder={lang === 'te' ? 'త్వరిత శోధన...' : 'Quick jump...'}
           aria-label="Quick jump to tool or guide"
           className="neu-inset w-full rounded-xl pl-8 pr-7 py-2 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/30"
         />

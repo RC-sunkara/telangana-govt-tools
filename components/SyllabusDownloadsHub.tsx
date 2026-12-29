@@ -1,21 +1,6 @@
 'use client';
 
 import { useState, useMemo, useSyncExternalStore } from 'react';
-
-const SAVED_MANUALS_KEY = 'tg_saved_manuals_v1';
-const manualBookmarkListeners = new Set<() => void>();
-function subscribeManualBookmarks(cb: () => void) {
-  manualBookmarkListeners.add(cb);
-  const onStorage = (e: StorageEvent) => { if (e.key === SAVED_MANUALS_KEY) cb(); };
-  window.addEventListener('storage', onStorage);
-  return () => {
-    manualBookmarkListeners.delete(cb);
-    window.removeEventListener('storage', onStorage);
-  };
-}
-function getManualBookmarksSnapshot() {
-  try { return window.localStorage.getItem(SAVED_MANUALS_KEY) || '[]'; } catch { return '[]'; }
-}
 import {
   Eye,
   Search,
@@ -46,6 +31,21 @@ import {
 } from '@/data/tgKnowledgeBaseData';
 import { useLanguage } from '@/context/LanguageContext';
 
+const SAVED_MANUALS_KEY = 'tg_saved_manuals_v1';
+const manualBookmarkListeners = new Set<() => void>();
+function subscribeManualBookmarks(cb: () => void) {
+  manualBookmarkListeners.add(cb);
+  const onStorage = (e: StorageEvent) => { if (e.key === SAVED_MANUALS_KEY) cb(); };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    manualBookmarkListeners.delete(cb);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+function getManualBookmarksSnapshot() {
+  try { return window.localStorage.getItem(SAVED_MANUALS_KEY) || '[]'; } catch { return '[]'; }
+}
+
 type DlView = 'manuals' | 'dept-tests' | 'guides';
 type BookModeFilter = 'all' | 'with-books' | 'without-books';
 
@@ -58,10 +58,10 @@ function getSourceShort(sourceOrg: string): { label: string; isTreasury: boolean
 }
 
 /**
- * Departmental Tests & Office Manuals Hub (Read-Only Mode).
- *  - Office Manuals (40 official DTA & MCRHRD PDFs — Read online ONLY, no downloads, zero video links)
- *  - TGPSC Departmental Tests (17 exam sheets with With/Without Books filter — Read online ONLY)
- *  - Quick-Study Guides (16 rule summaries with expandable chapters & exam tips — Read online ONLY)
+ * Departmental Tests & Office Manuals Hub.
+ *  - Office Manuals (40 DTA & MCRHRD summaries linking directly to official .gov.in PDFs)
+ *  - TGPSC Departmental Tests (17 exam sheets with With/Without Books filter)
+ *  - Quick-Study Guides (16 rule summaries with expandable chapters & exam tips)
  */
 export default function SyllabusDownloadsHub() {
   const { lang } = useLanguage();

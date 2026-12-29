@@ -85,6 +85,7 @@ export default function AnonymousQuizPanel() {
                       key={optIdx}
                       type="button"
                       disabled={isAnswered}
+                      aria-pressed={chosen}
                       onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: optIdx }))}
                       className={`w-full flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors min-h-[44px] cursor-pointer disabled:cursor-default ${
                         showCorrect
@@ -96,10 +97,16 @@ export default function AnonymousQuizPanel() {
                     >
                       <span>{lang === 'te' ? opt.te : opt.en}</span>
                       {showCorrect && (
-                        <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" aria-hidden="true" />
+                        <>
+                          <span className="sr-only"> (Correct)</span>
+                          <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" aria-hidden="true" />
+                        </>
                       )}
                       {showWrong && (
-                        <XCircle className="h-5 w-5 text-rose-600 shrink-0" aria-hidden="true" />
+                        <>
+                          <span className="sr-only"> (Incorrect)</span>
+                          <XCircle className="h-5 w-5 text-rose-600 shrink-0" aria-hidden="true" />
+                        </>
                       )}
                     </button>
                   );

@@ -69,11 +69,12 @@ export default function OfficeUtilitiesHub() {
   const refYear = useSyncExternalStore(emptySubscribe, getCurrentYear, () => 2026);
   const refMonth = useSyncExternalStore(emptySubscribe, getCurrentMonth, () => 12);
 
+  const nextIncrementYear = refMonth > 7 ? refYear + 1 : refYear;
   const alerts = generateServiceAlerts({
     elBalanceDays: elBalance,
     joiningDateIso: joiningDate,
     dobIso: dob,
-    nextIncrementMonth: 'July 2026',
+    nextIncrementMonth: `July ${nextIncrementYear}`,
     probationDeclared: true,
     referenceYear: refYear,
     referenceMonth: refMonth,
@@ -97,6 +98,7 @@ export default function OfficeUtilitiesHub() {
             <button
               key={tab.id}
               type="button"
+              aria-pressed={active}
               onClick={() => setSubTab(tab.id)}
               className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
                 active
@@ -148,6 +150,7 @@ export default function OfficeUtilitiesHub() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <input
                 type="text"
+                aria-label={lang === 'te' ? 'కార్యాలయం పేరు' : 'Office Name'}
                 value={officeName}
                 onChange={(e) => setOfficeName(e.target.value)}
                 placeholder={lang === 'te' ? 'కార్యాలయం పేరు (ఐచ్ఛికం)' : 'Office Name (optional, local only)'}
@@ -155,6 +158,7 @@ export default function OfficeUtilitiesHub() {
               />
               <input
                 type="text"
+                aria-label={lang === 'te' ? 'DDO కోడ్' : 'DDO Code'}
                 value={ddoCode}
                 onChange={(e) => setDdoCode(e.target.value)}
                 placeholder={lang === 'te' ? 'DDO కోడ్ (ఐచ్ఛికం)' : 'DDO Code (optional, local only)'}
@@ -305,7 +309,7 @@ export default function OfficeUtilitiesHub() {
             </label>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-2.5" role="status" aria-live="polite">
             {alerts.map((a) => (
               <div
                 key={a.id}
@@ -405,9 +409,9 @@ export default function OfficeUtilitiesHub() {
               </div>
               <div className="divide-y divide-slate-100 text-xs sm:text-sm">
                 {TG_HOLIDAY_AND_IFMIS_CALENDAR.map((h) => (
-                  <div key={`${h.date}-${h.nameEN}`} className="py-2 flex items-center justify-between gap-3">
+                  <div key={`${h.date}-${h.nameEN}`} className="py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                     <span className="font-mono font-bold text-slate-700 w-24 shrink-0">{h.date}</span>
-                    <span className="flex-1 text-slate-900">
+                    <span className="flex-1 min-w-0 break-words text-slate-900">
                       {lang === 'te' ? h.nameTE || h.nameEN : h.nameEN}
                     </span>
                     <span className="text-[11px] font-bold rounded-full bg-slate-100 px-2 py-0.5 text-slate-600 shrink-0">

@@ -16,36 +16,44 @@ export interface TaxExcelInput {
   professionTaxAnnual: number;
 }
 
+function safeExcelText(value: string): string {
+  const s = String(value ?? '');
+  return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+}
+
 export function exportTaxCalculatorExcel(input: TaxExcelInput): void {
   const wb = XLSX.utils.book_new();
-  const hraExempt = Math.max(0, Math.round(input.hraExemptionAnnual ?? 0));
+  const hraExempt = Math.max(0, Math.min(Math.round(input.hraExemptionAnnual ?? 0), input.hraMonthly * 12));
+  const safeName = safeExcelText(input.employeeName || 'TG Employee');
+  const safeIdCell = safeExcelText(input.employeeId || 'ANONYMOUS');
 
-  // Sheet 1: Salary & Allowances Breakdown (formula-linked)
+  // Sheet 1: Salary & Allowances Breakdown (formula-linked; includes Employer 14% CPS per Form-16 Part B)
   const salaryRows = [
     ['TG Employee Services Hub — Income Tax Workbook', '', `FY ${input.financialYear}`],
-    ['Name (Optional)', input.employeeName || 'TG Employee', 'Ref / ID', input.employeeId || 'ANONYMOUS'],
+    ['Name (Optional)', safeName, 'Ref / ID', safeIdCell],
     [],
     ['Component', 'Monthly (Rs.)', 'Annual (Rs.)'],
     ['Basic Pay', input.basicPayMonthly, { f: 'B5*12' }],
-    ['Dearness Allowance (DA %)', input.daPercent, { f: 'ROUND((B5*B6/100)*12,0)' }],
+    ['Dearness Allowance (DA %)', input.daPercent, { f: 'ROUND(B5*B6/100,0)*12' }],
     ['House Rent Allowance (HRA)', input.hraMonthly, { f: 'B7*12' }],
     ['Other Allowances (CCA / IR / etc.)', input.otherAllowancesMonthly, { f: 'B8*12' }],
-    ['Gross Annual Salary', '', { f: 'SUM(C5:C8)' }],
+    ['Employer 14% CPS Share (Form-16)', Math.round(input.cpsGovtAnnual / 12), input.cpsGovtAnnual],
+    ['Gross Annual Salary (incl. 14% CPS)', '', { f: 'SUM(C5:C9)' }],
   ];
   const wsSalary = XLSX.utils.aoa_to_sheet(salaryRows);
-  wsSalary['!cols'] = [{ wch: 34 }, { wch: 18 }, { wch: 18 }];
+  wsSalary['!cols'] = [{ wch: 36 }, { wch: 18 }, { wch: 18 }];
   XLSX.utils.book_append_sheet(wb, wsSalary, 'Salary_Breakdown');
 
   // Sheet 2: Old vs New Regime Comparison (FY 2025-26 & FY 2026-27)
   const compareRows = [
     [`Regime Comparison (FY ${input.financialYear})`, 'Old Regime (Rs.)', 'New Regime (Rs.)'],
-    ['Gross Annual Salary', { f: 'Salary_Breakdown!C9' }, { f: 'Salary_Breakdown!C9' }],
+    ['Gross Annual Salary (incl. 14% CPS)', { f: 'Salary_Breakdown!C10' }, { f: 'Salary_Breakdown!C10' }],
     ['Standard Deduction u/s 16(ia)', 50000, 75000],
-    ['Profession Tax u/s 16(iii)', input.professionTaxAnnual, 0],
+    ['Profession Tax u/s 16(iii)', Math.max(0, input.professionTaxAnnual), 0],
     ['HRA Exemption u/s 10(13A)', hraExempt, 0],
-    ['Sec 80C (GPF/TSGLI/GIS/LIC/PPF)', Math.min(input.sec80C, 150000), 0],
-    ['Sec 80D (EHS / Health Insurance)', input.sec80D, 0],
-    ['Sec 80CCD(1B) NPS/CPS (Self)', Math.min(input.cpsEmployeeAnnual, 50000), 0],
+    ['Sec 80C (GPF/TSGLI/GIS/LIC/PPF)', Math.min(Math.max(0, input.sec80C), 150000), 0],
+    ['Sec 80D (EHS / Health Insurance)', Math.max(0, input.sec80D), 0],
+    ['Sec 80CCD(1B) NPS/CPS (Self)', Math.min(Math.max(0, input.cpsEmployeeAnnual), 50000), 0],
     ['Sec 80CCD(2) Employer 14% CPS', input.cpsGovtAnnual, input.cpsGovtAnnual],
     ['Total Deductions', { f: 'SUM(B3:B9)' }, { f: 'SUM(C3:C9)' }],
     ['Net Taxable Income', { f: 'MAX(0,B2-B10)' }, { f: 'MAX(0,C2-C10)' }],

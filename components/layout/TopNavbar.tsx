@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Building2, Globe } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -39,7 +39,6 @@ function getScaleServerSnapshot(): FontScaleKey {
  */
 export default function TopNavbar() {
   const { lang, toggleLang } = useLanguage();
-  const router = useRouter();
   const fontScale = useSyncExternalStore(subscribeScale, getScaleSnapshot, getScaleServerSnapshot);
 
   useEffect(() => {
@@ -56,10 +55,9 @@ export default function TopNavbar() {
   return (
     <header className="no-print sticky top-0 z-40 w-full bg-[#edf1f6]/95 backdrop-blur border-b border-white/80 shadow-[0_2px_10px_rgba(163,177,198,0.22)]">
       <div className="mx-auto max-w-[1440px] px-3 sm:px-6 h-[60px] flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={() => router.push('/')}
-          className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 min-w-0 text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
         >
           <span className="neu-btn-slate flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-emerald-400">
             <Building2 className="h-4 w-4" aria-hidden="true" />
@@ -67,7 +65,7 @@ export default function TopNavbar() {
           <span className="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 truncate">
             {lang === 'te' ? 'TG ఉద్యోగుల సేవల హబ్' : 'TG Employee Services Hub'}
           </span>
-        </button>
+        </Link>
 
         <div className="flex items-center gap-2 shrink-0">
           {/* Pensioner-friendly Font Scale Toggle */}

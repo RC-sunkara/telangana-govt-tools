@@ -62,6 +62,9 @@ export default function PdfReaderModal({ pdf, onClose }: PdfReaderModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label={lang === 'te' ? pdf.titleTe : pdf.titleEn}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div className="flex flex-col w-full max-w-2xl max-h-[90vh] rounded-3xl border border-slate-700 bg-white shadow-2xl overflow-hidden">
         {/* Header */}

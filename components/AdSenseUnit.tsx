@@ -9,11 +9,10 @@ declare global {
 }
 
 /**
- * Env-gated Google AdSense unit.
- * - When NEXT_PUBLIC_ADSENSE_CLIENT_ID is NOT set (current non-commercial Vercel Hobby mode),
- *   renders a quiet, slim placeholder strip with ZERO ad scripts loaded.
- * - When NEXT_PUBLIC_ADSENSE_CLIENT_ID ("ca-pub-...") AND a matching numeric slot ID
- *   are configured on a commercial-permitted host, renders a real responsive AdSense unit.
+ * Env-gated Google AdSense slot unit.
+ * - Uses NEXT_PUBLIC_ADSENSE_CLIENT_ID (or the public fallback client ID in layout.tsx).
+ * - Renders nothing (when hideWhenInactive=true) unless a matching numeric slot env var is set.
+ * - When a numeric slot ID is configured, renders a responsive AdSense <ins> unit.
  */
 interface AdSenseUnitProps {
   slotId: string;

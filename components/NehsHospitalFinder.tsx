@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import {
   MapPin,
   Search,
@@ -61,12 +61,20 @@ export default function NehsHospitalFinder() {
   const [loading, setLoading] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
   const [autoDistrictPrefix, setAutoDistrictPrefix] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const copyHelpline = async (num: string) => {
     try {
       await navigator.clipboard.writeText(num);
       setCopiedPhone(num);
-      setTimeout(() => setCopiedPhone(null), 1800);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedPhone(null), 1800);
     } catch {}
   };
 
@@ -127,7 +135,8 @@ export default function NehsHospitalFinder() {
     if (nextLookup.status === 'matched' && nextLookup.info) {
       const validDistricts = nextLookup.info.districts;
       const alreadyInZone =
-        districtFilter !== 'ALL' && validDistricts.includes(districtFilter);
+        districtFilter !== 'ALL' &&
+        validDistricts.some((d) => d.toLowerCase() === districtFilter.toLowerCase());
       if (!alreadyInZone || autoDistrictPrefix !== nextLookup.info.prefix) {
         setDistrictFilter(validDistricts[0]);
       }
@@ -186,6 +195,23 @@ export default function NehsHospitalFinder() {
     () => (directory?.hospitals ?? []).filter((h) => h.nabh).length,
     [directory]
   );
+
+  const totalGovtStatewide = useMemo(
+    () => (directory?.hospitals ?? []).filter((h) => h.type === 'Govt').length,
+    [directory]
+  );
+
+  const nabhDistrictSummary = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const h of directory?.hospitals ?? []) {
+      if (h.nabh) counts[h.district] = (counts[h.district] ?? 0) + 1;
+    }
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    return {
+      districtCount: entries.length,
+      text: entries.map(([d, c]) => `${d} (${c})`).join(', '),
+    };
+  }, [directory]);
 
   const hasActiveFilters =
     pinInput.length > 0 ||
@@ -271,7 +297,7 @@ export default function NehsHospitalFinder() {
               value={pinInput}
               onChange={(e) => handlePinChange(e.target.value)}
               placeholder="e.g., 500081"
-              className="neu-inset w-full rounded-xl pl-3 pr-9 py-2.5 min-h-[42px] text-sm font-extrabold tracking-wider"
+              className="neu-inset w-full rounded-xl pl-3 pr-9 py-2.5 min-h-[42px] text-sm font-extrabold tracking-wider focus:outline-none focus:ring-2 focus:ring-emerald-600/30"
               aria-label="Enter 6-digit Telangana PIN code"
             />
             {pinInput ? (
@@ -334,7 +360,7 @@ export default function NehsHospitalFinder() {
             }}
             placeholder={lang === 'te' ? 'ఉదా: Apollo, Care, Eye, Dental...' : 'e.g., Apollo, Care, Eye, Dental...'}
             disabled={!hasDirectoryData}
-            className={`neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm ${
+            className={`neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/30 ${
               !hasDirectoryData ? 'opacity-60 cursor-not-allowed' : ''
             }`}
           />
@@ -344,7 +370,7 @@ export default function NehsHospitalFinder() {
           <span className="font-bold text-slate-700 block">
             {lang === 'te' ? 'రకం & NABH (లైవ్ సంఖ్య)' : 'Type & NABH (Live Count)'}
           </span>
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+          <div className="flex flex-wrap items-center gap-1 pt-0.5">
             {([
               { id: 'ALL' as const, label: lang === 'te' ? 'అన్నీ' : 'All', count: filterPillCounts.all },
               { id: 'Private' as const, label: 'Private', count: filterPillCounts.priv },
@@ -359,7 +385,7 @@ export default function NehsHospitalFinder() {
                   setVisibleCount(PAGE_SIZE);
                 }}
                 disabled={!hasDirectoryData}
-                className={`rounded-lg px-2.5 py-2 min-h-[38px] text-[11px] font-bold transition ${
+                className={`rounded-lg px-2 py-2 min-h-[38px] text-[11px] font-bold transition ${
                   !hasDirectoryData
                     ? 'bg-slate-200/70 text-slate-400 cursor-not-allowed'
                     : typeFilter === opt.id
@@ -678,27 +704,46 @@ export default function NehsHospitalFinder() {
                 <>
                   <p className="font-extrabold">
                     {lang === 'te'
-                      ? 'ప్రభుత్వ ఆసుపత్రుల జాబితా అధికారిక NEHS టేబుల్‌లోనే ప్రస్తుతం 0గా ఉంది'
-                      : 'The official NEHS public table currently returns 0 Government hospital rows'}
+                      ? `ప్రస్తుత ఫిల్టర్లకు 0 ప్రభుత్వ ఆసుపత్రులు సరిపోలాయి (డైరెక్టరీలో మొత్తం ${totalGovtStatewide} ఉన్నాయి)`
+                      : `0 Government hospital(s) match your current filters (${totalGovtStatewide} total across 33 districts)`}
                   </p>
                   <p className="text-xs leading-relaxed">
                     {lang === 'te'
-                      ? 'nehs.telangana.gov.in/hospitals/empanelled-list లో ప్రస్తుతం 788 ప్రైవేట్ ఆసుపత్రులు మాత్రమే ఉన్నాయి (Govt ఫిల్టర్ అక్కడ కూడా "No Hospitals Found" చూపిస్తుంది). NIMS, Gandhi, Osmania, Niloufer, MGM వరంగల్, జిల్లా & ఏరియా ఆసుపత్రులు వేరుగా కవర్ అవుతాయి.'
-                      : 'Even on nehs.telangana.gov.in/hospitals/empanelled-list, selecting "Govt" currently returns "No Hospitals Found" (788 unique Private entries only). Major Telangana Government hospitals — NIMS, Gandhi, Osmania, Niloufer, MGM Warangal, District & Area Hospitals — are covered separately.'}
+                      ? `ఈ జాబితాలో NIMS, Gandhi, Osmania, MGM, జిల్లా & ఏరియా ఆసుపత్రులతో కలిపి ${totalGovtStatewide} తెలంగాణ ప్రభుత్వ ఆసుపత్రులు ఉన్నాయి (ప్రస్తుత శోధన పదం లేదా NABH ఫిల్టర్ వల్ల 0 ఫలితాలు వచ్చాయి).`
+                      : `This directory includes ${totalGovtStatewide} Telangana Government hospital reference entries (NIMS, Gandhi, Osmania, MGM, District & Area Hospitals). Your current search term, district, or NABH filter excluded them — clear the filters to view all Govt entries.`}
                   </p>
                   <div className="flex flex-wrap gap-2 pt-0.5">
                     <button
                       type="button"
                       onClick={() => {
-                        setTypeFilter('Private');
+                        setDistrictFilter('ALL');
+                        setPinInput('');
+                        setAutoDistrictPrefix(null);
+                        setNabhOnly(false);
+                        setQuery('');
+                        setTypeFilter('Govt');
                         setVisibleCount(PAGE_SIZE);
                       }}
                       className="neu-btn-emerald rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer"
                     >
                       {lang === 'te'
-                        ? `ప్రైవేట్ ఆసుపత్రులు చూపించు (${filterPillCounts.priv})`
-                        : `Show Private Hospitals (${filterPillCounts.priv})`}
+                        ? `అన్ని ${totalGovtStatewide} ప్రభుత్వ ఆసుపత్రులు చూపించు`
+                        : `Show All ${totalGovtStatewide} Govt Hospitals`}
                     </button>
+                    {filterPillCounts.priv > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTypeFilter('Private');
+                          setVisibleCount(PAGE_SIZE);
+                        }}
+                        className="neu-btn rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 cursor-pointer"
+                      >
+                        {lang === 'te'
+                          ? `ప్రైవేట్ ఆసుపత్రులు చూపించు (${filterPillCounts.priv})`
+                          : `Show Private Hospitals (${filterPillCounts.priv})`}
+                      </button>
+                    )}
                     <a
                       href="https://nehs.telangana.gov.in/hospitals/empanelled-list"
                       target="_blank"
@@ -718,8 +763,8 @@ export default function NehsHospitalFinder() {
                   </p>
                   <p className="text-xs leading-relaxed">
                     {lang === 'te'
-                      ? 'ప్రస్తుత అధికారిక జాబితాలో NABH ఆసుపత్రులు 6 జిల్లాల్లో మాత్రమే ఉన్నాయి: Hyderabad (21), Ranga Reddy (12), Medchal-Malkajgiri (2), Hanumakonda (1), Khammam (1), Siddipet (1).'
-                      : 'In the current official list, NABH hospitals appear in 6 districts: Hyderabad (21), Ranga Reddy (12), Medchal-Malkajgiri (2), Hanumakonda (1), Khammam (1), and Siddipet (1).'}
+                      ? `ప్రస్తుత జాబితాలో NABH ఆసుపత్రులు ${nabhDistrictSummary.districtCount} జిల్లాల్లో మాత్రమే ఉన్నాయి: ${nabhDistrictSummary.text}.`
+                      : `In the current list, NABH hospitals appear in ${nabhDistrictSummary.districtCount} districts: ${nabhDistrictSummary.text}.`}
                   </p>
                   <div className="flex flex-wrap gap-2 pt-0.5">
                     <button
@@ -769,16 +814,18 @@ export default function NehsHospitalFinder() {
             </div>
           )}
 
-          {totalMatches > visibleCount && (
+          {(totalMatches > visibleCount || (visibleCount > PAGE_SIZE && totalMatches > PAGE_SIZE)) && (
             <div className="flex justify-center gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                className="neu-btn inline-flex items-center gap-1 rounded-xl px-4 py-2 text-xs font-extrabold text-slate-800 cursor-pointer"
-              >
-                <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                <span>{lang === 'te' ? 'మరిన్ని చూపించు' : `Show More (${totalMatches - visibleCount} left)`}</span>
-              </button>
+              {totalMatches > visibleCount && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                  className="neu-btn inline-flex items-center gap-1 rounded-xl px-4 py-2 text-xs font-extrabold text-slate-800 cursor-pointer"
+                >
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  <span>{lang === 'te' ? 'మరిన్ని చూపించు' : `Show More (${totalMatches - visibleCount} left)`}</span>
+                </button>
+              )}
               {visibleCount > PAGE_SIZE && (
                 <button
                   type="button"

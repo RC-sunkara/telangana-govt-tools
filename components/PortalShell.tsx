@@ -53,7 +53,7 @@ export type HubTabId =
  * Exact tab order:
  *  1. Salary Calculator (PRIMARY DEFAULT)
  *  2. Leave Applications
- *  3. IFMIS Tutorials (61 IFMIS Tutorial Videos + 16 slide guides + checklists)
+ *  3. IFMIS Tutorials (62 IFMIS Tutorial Videos + 16 slide guides + checklists)
  *  4. Typing Master
  *  5. Departmental Tests & Office Manuals (40 office manuals + 17 TGPSC departmental tests + 16 study guides)
  *  6. Tests & Assignments (merged auto-rotating 30-Q PDF Mocks + 5 Cases)
@@ -80,11 +80,36 @@ export default function PortalShell() {
     const syncFromHash = () => {
       const h = window.location.hash.replace(/^#/, '') as HubTabId;
       if (VALID_TABS.includes(h)) setActiveTab(h);
+      setDrawerOpen(false);
     };
     syncFromHash();
     window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
   }, []);
+
+  // Mobile drawer accessibility: Escape close, body scroll lock, release on >= lg resize
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setDrawerOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [drawerOpen]);
 
   useEffect(() => {
     const onScroll = () => setShowTopBtn(window.scrollY > 500);
@@ -107,9 +132,16 @@ export default function PortalShell() {
     setActiveTab(id);
     setDrawerOpen(false);
     if (typeof window !== 'undefined' && window.location.hash !== `#${id}`) {
-      window.history.pushState(null, '', `#${id}`);
+      window.history.pushState(window.history.state, '', `#${id}`);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const applyDrawerFontScale = (next: 'sm' | 'md' | 'lg') => {
+    try {
+      window.localStorage.setItem('tg_font_scale_v1', next);
+      window.dispatchEvent(new StorageEvent('storage', { key: 'tg_font_scale_v1', newValue: next }));
+    } catch {}
   };
 
   return (
@@ -134,7 +166,12 @@ export default function PortalShell() {
 
       {/* Mobile Slide-Over Index Drawer */}
       {drawerOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lang === 'te' ? 'పోర్టల్ ఇండెక్స్' : 'Portal Index'}
+        >
           <div
             className="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px]"
             onClick={() => setDrawerOpen(false)}
@@ -153,6 +190,27 @@ export default function PortalShell() {
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
+              </div>
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-200/60 px-2.5 py-1.5">
+                <span className="text-[11px] font-bold text-slate-600">
+                  {lang === 'te' ? 'అక్షర పరిమాణం' : 'Text size'}
+                </span>
+                <div role="group" aria-label={lang === 'te' ? 'అక్షర పరిమాణం' : 'Text size'} className="inline-flex items-center gap-1 text-[11px] font-extrabold">
+                  {([
+                    { id: 'sm', label: 'A-' },
+                    { id: 'md', label: 'A' },
+                    { id: 'lg', label: 'A+' },
+                  ] as const).map((btn) => (
+                    <button
+                      key={btn.id}
+                      type="button"
+                      onClick={() => applyDrawerFontScale(btn.id)}
+                      className="rounded-lg bg-white/80 hover:bg-slate-900 hover:text-white px-2.5 py-1 min-h-[32px] text-slate-800 cursor-pointer transition"
+                    >
+                      {btn.label}
+                    </button>
+                  ))}
+                </div>
               </div>
               <QuickJumpSearch onSelectTab={selectTab} />
               <nav className="space-y-2">
@@ -190,7 +248,7 @@ export default function PortalShell() {
         {/* Desktop Persistent Master Portal Index Sidebar */}
         <aside
           aria-label={lang === 'te' ? 'పోర్టల్ ఇండెక్స్ మెనూ' : 'Master Portal Index'}
-          className="no-print hidden lg:flex lg:col-span-3 xl:col-span-2 flex-col gap-2 sticky top-[80px]"
+          className="no-print hidden lg:flex lg:col-span-3 xl:col-span-2 flex-col gap-2 sticky top-[80px] max-h-[calc(100vh-96px)] overflow-y-auto no-scrollbar"
         >
           <div className="neu-raised rounded-3xl p-3 space-y-1.5">
             <p className="px-3 pt-1 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">

@@ -2,6 +2,11 @@
 
 import { useState, useMemo, useSyncExternalStore } from 'react';
 import { Presentation, PlaySquare, ClipboardCheck, Search, Bookmark, X } from 'lucide-react';
+import { VIMEO_VIDEOS, VIMEO_CATEGORIES, type VimeoCategory } from '@/data/vimeoCatalog';
+import VimeoPlayerModal, { type VimeoModalVideo } from '@/components/VimeoPlayerModal';
+import TutorialsHub from '@/components/tutorials/TutorialsHub';
+import TreasuryChecklistsPanel from '@/components/tabs/TreasuryChecklistsPanel';
+import { useLanguage } from '@/context/LanguageContext';
 
 const SAVED_VIDEOS_KEY = 'tg_saved_videos_v1';
 const videoBookmarkListeners = new Set<() => void>();
@@ -17,17 +22,12 @@ function subscribeVideoBookmarks(cb: () => void) {
 function getVideoBookmarksSnapshot() {
   try { return window.localStorage.getItem(SAVED_VIDEOS_KEY) || '[]'; } catch { return '[]'; }
 }
-import { VIMEO_VIDEOS, VIMEO_CATEGORIES, type VimeoCategory } from '@/data/vimeoCatalog';
-import VimeoPlayerModal, { type VimeoModalVideo } from '@/components/VimeoPlayerModal';
-import TutorialsHub from '@/components/tutorials/TutorialsHub';
-import TreasuryChecklistsPanel from '@/components/tabs/TreasuryChecklistsPanel';
-import { useLanguage } from '@/context/LanguageContext';
 
 type IfmisSubTab = 'videos' | 'decks' | 'checklists';
 
 /**
  * Merged IFMIS Tutorials Hub:
- *  - 61 IFMIS Tutorial Videos (first / default)
+ *  - IFMIS Tutorial Videos (first / default)
  *  - 16 Interactive Slide Guides (with plain-language explanations)
  *  - Treasury Bill Checklists
  */
@@ -73,8 +73,8 @@ export default function IfmisTutorialsHub() {
           </h1>
           <p className="text-xs sm:text-sm text-slate-600">
             {lang === 'te'
-              ? '61 IFMIS ట్రైనింగ్ వీడియోలు (క్రెడిట్: Pixelvide / Vimeo), 16 సులువైన స్లైడ్ గైడ్‌లు & చెక్‌లిస్ట్‌లు ఒకే చోట.'
-              : '61 embedded IFMIS training videos (credit: Pixelvide / Vimeo), 16 simple slide guides & treasury checklists in one calm catalogue.'}
+              ? `${VIMEO_VIDEOS.length} IFMIS ట్రైనింగ్ వీడియోలు (క్రెడిట్: Pixelvide / Vimeo), 16 సులువైన స్లైడ్ గైడ్‌లు & చెక్‌లిస్ట్‌లు ఒకే చోట.`
+              : `${VIMEO_VIDEOS.length} embedded IFMIS training videos (credit: Pixelvide / Vimeo), 16 simple slide guides & treasury checklists in one calm catalogue.`}
           </p>
         </div>
       </div>

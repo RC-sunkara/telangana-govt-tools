@@ -173,11 +173,11 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
             <Keyboard className="h-6 w-6" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+            <h1 className="text-lg sm:text-xl font-extrabold text-slate-900">
               {lang === 'te'
                 ? 'TG డైలీ టైపింగ్ మాస్టర్ (1★–5★)'
                 : 'TG Daily Typing Master (1★–5★)'}
-            </h2>
+            </h1>
             <p className="text-xs sm:text-sm text-slate-600">
               {lang === 'te'
                 ? 'అధికారిక G.O., నోట్-ఫైల్, IFMIS & తెలుగు వాక్యాలతో ప్రతిరోజూ అనామకంగా టైపింగ్ సాధన చేయండి.'

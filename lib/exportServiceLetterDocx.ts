@@ -8,7 +8,7 @@ export function resolveLetterSubject(
   let resolvedSubject = template.subjectLine;
   Object.entries(dynamicData).forEach(([key, val]) => {
     const token = `[${key.replace(/([A-Z])/g, '_$1').toUpperCase()}]`;
-    resolvedSubject = resolvedSubject.replace(token, val || token);
+    resolvedSubject = resolvedSubject.replaceAll(token, () => val || token);
   });
   return resolvedSubject;
 }

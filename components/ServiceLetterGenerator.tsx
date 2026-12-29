@@ -188,65 +188,89 @@ export default function ServiceLetterGenerator({
           </button>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <input
-            type="text"
-            placeholder={lang === 'te' ? 'పూర్తి పేరు' : 'Full Name'}
-            value={emp.name}
-            onChange={(e) => setEmp({ ...emp, name: e.target.value })}
-            className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
-          />
-          <input
-            type="text"
-            placeholder={lang === 'te' ? 'హోదా (Designation)' : 'Designation'}
-            value={emp.designation}
-            onChange={(e) => setEmp({ ...emp, designation: e.target.value })}
-            className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
-          />
-          <input
-            type="text"
-            placeholder={lang === 'te' ? 'ఆఫీస్ / పాఠశాల / శాఖ' : 'Office / School / Dept'}
-            value={emp.office}
-            onChange={(e) => setEmp({ ...emp, office: e.target.value })}
-            className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
-          />
-          <input
-            type="text"
-            placeholder={lang === 'te' ? 'ఎంప్లాయీ ID (ఐచ్ఛికం)' : 'Employee ID (optional)'}
-            value={emp.employeeId}
-            onChange={(e) => setEmp({ ...emp, employeeId: e.target.value })}
-            className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
-          />
-          <input
-            type="text"
-            placeholder={lang === 'te' ? 'ఎవరికి (ఉదా: ప్రిన్సిపాల్ / DEO)' : 'To (e.g., The Principal / DEO)'}
-            value={emp.headOfOfficeTitle}
-            onChange={(e) => setEmp({ ...emp, headOfOfficeTitle: e.target.value })}
-            className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
-          />
-          <input
-            type="text"
-            placeholder={lang === 'te' ? 'సరైన ఛానెల్ ద్వారా (ఐచ్ఛికం)' : 'Through Proper Channel (opt.)'}
-            value={emp.throughProperChannel || ''}
-            onChange={(e) => setEmp({ ...emp, throughProperChannel: e.target.value })}
-            className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
-          />
-          <input
-            type="text"
-            placeholder={lang === 'te' ? 'స్థలం (ఉదా: వరంగల్)' : 'Place (e.g., Warangal)'}
-            value={emp.place}
-            onChange={(e) => setEmp({ ...emp, place: e.target.value })}
-            className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
-          />
-          <input
-            type="text"
-            placeholder={lang === 'te' ? 'తేదీ (DD-MM-YYYY)' : 'Date (DD-MM-YYYY)'}
-            value={resolvedEmp.date}
-            onChange={(e) => {
-              setDateEdited(true);
-              setEmp({ ...emp, date: e.target.value });
-            }}
-            className="neu-inset rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
-          />
+          <label className="block">
+            <span className="font-bold text-slate-700">{lang === 'te' ? 'పూర్తి పేరు' : 'Full Name'}</span>
+            <input
+              type="text"
+              placeholder={lang === 'te' ? 'పూర్తి పేరు' : 'Full Name'}
+              value={emp.name}
+              onChange={(e) => setEmp({ ...emp, name: e.target.value })}
+              className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="font-bold text-slate-700">{lang === 'te' ? 'హోదా' : 'Designation'}</span>
+            <input
+              type="text"
+              placeholder={lang === 'te' ? 'హోదా (Designation)' : 'Designation'}
+              value={emp.designation}
+              onChange={(e) => setEmp({ ...emp, designation: e.target.value })}
+              className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="font-bold text-slate-700">{lang === 'te' ? 'ఆఫీస్ / శాఖ' : 'Office / School / Dept'}</span>
+            <input
+              type="text"
+              placeholder={lang === 'te' ? 'ఆఫీస్ / పాఠశాల / శాఖ' : 'Office / School / Dept'}
+              value={emp.office}
+              onChange={(e) => setEmp({ ...emp, office: e.target.value })}
+              className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="font-bold text-slate-700">{lang === 'te' ? 'ఎంప్లాయీ ID' : 'Employee ID (optional)'}</span>
+            <input
+              type="text"
+              placeholder={lang === 'te' ? 'ఎంప్లాయీ ID (ఐచ్ఛికం)' : 'Employee ID (optional)'}
+              value={emp.employeeId}
+              onChange={(e) => setEmp({ ...emp, employeeId: e.target.value })}
+              className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="font-bold text-slate-700">{lang === 'te' ? 'ఎవరికి (To)' : 'To (Head of Office)'}</span>
+            <input
+              type="text"
+              placeholder={lang === 'te' ? 'ఎవరికి (ఉదా: ప్రిన్సిపాల్ / DEO)' : 'To (e.g., The Principal / DEO)'}
+              value={emp.headOfOfficeTitle}
+              onChange={(e) => setEmp({ ...emp, headOfOfficeTitle: e.target.value })}
+              className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="font-bold text-slate-700">{lang === 'te' ? 'సరైన ఛానెల్ ద్వారా' : 'Through Proper Channel'}</span>
+            <input
+              type="text"
+              placeholder={lang === 'te' ? 'సరైన ఛానెల్ ద్వారా (ఐచ్ఛికం)' : 'Through Proper Channel (opt.)'}
+              value={emp.throughProperChannel || ''}
+              onChange={(e) => setEmp({ ...emp, throughProperChannel: e.target.value })}
+              className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="font-bold text-slate-700">{lang === 'te' ? 'స్థలం' : 'Place'}</span>
+            <input
+              type="text"
+              placeholder={lang === 'te' ? 'స్థలం (ఉదా: వరంగల్)' : 'Place (e.g., Warangal)'}
+              value={emp.place}
+              onChange={(e) => setEmp({ ...emp, place: e.target.value })}
+              className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="font-bold text-slate-700">{lang === 'te' ? 'తేదీ' : 'Date'}</span>
+            <input
+              type="text"
+              placeholder={lang === 'te' ? 'తేదీ (DD/MM/YYYY)' : 'Date (DD/MM/YYYY)'}
+              value={resolvedEmp.date}
+              onChange={(e) => {
+                setDateEdited(true);
+                setEmp({ ...emp, date: e.target.value });
+              }}
+              className="neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm"
+            />
+          </label>
         </div>
       </div>
 
@@ -338,7 +362,7 @@ export default function ServiceLetterGenerator({
             ? 'ఉచిత A4 Word (.docx) డౌన్‌లోడ్'
             : 'Download Ready A4 Word (.docx)'
         }
-        fileName={`${activeTemplate.id}_${emp.name.replace(/\s+/g, '_') || 'TG_Leave'}.docx`}
+        fileName={`${activeTemplate.id}_${emp.name.trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'TG_Leave'}.docx`}
         whatsappText={`Free TG ${activeTemplate.name} Word (.docx) generator — private & zero login.`}
         whatsappLabel={lang === 'te' ? 'WhatsApp లో షేర్' : 'Share on WhatsApp'}
         onGenerateDocx={() => generateServiceLetterDocxBlob(activeTemplate, resolvedEmp, dynamicData)}

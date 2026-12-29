@@ -40,8 +40,10 @@ function fmtRs(n: number) {
 
 export default function SalaryCalculatorSuite({
   initialTab = 'payslip',
+  headingOverride,
 }: {
   initialTab?: CalcTab;
+  headingOverride?: { en: string; te: string };
 } = {}) {
   const { lang } = useLanguage();
   const [tab, setTab] = useState<CalcTab>(initialTab);
@@ -96,20 +98,22 @@ export default function SalaryCalculatorSuite({
       if (p && p.remember === true) {
         rafId = window.requestAnimationFrame(() => {
           setRememberLocal(true);
-          if (typeof p.cadreIdx === 'number') setCadreIdx(p.cadreIdx);
-          if (typeof p.basicPay === 'number') setBasicPay(p.basicPay);
-          if (typeof p.daPct === 'number') setDaPct(p.daPct);
-          if (typeof p.hraPct === 'number') setHraPct(p.hraPct);
-          if (typeof p.cca === 'number') setCca(p.cca);
-          if (typeof p.otherAllow === 'number') setOtherAllow(p.otherAllow);
+          if (Number.isInteger(p.cadreIdx) && p.cadreIdx >= 0 && p.cadreIdx < TG_COMMON_CADRES.length) {
+            setCadreIdx(p.cadreIdx);
+          }
+          if (typeof p.basicPay === 'number' && Number.isFinite(p.basicPay)) setBasicPay(Math.max(0, p.basicPay));
+          if (typeof p.daPct === 'number' && Number.isFinite(p.daPct)) setDaPct(Math.max(0, p.daPct));
+          if (typeof p.hraPct === 'number' && Number.isFinite(p.hraPct)) setHraPct(Math.max(0, p.hraPct));
+          if (typeof p.cca === 'number' && Number.isFinite(p.cca)) setCca(Math.max(0, p.cca));
+          if (typeof p.otherAllow === 'number' && Number.isFinite(p.otherAllow)) setOtherAllow(Math.max(0, p.otherAllow));
           if (p.scheme === 'CPS' || p.scheme === 'GPF') setScheme(p.scheme);
-          if (typeof p.gpfSub === 'number') setGpfSub(p.gpfSub);
-          if (typeof p.tsgli === 'number') setTsgli(p.tsgli);
-          if (typeof p.gis === 'number') setGis(p.gis);
+          if (typeof p.gpfSub === 'number' && Number.isFinite(p.gpfSub)) setGpfSub(Math.max(0, p.gpfSub));
+          if (typeof p.tsgli === 'number' && Number.isFinite(p.tsgli)) setTsgli(Math.max(0, p.tsgli));
+          if (typeof p.gis === 'number' && Number.isFinite(p.gis)) setGis(Math.max(0, p.gis));
           if (p.ehsMode === 'auto' || p.ehsMode === 'exempt' || p.ehsMode === 'manual') setEhsMode(p.ehsMode);
-          if (typeof p.manualEhs === 'number') setManualEhs(p.manualEhs);
-          if (typeof p.itTds === 'number') setItTds(p.itTds);
-          if (typeof p.otherDed === 'number') setOtherDed(p.otherDed);
+          if (typeof p.manualEhs === 'number' && Number.isFinite(p.manualEhs)) setManualEhs(Math.max(0, p.manualEhs));
+          if (typeof p.itTds === 'number' && Number.isFinite(p.itTds)) setItTds(Math.max(0, p.itTds));
+          if (typeof p.otherDed === 'number' && Number.isFinite(p.otherDed)) setOtherDed(Math.max(0, p.otherDed));
         });
       }
     } catch {
@@ -195,10 +199,12 @@ export default function SalaryCalculatorSuite({
   const afterNehs = ehsMode === 'exempt' ? 0 : calcNehsMonthly(fitmentBasic, false);
   const nehsDelta = ehsMode === 'auto' ? afterNehs - ehs : 0;
   const monthlyGain = afterGross - grossMonthly;
-  const arrearGross = Math.max(0, monthlyGain) * arrearMonths;
+  const safeArrearMonths = Math.max(0, arrearMonths);
+  const arrearGross = Math.max(0, monthlyGain) * safeArrearMonths;
+  const arrearBasicDaGain = Math.max(0, (fitmentBasic - basicPay) + (afterDaAmt - daAmt)) * safeArrearMonths;
   const arrearRetireCredit =
-    scheme === 'GPF' ? arrearGross : Math.round(arrearGross * 0.1);
-  const arrearCash = arrearGross - arrearRetireCredit;
+    scheme === 'GPF' ? arrearGross : Math.round(arrearBasicDaGain * 0.1);
+  const arrearCash = Math.max(0, arrearGross - arrearRetireCredit);
 
   // --- Pensioner Calculations (TG Revised Pension Rules 1980 + RPS 2020 + NEHS 1.5%) ---
   const effService = Math.min(33, Math.max(10, serviceYears));
@@ -213,7 +219,7 @@ export default function SalaryCalculatorSuite({
   const pensionNehsDed = calcNehsMonthly(basicPension, pensionEhsExempt);
   const monthlyPensionBeforeNehs = Math.max(0, basicPension - commutedPart + drOnPension + addQuantumAmt);
   const monthlyPensionInHand = Math.max(0, monthlyPensionBeforeNehs - pensionNehsDed);
-  const dcrgRaw = Math.round(((lastBasic + Math.round((lastBasic * drPct) / 100)) * Math.min(33, serviceYears) * 0.5));
+  const dcrgRaw = Math.round(((lastBasic + Math.round((lastBasic * drPct) / 100)) * Math.max(0, Math.min(33, serviceYears)) * 0.5));
   const dcrgPayable = Math.min(1600000, dcrgRaw);
   const safeElDays = Math.min(300, Math.max(0, finalElDays));
   const elEncashment = Math.round(((lastBasic + Math.round((lastBasic * drPct) / 100)) * safeElDays) / 30);
@@ -245,14 +251,18 @@ export default function SalaryCalculatorSuite({
       ...(scheme === 'CPS' ? [['Govt 14% CPS Match (Info Only)', cpsGovtMatch]] : []),
       ['Note', 'Estimate only — verify with official IFMIS Form-47 payslip'],
     ];
-    const csv = rows.map((r) => r.join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const escapeCsv = (val: string | number) => {
+      const s = String(val);
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const csv = rows.map((r) => r.map(escapeCsv).join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = `TG_Payslip_${basicPay}.csv`;
     a.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const copyPayslipSummary = async () => {
@@ -288,7 +298,9 @@ export default function SalaryCalculatorSuite({
       {/* Header */}
       <div>
         <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-          {lang === 'te' ? 'సాలరీ క్యాలిక్యులేటర్ & ట్యాక్స్' : 'Salary Calculator'}
+          {headingOverride
+            ? (lang === 'te' ? headingOverride.te : headingOverride.en)
+            : (lang === 'te' ? 'సాలరీ క్యాలిక్యులేటర్ & ట్యాక్స్' : 'Salary Calculator')}
         </h1>
         <p className="text-xs sm:text-sm text-slate-600">
           {lang === 'te'
@@ -497,7 +509,7 @@ export default function SalaryCalculatorSuite({
                   />
                 </label>
 
-                <div className="block col-span-2 sm:col-span-2">
+                <div className="block col-span-2 sm:col-span-3">
                   <div className="flex flex-wrap items-center justify-between gap-1">
                     <span className="font-bold text-slate-700">
                       {lang === 'te' ? 'NEHS (బేసిక్‌లో 1.5%)' : 'NEHS (1.5% Basic • G.O.79)'}
@@ -550,7 +562,7 @@ export default function SalaryCalculatorSuite({
                   />
                 </label>
 
-                <label className="block">
+                <label className="block col-span-1 sm:col-span-2">
                   <span className="font-bold text-slate-700">
                     {lang === 'te' ? 'లోన్లు / ఇతర (₹)' : 'Loans / Other (₹)'}
                   </span>
@@ -722,7 +734,7 @@ export default function SalaryCalculatorSuite({
               >
                 {TG_HRA_SLABS.map((h) => (
                   <option key={h.pct} value={h.pct}>
-                    {h.pct}%
+                    {lang === 'te' ? h.labelTe : h.labelEn}
                   </option>
                 ))}
               </select>
@@ -819,23 +831,23 @@ export default function SalaryCalculatorSuite({
             </label>
             <label className="block">
               <span className="font-bold text-slate-700">Service Yrs</span>
-              <input type="number" value={serviceYears} onChange={(e) => setServiceYears(Math.max(10, Math.min(40, Number(e.target.value) || 10)))} className="neu-inset mt-1 w-full rounded-xl px-3 py-2 min-h-[40px] text-sm font-bold" />
+              <input type="number" min={0} max={45} value={serviceYears} onChange={(e) => setServiceYears(Math.max(0, Math.min(45, Number(e.target.value) || 0)))} className="neu-inset mt-1 w-full rounded-xl px-3 py-2 min-h-[40px] text-sm font-bold" />
             </label>
             <label className="block">
               <span className="font-bold text-slate-700">Retire Age</span>
-              <input type="number" value={retireAge} onChange={(e) => setRetireAge(Math.max(54, Math.min(69, Number(e.target.value) || 61)))} className="neu-inset mt-1 w-full rounded-xl px-3 py-2 min-h-[40px] text-sm font-bold" />
+              <input type="number" min={0} max={70} value={retireAge} onChange={(e) => setRetireAge(Math.max(0, Math.min(70, Number(e.target.value) || 0)))} className="neu-inset mt-1 w-full rounded-xl px-3 py-2 min-h-[40px] text-sm font-bold" />
             </label>
             <label className="block">
               <span className="font-bold text-slate-700">Current Age</span>
-              <input type="number" value={currentAge} onChange={(e) => setCurrentAge(Math.max(50, Math.min(110, Number(e.target.value) || 61)))} className="neu-inset mt-1 w-full rounded-xl px-3 py-2 min-h-[40px] text-sm font-bold" />
+              <input type="number" min={0} max={110} value={currentAge} onChange={(e) => setCurrentAge(Math.max(0, Math.min(110, Number(e.target.value) || 0)))} className="neu-inset mt-1 w-full rounded-xl px-3 py-2 min-h-[40px] text-sm font-bold" />
             </label>
-            <label className="block">
+            <div className="block">
               <span className="font-bold text-slate-700">Commute % / EL</span>
               <div className="mt-1 flex gap-1">
-                <input type="number" value={commutePct} onChange={(e) => setCommutePct(Math.max(0, Math.min(40, Number(e.target.value) || 0)))} className="neu-inset w-1/2 rounded-lg px-2 py-2 min-h-[40px] text-xs font-bold" />
-                <input type="number" value={finalElDays} onChange={(e) => setFinalElDays(Math.max(0, Math.min(300, Number(e.target.value) || 0)))} className="neu-inset w-1/2 rounded-lg px-2 py-2 min-h-[40px] text-xs font-bold" />
+                <input type="number" aria-label="Commutation percentage" min={0} max={40} value={commutePct} onChange={(e) => setCommutePct(Math.max(0, Math.min(40, Number(e.target.value) || 0)))} className="neu-inset w-1/2 rounded-lg px-2 py-2 min-h-[40px] text-xs font-bold" />
+                <input type="number" aria-label="Final EL encashment days" min={0} max={300} value={finalElDays} onChange={(e) => setFinalElDays(Math.max(0, Math.min(300, Number(e.target.value) || 0)))} className="neu-inset w-1/2 rounded-lg px-2 py-2 min-h-[40px] text-xs font-bold" />
               </div>
-            </label>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl neu-inset-sm px-4 py-2.5 text-xs">

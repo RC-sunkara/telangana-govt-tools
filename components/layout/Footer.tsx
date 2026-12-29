@@ -23,7 +23,7 @@ export default function Footer() {
             <Link
               key={tool.path}
               href={tool.path}
-              className="rounded-lg bg-white/50 hover:bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 border border-slate-200/80 transition"
+              className="rounded-lg bg-white/50 hover:bg-white px-3 py-1.5 min-h-[36px] inline-flex items-center text-xs font-semibold text-slate-700 border border-slate-200/80 transition"
             >
               {lang === 'te' ? tool.te : tool.en}
             </Link>

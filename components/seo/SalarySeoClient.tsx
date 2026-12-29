@@ -75,7 +75,14 @@ export default function SalarySeoClient({ initialTab = 'payslip' }: { initialTab
     <main className="mx-auto max-w-[1440px] px-4 sm:px-6 py-6 space-y-6">
       <BackHomeButton />
       <AdSenseUnit slotId="workspace-top-ad" format="leaderboard" />
-      <SalaryCalculatorSuite initialTab={initialTab} />
+      <SalaryCalculatorSuite
+        initialTab={initialTab}
+        headingOverride={
+          isPension
+            ? { en: 'Pension Calculator', te: 'పెన్షన్ క్యాలిక్యులేటర్' }
+            : undefined
+        }
+      />
       <AdSenseUnit slotId="workspace-mid-ad" format="in-feed" />
 
       {/* Practical Worked Example & Reference Tables (Rich Crawl Content) */}

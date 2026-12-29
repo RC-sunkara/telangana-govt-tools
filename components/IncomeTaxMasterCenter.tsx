@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { exportTaxCalculatorExcel } from '@/lib/exportTaxCalculatorExcel';
+import { getTgProfessionTaxMonthly } from '@/data/tgPayScaleData';
 import {
   TAX_AUDIT_PRECAUTIONS,
   TAX_AUDIT_PRECAUTIONS_TE,
@@ -89,22 +90,25 @@ export default function IncomeTaxMasterCenter() {
   const monthlyGross = basicPay + daMonthly + hraMonthly + otherMonthly;
   const grossAnnual = monthlyGross * 12;
 
-  // TG Govt Employer 14% CPS share on (Basic + DA) — deductible in BOTH regimes u/s 80CCD(2)
+  // TG Govt Employer 14% CPS share on (Basic + DA): included in Form-16 Gross Salary first, then deducted u/s 80CCD(2) in BOTH regimes
   const cpsGovtAnnual = isCps ? Math.round((basicPay + daMonthly) * 0.14 * 12) : 0;
+  const grossAnnualInclCps = grossAnnual + cpsGovtAnnual;
+  const professionTaxAnnual = getTgProfessionTaxMonthly(monthlyGross) * 12;
+  const cappedHraExemption = Math.min(Math.max(0, hraExemption), hraMonthly * 12);
 
   const oldTaxable = Math.max(
     0,
-    grossAnnual -
+    grossAnnualInclCps -
       50000 -
-      2400 -
-      Math.max(0, hraExemption) -
-      Math.min(sec80C, 150000) -
-      sec80D -
-      (isCps ? Math.min(cpsSelf80CCD1B, 50000) : 0) -
+      professionTaxAnnual -
+      cappedHraExemption -
+      Math.min(Math.max(0, sec80C), 150000) -
+      Math.max(0, sec80D) -
+      (isCps ? Math.min(Math.max(0, cpsSelf80CCD1B), 50000) : 0) -
       cpsGovtAnnual
   );
 
-  const newTaxable = Math.max(0, grossAnnual - 75000 - cpsGovtAnnual);
+  const newTaxable = Math.max(0, grossAnnualInclCps - 75000 - cpsGovtAnnual);
 
   const oldCalc = computeOldRegimeTax(oldTaxable);
   const newCalc = computeNewRegimeTax(newTaxable);
@@ -221,12 +225,12 @@ export default function IncomeTaxMasterCenter() {
                 daPercent,
                 hraMonthly,
                 otherAllowancesMonthly: otherMonthly,
-                hraExemptionAnnual: hraExemption,
-                sec80C,
-                sec80D,
-                cpsEmployeeAnnual: isCps ? cpsSelf80CCD1B : 0,
+                hraExemptionAnnual: cappedHraExemption,
+                sec80C: Math.max(0, sec80C),
+                sec80D: Math.max(0, sec80D),
+                cpsEmployeeAnnual: isCps ? Math.max(0, cpsSelf80CCD1B) : 0,
                 cpsGovtAnnual,
-                professionTaxAnnual: 2400,
+                professionTaxAnnual,
               })
             }
             className="neu-btn-emerald inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 min-h-[46px] text-xs sm:text-sm font-extrabold shrink-0 cursor-pointer"
@@ -358,6 +362,11 @@ export default function IncomeTaxMasterCenter() {
             </p>
             <p className="text-[11px] text-slate-500">
               ₹{monthlyGross.toLocaleString('en-IN')} / {lang === 'te' ? 'నెల' : 'mo'}
+              {cpsGovtAnnual > 0
+                ? (lang === 'te'
+                  ? ` • 14% CPS (80CCD(2)): ₹${cpsGovtAnnual.toLocaleString('en-IN')} జతచేసి మినహాయించాం`
+                  : ` • 14% CPS neutral u/s 80CCD(2): ₹${cpsGovtAnnual.toLocaleString('en-IN')}`)
+                : ''}
             </p>
           </div>
           <div className="neu-inset-sm rounded-2xl p-4">

@@ -136,6 +136,7 @@ export default function TutorialPresentation({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (videoOpen) return;
       const target = e.target as HTMLElement | null;
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
       if (e.key === 'ArrowRight') {
@@ -144,21 +145,24 @@ export default function TutorialPresentation({
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         goPrev();
-      } else if (e.key.toLowerCase() === 'f') {
+      } else if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         toggleFullscreen();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [goNext, goPrev, toggleFullscreen]);
+  }, [goNext, goPrev, toggleFullscreen, videoOpen]);
 
   const toggleCheck = (key: string) => {
     setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   const handleShareWhatsApp = () => {
-    const url = typeof window !== 'undefined' ? window.location.href : '';
+    const url =
+      typeof window !== 'undefined'
+        ? new URL(`/tutorials/${tutorial.slug}`, window.location.origin).href
+        : '';
     const title = lang === 'te' ? tutorial.title.te : tutorial.title.en;
     const text =
       lang === 'te'
@@ -214,6 +218,7 @@ export default function TutorialPresentation({
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold min-h-[44px] cursor-pointer ${
               showIndex ? 'neu-btn-slate text-white' : 'neu-btn text-slate-800'
             }`}
+            aria-pressed={showIndex}
           >
             <List className="h-4 w-4" aria-hidden="true" />
             <span>{lang === 'te' ? 'ఇండెక్స్' : 'Index'}</span>
@@ -222,6 +227,8 @@ export default function TutorialPresentation({
           <button
             type="button"
             onClick={() => setShowSimple((v) => !v)}
+            aria-pressed={showSimple}
+            aria-label={lang === 'te' ? 'సులభ వివరణ చూపించు/దాచు' : 'Toggle simple view'}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold min-h-[44px] cursor-pointer ${
               showSimple ? 'neu-btn-slate text-amber-300' : 'neu-btn text-slate-800'
             }`}
@@ -238,6 +245,7 @@ export default function TutorialPresentation({
               setFontScale((prev) => (prev === 'sm' ? 'md' : prev === 'md' ? 'lg' : 'sm'))
             }
             className="neu-btn inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 min-h-[44px] cursor-pointer"
+            aria-label={lang === 'te' ? 'అక్షరాల సైజ్ మార్చండి' : 'Adjust reading size'}
             title={lang === 'te' ? 'అక్షరాల సైజ్ మార్చండి' : 'Adjust reading size'}
           >
             <Type className="h-4 w-4" aria-hidden="true" />
@@ -247,6 +255,8 @@ export default function TutorialPresentation({
           <button
             type="button"
             onClick={toggleFullscreen}
+            aria-pressed={isFullscreen}
+            aria-label={isFullscreen ? (lang === 'te' ? 'ఫుల్‌స్క్రీన్ మూసివేయి' : 'Exit fullscreen') : (lang === 'te' ? 'ఫుల్‌స్క్రీన్' : 'Enter fullscreen')}
             className="neu-btn hidden sm:inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 min-h-[44px] cursor-pointer"
           >
             {isFullscreen ? (
@@ -259,6 +269,7 @@ export default function TutorialPresentation({
           <button
             type="button"
             onClick={() => window.print()}
+            aria-label={lang === 'te' ? 'స్లైడ్ ప్రింట్ చేయండి' : 'Print handout'}
             className="neu-btn inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 min-h-[44px] cursor-pointer"
           >
             <Printer className="h-4 w-4" aria-hidden="true" />
@@ -267,6 +278,7 @@ export default function TutorialPresentation({
           <button
             type="button"
             onClick={handleShareWhatsApp}
+            aria-label={lang === 'te' ? 'WhatsApp లో షేర్ చేయండి' : 'Share presentation on WhatsApp'}
             className="neu-btn-emerald inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold min-h-[44px] cursor-pointer"
           >
             <Share2 className="h-4 w-4" aria-hidden="true" />
@@ -299,7 +311,7 @@ export default function TutorialPresentation({
                   >
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${
-                        active ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-700'
+                        active ? 'bg-emerald-900/60 text-white' : 'bg-slate-200 text-slate-700'
                       }`}
                     >
                       {idx + 1}
@@ -318,7 +330,14 @@ export default function TutorialPresentation({
         <div className={`${showIndex ? 'lg:col-span-9' : 'lg:col-span-12'} space-y-4`}>
           <div className="neu-raised rounded-3xl overflow-hidden">
             {/* Progress Track */}
-            <div className="h-2 w-full neu-inset">
+            <div
+              role="progressbar"
+              aria-label={lang === 'te' ? 'స్లైడ్ పురోగతి' : 'Slide progress'}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPct}
+              className="h-2 w-full neu-inset"
+            >
               <div
                 className="h-full bg-gradient-to-r from-emerald-600 to-amber-500 transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
@@ -365,7 +384,7 @@ export default function TutorialPresentation({
               {/* Process Flow */}
               {currentSlide.flow && currentSlide.flow.length > 0 && (
                 <div className="neu-inset rounded-2xl p-4 space-y-3">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                     {lang === 'te' ? 'ప్రాసెస్ క్రమం (Step Flow)' : 'Visual Step Flow'}
                   </p>
                   <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
@@ -511,6 +530,8 @@ export default function TutorialPresentation({
                         <button
                           key={key}
                           type="button"
+                          role="checkbox"
+                          aria-checked={checked}
                           onClick={() => toggleCheck(key)}
                           className={`w-full flex items-start gap-3 rounded-2xl px-4 py-3 text-left min-h-[44px] transition cursor-pointer ${textSizeClass} ${
                             checked ? 'neu-btn-emerald' : 'neu-btn text-slate-800'
@@ -624,12 +645,46 @@ export default function TutorialPresentation({
             <h2 className="text-base font-bold text-slate-900">
               {idx + 1}. {lang === 'te' ? s.title.te : s.title.en}
             </h2>
+            {s.flow && s.flow.length > 0 && (
+              <p className="text-xs font-semibold text-slate-700">
+                {s.flow.map((n) => (lang === 'te' ? n.labelTe : n.labelEn)).join(' → ')}
+              </p>
+            )}
+            {s.mockScreen && (
+              <div className="text-xs border border-slate-200 rounded-lg p-2 space-y-1">
+                <p className="font-bold text-slate-900">{s.mockScreen.windowTitle}</p>
+                {s.mockScreen.fields.map((f) => (
+                  <p key={f.label} className="text-slate-700">
+                    <strong>{f.label}:</strong> {f.value}
+                  </p>
+                ))}
+              </div>
+            )}
             {s.bullets && (
               <ul className="list-disc pl-5 text-sm space-y-1">
                 {s.bullets.map((b, i) => (
                   <li key={i}>{lang === 'te' ? b.te : b.en}</li>
                 ))}
               </ul>
+            )}
+            {s.checklist && s.checklist.length > 0 && (
+              <ul className="list-none pl-1 text-sm space-y-1">
+                {s.checklist.map((item, i) => (
+                  <li key={i}>☐ {lang === 'te' ? item.te : item.en}</li>
+                ))}
+              </ul>
+            )}
+            {s.tip && (
+              <p className="text-xs text-emerald-900">
+                <strong>{lang === 'te' ? 'చిట్కా: ' : 'Tip: '}</strong>
+                {lang === 'te' ? s.tip.te : s.tip.en}
+              </p>
+            )}
+            {s.warning && (
+              <p className="text-xs text-amber-900">
+                <strong>{lang === 'te' ? 'జాగ్రత్త: ' : 'Watch Out: '}</strong>
+                {lang === 'te' ? s.warning.te : s.warning.en}
+              </p>
             )}
             <p className="text-xs italic text-slate-700 pt-1">
               {buildSimpleExplanation(s, tutorial, lang)}
