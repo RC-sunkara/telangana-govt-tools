@@ -1,15 +1,14 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import {
   X,
-  Download,
-  FileText,
-  BookOpen,
-  Maximize2,
-  Minimize2,
+  ExternalLink,
+  Copy,
+  Check,
   CheckCircle2,
-  Info,
+  ShieldCheck,
+  FileText,
 } from 'lucide-react';
 import { type OfficialGovtPdf } from '@/data/officialPdfs';
 import { useLanguage } from '@/context/LanguageContext';
@@ -21,18 +20,14 @@ interface PdfReaderModalProps {
   readOnly?: boolean;
 }
 
-export default function PdfReaderModal({
-  pdf,
-  onClose,
-  onDownload,
-  readOnly = false,
-}: PdfReaderModalProps) {
+/**
+ * Copyright-safe Official Source Modal:
+ * TG Desk does NOT store or redistribute third-party government PDFs.
+ * Shows original bilingual study summaries & links directly to the authoritative .gov.in URL in a new tab.
+ */
+export default function PdfReaderModal({ pdf, onClose }: PdfReaderModalProps) {
   const { lang } = useLanguage();
-  const [tab, setTab] = useState<'pdf' | 'notes'>('pdf');
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const dialogRef = useRef<HTMLDivElement>(null);
-
-  const allowDownload = Boolean(onDownload) && !readOnly;
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!pdf) return;
@@ -47,38 +42,31 @@ export default function PdfReaderModal({
     };
   }, [pdf, onClose]);
 
-  useEffect(() => {
-    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
-    document.addEventListener('fullscreenchange', onFs);
-    return () => document.removeEventListener('fullscreenchange', onFs);
-  }, []);
-
   if (!pdf) return null;
 
-  const pdfUrl = `/official-pdfs/${pdf.fileName}`;
+  const highlights = lang === 'te' ? pdf.highlightsTe : pdf.highlightsEn;
 
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement && dialogRef.current) {
-      dialogRef.current.requestFullscreen?.().catch(() => {});
-    } else if (document.fullscreenElement) {
-      document.exitFullscreen?.().catch(() => {});
+  const handleCopyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(pdf.sourceUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Ignore clipboard restriction
     }
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-2 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label={lang === 'te' ? pdf.titleTe : pdf.titleEn}
     >
-      <div
-        ref={dialogRef}
-        className="flex flex-col w-full max-w-6xl h-[94vh] rounded-2xl border border-slate-700 bg-white shadow-2xl overflow-hidden"
-      >
-        {/* Modal Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-900 px-4 py-3 text-white shrink-0">
-          <div className="min-w-0 flex-1">
+      <div className="flex flex-col w-full max-w-2xl max-h-[90vh] rounded-3xl border border-slate-700 bg-white shadow-2xl overflow-hidden">
+        {/* Header */}
+        <div className="flex items-start justify-between gap-3 bg-slate-900 px-5 py-4 text-white shrink-0">
+          <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
               <span className="rounded-md bg-rose-600 px-2 py-0.5 text-white">
                 PDF • {pdf.sizeMb}
@@ -91,185 +79,115 @@ export default function PdfReaderModal({
                   {pdf.yearTag}
                 </span>
               )}
-              {readOnly && (
-                <span className="rounded-md bg-slate-700 border border-slate-500 px-2 py-0.5 text-slate-200">
-                  {lang === 'te' ? 'చదవడానికి మాత్రమే' : 'Read Only'}
-                </span>
-              )}
             </div>
-            <h2 className="mt-1 text-sm sm:text-base font-extrabold truncate">
+            <h2 className="text-base sm:text-lg font-extrabold leading-snug">
               {lang === 'te' ? pdf.titleTe : pdf.titleEn}
             </h2>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              className="hidden sm:inline-flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 px-3 py-2 min-h-[40px] text-xs font-bold text-slate-200 cursor-pointer"
-              title={lang === 'te' ? 'ఫుల్ స్క్రీన్' : 'Fullscreen'}
-            >
-              {isFullscreen ? (
-                <Minimize2 className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Maximize2 className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-
-            {allowDownload && onDownload && (
-              <button
-                type="button"
-                onClick={() => onDownload(pdf.fileName)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 min-h-[40px] text-xs font-bold text-white cursor-pointer"
-              >
-                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline">
-                  {lang === 'te' ? 'డౌన్‌లోడ్' : 'Download'}
-                </span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="inline-flex items-center justify-center rounded-xl bg-slate-800 hover:bg-rose-600 px-2.5 py-2 min-h-[40px] min-w-[40px] text-white cursor-pointer transition"
-              aria-label={lang === 'te' ? 'మూసివేయండి' : 'Close reader'}
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        {/* View Toggle Bar: Read PDF vs Quick Study Notes */}
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100 border-b border-slate-200 px-4 py-2 shrink-0">
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              onClick={() => setTab('pdf')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 min-h-[38px] text-xs font-bold transition cursor-pointer ${
-                tab === 'pdf'
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'
-              }`}
-            >
-              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{lang === 'te' ? 'PDF చదవండి' : 'Read PDF'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab('notes')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 min-h-[38px] text-xs font-bold transition cursor-pointer ${
-                tab === 'notes'
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'
-              }`}
-            >
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{lang === 'te' ? 'క్విక్ నోట్స్' : 'Quick Study Notes'}</span>
-            </button>
-          </div>
-
-          <span className="text-[11px] font-mono text-slate-500 truncate max-w-full">
-            {pdf.sourceOrg}
-          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center justify-center rounded-xl bg-slate-800 hover:bg-rose-600 px-2.5 py-2 min-h-[40px] min-w-[40px] text-white cursor-pointer transition shrink-0"
+            aria-label={lang === 'te' ? 'మూసివేయండి' : 'Close'}
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-auto bg-slate-200/70">
-          {tab === 'pdf' ? (
-            <div className="flex flex-col h-full">
-              <div className="sm:hidden flex items-center gap-2 bg-amber-50 border-b border-amber-200 px-3 py-2 text-[11px] text-amber-950">
-                <Info className="h-4 w-4 text-amber-600 shrink-0" aria-hidden="true" />
-                <span>
-                  {allowDownload
-                    ? lang === 'te'
-                      ? 'ఫోన్ బ్రౌజర్‌లో PDF చిన్నగా కనిపిస్తే "క్విక్ నోట్స్" చూడండి లేదా "డౌన్‌లోడ్" నొక్కండి.'
-                      : 'On small phone screens, switch to "Quick Study Notes" or tap "Download" for best reading.'
-                    : lang === 'te'
-                      ? 'ఫోన్ బ్రౌజర్‌లో సులువుగా చదవడానికి "క్విక్ నోట్స్" ట్యాబ్ ఉపయోగించండి.'
-                      : 'On small phone screens, switch to "Quick Study Notes" for comfortable reading.'}
-                </span>
-              </div>
-              <iframe
-                src={
-                  readOnly
-                    ? `${pdfUrl}#toolbar=0&navpanes=0&view=FitH`
-                    : `${pdfUrl}#view=FitH`
-                }
-                title={lang === 'te' ? pdf.titleTe : pdf.titleEn}
-                className="w-full flex-1 bg-white border-0 min-h-[60vh]"
-              />
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 text-sm text-slate-700">
+          <div className="flex items-start gap-2.5">
+            <FileText className="h-5 w-5 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="leading-relaxed">
+              {lang === 'te' ? pdf.noteTe : pdf.noteEn}
+            </p>
+          </div>
+
+          {highlights && highlights.length > 0 && (
+            <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-2">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-900">
+                {lang === 'te' ? 'ముఖ్య అంశాలు (TG Desk సారాంశం)' : 'Key Study Points (TG Desk Summary)'}
+              </h3>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-slate-800">
+                {highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          ) : (
-            <div className="mx-auto max-w-3xl p-4 sm:p-8 space-y-5">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                    {lang === 'te' ? 'సంక్షిప్త వివరణ' : 'Optimized Quick Overview'}
-                  </span>
-                  <h3 className="mt-1 text-lg sm:text-xl font-extrabold text-slate-900">
-                    {lang === 'te' ? pdf.titleTe : pdf.titleEn}
-                  </h3>
-                  <p className="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed">
-                    {lang === 'te' ? pdf.noteTe : pdf.noteEn}
-                  </p>
-                </div>
+          )}
 
-                {pdf.highlightsEn && pdf.highlightsEn.length > 0 && (
-                  <div className="space-y-2 pt-2 border-t border-slate-100">
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                      {lang === 'te' ? 'ముఖ్యమైన అంశాలు (త్వరిత రివిజన్)' : 'Key Study Highlights'}
-                    </p>
-                    <ul className="space-y-2">
-                      {(lang === 'te' && pdf.highlightsTe ? pdf.highlightsTe : pdf.highlightsEn).map(
-                        (pt) => (
-                          <li
-                            key={pt}
-                            className="flex items-start gap-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 px-3.5 py-2.5 text-sm text-slate-900"
-                          >
-                            <CheckCircle2
-                              className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5"
-                              aria-hidden="true"
-                            />
-                            <span>{pt}</span>
-                          </li>
-                        )
-                      )}
-                    </ul>
-                  </div>
-                )}
+          <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm space-y-1.5">
+            <p>
+              <strong>{lang === 'te' ? 'పరీక్ష కోడ్‌లు / ఉపయోగం: ' : 'Useful For: '}</strong>
+              {pdf.usedForTests}
+            </p>
+            <p>
+              <strong>{lang === 'te' ? 'అధికారిక మూలం: ' : 'Official Issuing Portal: '}</strong>
+              <span>{pdf.sourceOrg}</span>
+            </p>
+            <p className="font-mono text-[11px] text-slate-500 break-all">
+              {pdf.sourceUrl}
+            </p>
+          </div>
 
-                <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 space-y-1">
-                  <p>
-                    <strong>{lang === 'te' ? 'పరీక్షలు / ఉపయోగం: ' : 'Useful For: '}</strong>
-                    {pdf.usedForTests}
-                  </p>
-                  <p>
-                    <strong>{lang === 'te' ? 'అధికారిక సోర్స్: ' : 'Official Source: '}</strong>
-                    <span className="font-mono">{pdf.sourceOrg}</span>
-                  </p>
-                  <p>
-                    <strong>{lang === 'te' ? 'ఫైల్ సైజ్: ' : 'File Size: '}</strong>
-                    {pdf.sizeMb}
-                  </p>
-                </div>
+          <div className="rounded-2xl bg-amber-50 border border-amber-200/90 p-3.5 flex items-start gap-2 text-xs text-amber-950 leading-relaxed">
+            <ShieldCheck className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <p>
+              {lang === 'te'
+                ? 'కాపీరైట్ భద్రత కోసం ఈ PDF ఫైల్‌ను tgdesk.in సర్వర్‌లో నిల్వ చేయము. క్రింది బటన్ నేరుగా అధికారిక .gov.in వెబ్‌సైట్‌ను కొత్త ట్యాబ్‌లో తెరుస్తుంది.'
+                : 'For copyright compliance and up-to-date accuracy, tgdesk.in does not host or redistribute this PDF. The button below opens the original document directly on the official .gov.in portal in a new tab.'}
+            </p>
+          </div>
 
-                {allowDownload && onDownload && (
-                  <button
-                    type="button"
-                    onClick={() => onDownload(pdf.fileName)}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 min-h-[48px] text-sm font-extrabold transition cursor-pointer"
-                  >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    <span>
-                      {lang === 'te'
-                        ? `పూర్తి PDF డౌన్‌లోడ్ (${pdf.sizeMb})`
-                        : `Download Full Official PDF (${pdf.sizeMb})`}
-                    </span>
-                  </button>
-                )}
-              </div>
-            </div>
+          <div className="flex flex-wrap gap-2.5 pt-1">
+            <a
+              href={pdf.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 min-h-[46px] text-xs sm:text-sm font-extrabold transition"
+            >
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                {lang === 'te'
+                  ? 'అధికారిక .gov.in లో PDF తెరవండి'
+                  : `Open Official PDF on .gov.in (${pdf.sizeMb})`}
+              </span>
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyUrl}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 px-4 py-3 min-h-[46px] text-xs font-bold cursor-pointer transition"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                  <span>{lang === 'te' ? 'కాపీ అయింది' : 'Copied'}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-4 w-4" aria-hidden="true" />
+                  <span>{lang === 'te' ? 'లింక్ కాపీ' : 'Copy Link'}</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {pdf.id === 'new-ehs' && (
+            <p className="text-xs text-slate-600">
+              {lang === 'te' ? 'కొత్త NEHS పోర్టల్: ' : 'Latest NEHS portal: '}
+              <a
+                href="https://nehs.telangana.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-emerald-700 underline underline-offset-2"
+              >
+                nehs.telangana.gov.in
+              </a>
+            </p>
           )}
         </div>
       </div>

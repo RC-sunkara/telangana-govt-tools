@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import DeptTestsSeoClient from '@/components/seo/DeptTestsSeoClient';
 
 export const metadata: Metadata = {
-  title: 'TGPSC Departmental Tests & 40 Office Manuals (Read-Only)',
+  title: 'TGPSC Departmental Tests & 40 Office Manuals (Official .gov.in Links)',
   description:
-    'Read 40 official DTA Treasury & MCRHRD office manuals, 17 TGPSC Departmental Test sheets (PC-001 to 162, With/Without Books filter) and 16 study guides online.',
+    'Browse bilingual summaries with direct official .gov.in links to 40 DTA Treasury & MCRHRD manuals, 17 TGPSC Departmental Test sheets (PC-001 to 162) and 16 study guides.',
   alternates: { canonical: '/departmental-tests' },
 };
 

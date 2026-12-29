@@ -184,8 +184,8 @@ export default function SyllabusDownloadsHub() {
       count: OFFICIAL_TG_PDFS.length,
       titleEn: 'Office Manuals',
       titleTe: 'ఆఫీస్ మాన్యువల్స్',
-      subEn: 'DTA Treasury & MCRHRD • Read Online',
-      subTe: 'DTA & MCRHRD • ఇక్కడే చదవండి',
+      subEn: 'Summaries + official .gov.in links',
+      subTe: 'సారాంశం + అధికారిక .gov.in లింకులు',
     },
     {
       id: 'dept-tests',
@@ -219,14 +219,14 @@ export default function SyllabusDownloadsHub() {
           </h1>
           <p className="text-xs sm:text-sm text-slate-600">
             {lang === 'te'
-              ? '40 ఆఫీస్ మాన్యువల్స్, 17 TGPSC డిపార్ట్‌మెంటల్ టెస్ట్ షీట్లు & 16 స్టడీ గైడ్‌లు — ఆన్‌లైన్‌లో నేరుగా చదవండి (Read Only).'
-              : 'Read 40 Office Manuals, 17 TGPSC Departmental Test sheets & 16 Quick-Study Guides online (read-only).'}
+              ? '40 ఆఫీస్ మాన్యువల్స్ (సారాంశం & అధికారిక .gov.in లింకులు), 17 TGPSC డిపార్ట్‌మెంటల్ టెస్ట్ షీట్లు & 16 స్టడీ గైడ్‌లు.'
+              : '40 Office Manual summaries (with direct official .gov.in links), 17 TGPSC Departmental Test sheets & 16 Quick-Study Guides.'}
           </p>
         </div>
 
         <span className="self-start sm:self-center inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-800 px-3 py-1.5 text-xs font-extrabold shrink-0">
           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{lang === 'te' ? 'చదవడానికి మాత్రమే' : 'Read Only'}</span>
+          <span>{lang === 'te' ? 'సారాంశం + అధికారిక లింక్' : 'Official .gov.in Links'}</span>
         </span>
       </div>
 
@@ -536,7 +536,7 @@ export default function SyllabusDownloadsHub() {
                     className="neu-btn-emerald flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 min-h-[40px] text-xs font-bold cursor-pointer"
                   >
                     <Eye className="h-4 w-4" aria-hidden="true" />
-                    <span>{lang === 'te' ? 'చదవండి' : 'Read Manual'}</span>
+                    <span>{lang === 'te' ? 'సారాంశం & లింక్' : 'Summary & Link'}</span>
                   </button>
                 </div>
               </article>

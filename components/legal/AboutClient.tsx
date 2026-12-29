@@ -49,7 +49,7 @@ export default function AboutClient() {
                 <BookOpen className="h-5 w-5 text-emerald-700" aria-hidden="true" />
                 <h2 className="font-bold text-slate-900 text-sm">IFMIS, సెలవులు &amp; మాన్యువల్స్</h2>
                 <p className="text-xs text-slate-600">
-                  13 సెలవు దరఖాస్తుల (.docx), 61 IFMIS వీడియోలు, 16 స్లైడ్ గైడ్‌లు, 40 ఆఫీస్ మాన్యువల్స్ &amp; మాక్ టెస్టులు.
+                  16 సెలవు &amp; NEHS దరఖాస్తుల (.docx), 61 IFMIS వీడియోలు (Vimeo), 16 స్లైడ్ గైడ్‌లు, 40 అధికారిక .gov.in మాన్యువల్ లింకులు &amp; మాక్ టెస్టులు.
                 </p>
               </div>
             </div>
@@ -81,8 +81,9 @@ export default function AboutClient() {
                 <BookOpen className="h-5 w-5 text-emerald-700" aria-hidden="true" />
                 <h2 className="font-bold text-slate-900 text-sm">IFMIS, Leave &amp; Manuals</h2>
                 <p className="text-xs text-slate-600">
-                  14 A4 Word (.docx) leave templates (incl. Joining Report), 61 IFMIS videos, 16 slide guides, 40 read-only office
-                  manuals, Typing Master &amp; rotating mock tests.
+                  16 A4 Word (.docx) templates (incl. Joining Report &amp; 2 NEHS letters), 61 embedded IFMIS training
+                  videos (credit: Pixelvide / Vimeo), 16 slide guides, 40 bilingual manual summaries linking directly to
+                  official .gov.in sources, Typing Master &amp; rotating mock tests.
                 </p>
               </div>
             </div>

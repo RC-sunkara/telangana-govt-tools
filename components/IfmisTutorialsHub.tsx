@@ -73,8 +73,8 @@ export default function IfmisTutorialsHub() {
           </h1>
           <p className="text-xs sm:text-sm text-slate-600">
             {lang === 'te'
-              ? '61 IFMIS ట్యుటోరియల్ వీడియోలు, 16 సులువైన స్లైడ్ గైడ్‌లు & చెక్‌లిస్ట్‌లు ఒకే చోట.'
-              : '61 official IFMIS Tutorial Videos, 16 simple slide guides & treasury checklists in one calm catalogue.'}
+              ? '61 IFMIS ట్రైనింగ్ వీడియోలు (క్రెడిట్: Pixelvide / Vimeo), 16 సులువైన స్లైడ్ గైడ్‌లు & చెక్‌లిస్ట్‌లు ఒకే చోట.'
+              : '61 embedded IFMIS training videos (credit: Pixelvide / Vimeo), 16 simple slide guides & treasury checklists in one calm catalogue.'}
           </p>
         </div>
       </div>

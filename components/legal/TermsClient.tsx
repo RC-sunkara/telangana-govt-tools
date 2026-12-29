@@ -32,6 +32,16 @@ export default function TermsClient() {
             <p>
               డిసెంబర్ 2029 వరకు ఈ వెబ్‌సైట్‌లోని అన్ని సేవలు పూర్తిగా ఉచితం (<strong>FOUNDING_FREE_3YR</strong>).
             </p>
+            <section className="pt-2 border-t border-slate-300/60 space-y-2">
+              <h2 className="text-lg font-bold text-slate-900">కాపీరైట్ &amp; తొలగింపు విజ్ఞప్తి (Takedown Notice)</h2>
+              <p>
+                ఈ సైట్‌లోని క్యాలిక్యులేటర్లు, లేఖ టెంప్లేట్లు &amp; తెలుగు/ఇంగ్లీష్ సారాంశాలు మా స్వంత రచనలు.
+                ప్రభుత్వ PDF మాన్యువల్స్‌ను మేము నిల్వ చేయము — అవి నేరుగా సంబంధిత <strong>.gov.in</strong> సైట్లలో తెరుచుకుంటాయి.
+                IFMIS వీడియోలు Pixelvide/Vimeo ద్వారా ఎంబెడ్ చేయబడ్డాయి; NEHS ఆసుపత్రి జాబితా EHCT (nehs.telangana.gov.in)
+                మూలంతో వ్యక్తిగత ఫోన్ నంబర్లు లేకుండా ప్రదర్శించబడుతుంది. ఏదైనా హక్కుదారుకు అభ్యంతరం ఉంటే{' '}
+                <strong>rohith.chandra0@gmail.com</strong> కు మెయిల్ చేయండి — 48–72 గంటల్లో సమీక్షించి సవరిస్తాము లేదా తొలగిస్తాము.
+              </p>
+            </section>
           </div>
         ) : (
           <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -49,6 +59,19 @@ export default function TermsClient() {
               All learning resources on this site are provided free of charge (<strong>FOUNDING_FREE_3YR</strong> mode
               through December 2029) without warranties of any kind.
             </p>
+            <section className="pt-2 border-t border-slate-300/60 space-y-2">
+              <h2 className="text-lg font-bold text-slate-900">Copyright &amp; Takedown Notice</h2>
+              <p>
+                Original calculators, UI, letter builders, and bilingual summaries on <strong>tgdesk.in</strong> belong
+                to this independent portal. We do <strong>not</strong> host third-party government PDFs—official manual
+                buttons link directly to the issuing <strong>.gov.in</strong> portals (Dr. MCR HRD Institute and DTA
+                Telangana). Embedded IFMIS training videos remain the property of their creators (credit: Pixelvide /
+                Vimeo), and institutional NEHS hospital listings are reproduced with attribution from Employee Health
+                Care Trust (<strong>nehs.telangana.gov.in</strong>) with all personal staff contacts excluded. Rights
+                holders requesting attribution updates, corrections, or removal may contact{' '}
+                <strong>rohith.chandra0@gmail.com</strong>; valid requests are reviewed and actioned within 48–72 hours.
+              </p>
+            </section>
           </div>
         )}
       </article>

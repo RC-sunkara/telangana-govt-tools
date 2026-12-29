@@ -9,6 +9,7 @@ export type OfficialPdfCategory =
 export interface OfficialGovtPdf {
   id: string;
   fileName: string;
+  sourceUrl: string;
   sizeMb: string;
   category: OfficialPdfCategory;
   sourceOrg: string;
@@ -41,6 +42,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-service-2024',
     fileName: 'MCRHRD_Service_Matters_2024.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Reading%20Material/service%20matters%20revised%202024.pdf',
     sizeMb: '8.83 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -64,6 +66,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-om-2024',
     fileName: 'MCRHRD_Office_Management_2024.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Reading%20Material/1.Final%20OM%20Book%20with%20cover%20Page%2005.08.2024.pdf',
     sizeMb: '14.73 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -87,6 +90,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-fr',
     fileName: 'MCRHRD_Fundamental_Rules.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/DVD%20Material/Fundamental%20Rules.pdf',
     sizeMb: '12.51 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -109,6 +113,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-conduct',
     fileName: 'MCRHRD_Conduct_Rules.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/DVD%20Material/Conduct%20Rules.pdf',
     sizeMb: '4.26 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -131,6 +136,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-sub-service',
     fileName: 'MCRHRD_State_Subordinate_Service_Rules.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/DVD%20Material/State%20and%20Subordinate%20service%20Rules.pdf',
     sizeMb: '2.06 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -143,6 +149,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-cca',
     fileName: 'MCRHRD_Disciplinary_Vigilance_CCA.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Reading%20Material/Disciplinary%20&%20Vigilance%20Procedures.pdf',
     sizeMb: '7.10 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -155,6 +162,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-dom',
     fileName: 'MCRHRD_District_Office_Manual.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/DVD%20Material/District_Office_Manual.pdf',
     sizeMb: '0.83 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -167,6 +175,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-dom-noting',
     fileName: 'MCRHRD_DOM_Noting_Drafting.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/twd/ITP-%20MINISTERIAL%20STAFF/ITP-%20Ministerial%20Staff%20(TW-%20%20Trainee%20Material%20on%20%20District%20Office%20Manual-%20Noting%20&%20Drafting.pdf',
     sizeMb: '1.45 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -179,6 +188,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-secretariat',
     fileName: 'MCRHRD_Secretariat_Procedures.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Reading%20Material/Secretariat%20Procedures.pdf',
     sizeMb: '7.31 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -191,6 +201,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-ta',
     fileName: 'MCRHRD_Travelling_Allowance_Rules.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/DVD%20Material/Travelling%20Allowance%20Rules.pdf',
     sizeMb: '1.49 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -203,6 +214,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-ddo-fm',
     fileName: 'MCRHRD_Financial_Mgmt_DDOs.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Reading%20Material/Financial_Management%20for%20Drawing%20&%20Disbursing%20Officers.pdf',
     sizeMb: '5.65 MB',
     category: 'codes-manuals',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -215,6 +227,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-budget',
     fileName: 'MCRHRD_Budget_Matters.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/DVD%20Material/Budget_Matters.pdf',
     sizeMb: '1.18 MB',
     category: 'codes-manuals',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -227,6 +240,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-fincode',
     fileName: 'MCRHRD_Financial_Code.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/DVD%20Material/Financial%20Code.pdf',
     sizeMb: '1.44 MB',
     category: 'codes-manuals',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -239,6 +253,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-pay-accounts',
     fileName: 'MCRHRD_Pay_Accounts_Manual.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Departmental%20Manual/Pay&Accounts.pdf',
     sizeMb: '2.44 MB',
     category: 'dept-admin',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -251,6 +266,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-revenue',
     fileName: 'MCRHRD_Revenue_Administration.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Reading%20Material/Revenue%20Administration.pdf',
     sizeMb: '5.69 MB',
     category: 'dept-admin',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -263,6 +279,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-village',
     fileName: 'MCRHRD_Village_Administration.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Reading%20Material/Village_Administration.pdf',
     sizeMb: '7.27 MB',
     category: 'dept-admin',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -275,6 +292,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-municipal-acc',
     fileName: 'MCRHRD_Municipal_Accounts_Manual.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Accounts%20Manual/Andhra%20Pradesh%20Municipal%20Accounts%20Manual.pdf',
     sizeMb: '2.23 MB',
     category: 'dept-admin',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -287,6 +305,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-pr-eng',
     fileName: 'MCRHRD_PR_Engineering_Manual.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Departmental%20Manual/Panchayat_Raj_Engineering.pdf',
     sizeMb: '3.09 MB',
     category: 'dept-admin',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -299,6 +318,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-dept-codes',
     fileName: 'MCRHRD_TG_Dept_Codes_2024.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/download/Department%20codes%20updated%2015%20May%202024.pdf',
     sizeMb: '0.42 MB',
     category: 'dept-admin',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -312,6 +332,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-core-telugu',
     fileName: 'MCRHRD_Core_Training_Telugu.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/images/publications/Reading%20Material/Core%20Training%20Manual%20(Telugu).pdf',
     sizeMb: '10.70 MB',
     category: 'telugu-rti',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -324,6 +345,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-rti-en',
     fileName: 'MCRHRD_RTI_Act_Rules_EN.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/download/publications/RTI%20NEW%20BOOKS/The%20Right%20to%20information%20Act-A%20Handbook%20for%20Public%20Authorities-Revised%20Edition%202022.pdf',
     sizeMb: '3.62 MB',
     category: 'telugu-rti',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -336,6 +358,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'mcr-rti-te',
     fileName: 'MCRHRD_RTI_Act_Rules_TE.pdf',
+    sourceUrl: 'https://www.mcrhrdi.gov.in/download/publications/RTI%20NEW%20BOOKS/Samachara%20Hakku%20Chattam-Poura%20Samachara%20Adhikari%20Karadeepika%20(The%20RTI%20Act%20Handbook%20for%20PIOs%20(Telugu))-Revised%20Edition%202022.pdf',
     sizeMb: '2.94 MB',
     category: 'telugu-rti',
     sourceOrg: 'Dr. MCR HRD Institute (mcrhrdi.gov.in)',
@@ -350,6 +373,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'treasury-code',
     fileName: 'Treasury-code.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/Treasury-code.pdf',
     sizeMb: '2.65 MB',
     category: 'codes-manuals',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -362,6 +386,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'financial-code',
     fileName: 'financial_code.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/financial_code.pdf',
     sizeMb: '1.83 MB',
     category: 'codes-manuals',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -374,6 +399,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'dta-manual',
     fileName: 'DTADepartmentalManual.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/DTADepartmentalManual.pdf',
     sizeMb: '9.63 MB',
     category: 'codes-manuals',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -386,6 +412,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'bills-guide',
     fileName: 'bills.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/bills.pdf',
     sizeMb: '1.94 MB',
     category: 'codes-manuals',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -398,6 +425,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'budget-guide',
     fileName: 'budget.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/budget.pdf',
     sizeMb: '1.43 MB',
     category: 'codes-manuals',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -410,6 +438,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'annual-property',
     fileName: 'AnnualProperty.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/AnnualProperty.pdf',
     sizeMb: '0.75 MB',
     category: 'mcrhrd-core',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -422,6 +451,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'pension-qa',
     fileName: 'question_AnswersonPensionrules.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/question_AnswersonPensionrules.PDF',
     sizeMb: '6.92 MB',
     category: 'pension-pay',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -434,6 +464,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'pension-gist',
     fileName: 'Gist_Of_Govt_Orders_on_Pension_Disbursement.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/Gist_Of_Govt_Orders_on_Pension_Disbursement.pdf',
     sizeMb: '2.74 MB',
     category: 'pension-pay',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -446,6 +477,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'family-pension',
     fileName: 'ClarificationonpamentofFamilypension.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/ClarificationonpamentofFamilypension.pdf',
     sizeMb: '0.96 MB',
     category: 'pension-pay',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -458,6 +490,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'prc-gpf',
     fileName: 'PRC2020andDedutionofGPF.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/PRC2020andDedutionofGPF.pdf',
     sizeMb: '1.27 MB',
     category: 'pension-pay',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -470,6 +503,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'hra-amendment',
     fileName: 'HRAAmendment.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/HRAAmendment.pdf',
     sizeMb: '0.18 MB',
     category: 'pension-pay',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -482,6 +516,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'cps-memo-2025',
     fileName: 'CPS_Cir_Memo_Dt23-06-2025.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/CPS_Cir_Memo_Dt23-06-2025.pdf',
     sizeMb: '1.92 MB',
     category: 'pension-pay',
     yearTag: 'June 2025',
@@ -495,6 +530,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'income-tax',
     fileName: 'IncomeTaxdeduction.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/IncomeTaxdeduction.pdf',
     sizeMb: '0.75 MB',
     category: 'tax-gst-ehs',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -507,6 +543,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'tds-gst',
     fileName: 'tds_on_gst_by_ddo.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/tds_on_gst_by_ddo.pdf',
     sizeMb: '1.67 MB',
     category: 'tax-gst-ehs',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -519,6 +556,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'new-ehs',
     fileName: 'New-EHS.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/New-EHS.pdf',
     sizeMb: '0.97 MB',
     category: 'tax-gst-ehs',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -531,6 +569,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'tsgli-go',
     fileName: '88GOno5TSGLI.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/88GOno5TSGLI.PDF',
     sizeMb: '3.77 MB',
     category: 'tax-gst-ehs',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -543,6 +582,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'eng-tel-phrases',
     fileName: 'eng_tel_phrases.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/eng_tel_phrases.PDF',
     sizeMb: '3.80 MB',
     category: 'telugu-rti',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',
@@ -555,6 +595,7 @@ export const OFFICIAL_TG_PDFS: OfficialGovtPdf[] = [
   {
     id: 'tr-dept-tel',
     fileName: 'TR_Dept_tel.pdf',
+    sourceUrl: 'https://treasury.telangana.gov.in/docs_old/TR_Dept_tel.PDF',
     sizeMb: '0.24 MB',
     category: 'telugu-rti',
     sourceOrg: 'DTA Telangana (treasury.telangana.gov.in)',

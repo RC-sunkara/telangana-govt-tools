@@ -39,11 +39,14 @@ export default function PrivacyPolicyClient() {
               </p>
             </section>
             <section>
-              <h2 className="text-lg font-bold text-slate-900">2. భాష ఎంపిక మాత్రమే మీ బ్రౌజర్‌లో</h2>
+              <h2 className="text-lg font-bold text-slate-900">2. బ్రౌజర్‌లోనే నిల్వ అయ్యే ఐచ్ఛిక సెట్టింగ్‌లు</h2>
               <p className="mt-1">
-                మీరు ఎంచుకున్న భాష (English లేదా తెలుగు) మాత్రమే మీ బ్రౌజర్‌లో గుర్తుంచుకుంటుంది. Word లెటర్
-                టెంప్లేట్లు, ట్యాక్స్ Excel, టైపింగ్ సాధన లేదా క్విజ్‌లో మీరు టైప్ చేసినవన్నీ మీ ఫోన్/కంప్యూటర్‌లోనే ఉంటాయి —
-                పేజీ రీఫ్రెష్ చేస్తే పోతాయి.
+                భాష ఎంపిక (<code className="rounded bg-slate-100 px-1 py-0.5 text-xs">tg_portal_lang</code>),
+                అక్షర పరిమాణం (<code className="rounded bg-slate-100 px-1 py-0.5 text-xs">tg_font_scale_v1</code>),
+                మరియు మీరు సేవ్ చేసిన బుక్‌మార్క్‌లు (<code className="rounded bg-slate-100 px-1 py-0.5 text-xs">tg_saved_videos_v1</code>,{' '}
+                <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">tg_saved_manuals_v1</code>)
+                మీ బ్రౌజర్‌లోనే ఉంటాయి. సాలరీ క్యాలిక్యులేటర్‌లో <em>&quot;ఈ డివైస్‌లో గుర్తుంచుకోండి&quot;</em> ఎంపిక చేస్తేనే{' '}
+                <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">tg_salary_calc_saved_v1</code> సేవ్ అవుతుంది (షేర్డ్ PC లో వాడకండి).
               </p>
             </section>
             <section>
@@ -64,7 +67,15 @@ export default function PrivacyPolicyClient() {
               </p>
             </section>
             <section>
-              <h2 className="text-lg font-bold text-slate-900">5. భద్రతా సూచన</h2>
+              <h2 className="text-lg font-bold text-slate-900">5. థర్డ్-పార్టీ లింకులు &amp; ఎంబెడ్స్</h2>
+              <p className="mt-1">
+                మాన్యువల్స్ బటన్లు అధికారిక <strong>.gov.in</strong> వెబ్‌సైట్లను కొత్త ట్యాబ్‌లో తెరుస్తాయి.
+                IFMIS వీడియోలు <strong>Vimeo</strong> (<code className="rounded bg-slate-100 px-1 py-0.5 text-xs">dnt=1</code>)
+                ద్వారా ప్లే అవుతాయి మరియు ఆసుపత్రి దిశల బటన్లు <strong>Google Maps</strong> ను తెరుస్తాయి. ఆయా సైట్ల ప్రైవసీ పాలసీలు వేరుగా వర్తిస్తాయి.
+              </p>
+            </section>
+            <section>
+              <h2 className="text-lg font-bold text-slate-900">6. భద్రతా సూచన</h2>
               <p className="mt-1">
                 మీ నిజమైన IFMIS పాస్‌వర్డ్, OTP లేదా ఆధార్ వివరాలను ఏ ట్యుటోరియల్ సైట్‌లోనూ ఇవ్వకండి. అసలు బిల్లులన్నీ
                 అధికారిక తెలంగాణ పోర్టల్ <strong>ifmis.telangana.gov.in</strong> లో మాత్రమే వేయండి.
@@ -84,10 +95,16 @@ export default function PrivacyPolicyClient() {
             <section>
               <h2 className="text-lg font-bold text-slate-900">2. Local-Only Browser Preferences</h2>
               <p className="mt-1">
-                Only your UI language choice (English or తెలుగు) is stored locally inside your browser&apos;s{' '}
-                <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">localStorage</code>. Any text you type
-                into Secretariat Word templates, Income Tax Excel, Typing Master, or quizzes stays strictly inside your
-                device memory and clears on refresh.
+                Strictly non-personal UI preferences are saved locally in your browser&apos;s{' '}
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">localStorage</code>: language choice (
+                <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">tg_portal_lang</code>), text size (
+                <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">tg_font_scale_v1</code>), and optional
+                bookmarks (<code className="rounded bg-slate-100 px-1 py-0.5 text-xs">tg_saved_videos_v1</code>,{' '}
+                <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">tg_saved_manuals_v1</code>). Salary
+                calculator inputs (<code className="rounded bg-slate-100 px-1 py-0.5 text-xs">tg_salary_calc_saved_v1</code>)
+                are saved <strong>only</strong> if you opt in with &quot;Remember on this device&quot;. Word letters,
+                tax sheets, Typing Master, NEHS PIN searches, and quizzes stay strictly in device memory and are never
+                uploaded to any server.
               </p>
             </section>
             <section>
@@ -110,7 +127,17 @@ export default function PrivacyPolicyClient() {
               </p>
             </section>
             <section>
-              <h2 className="text-lg font-bold text-slate-900">5. Security Reminder for IFMIS Users</h2>
+              <h2 className="text-lg font-bold text-slate-900">5. External Links &amp; Third-Party Embeds</h2>
+              <p className="mt-1">
+                Official manual links open authoritative <strong>.gov.in</strong> portals in a new tab (we do not host
+                their PDFs). Embedded IFMIS training videos load from <strong>Vimeo</strong> (with{' '}
+                <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">dnt=1</code> enabled) when you press play,
+                and hospital direction buttons open <strong>Google Maps</strong>. Those external services are governed
+                by their own privacy policies.
+              </p>
+            </section>
+            <section>
+              <h2 className="text-lg font-bold text-slate-900">6. Security Reminder for IFMIS Users</h2>
               <p className="mt-1">
                 Never share real IFMIS passwords, OTPs, or Aadhaar details with any third-party site. Only enter
                 official credentials on the genuine Government of Telangana portal:{' '}
