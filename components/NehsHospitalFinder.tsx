@@ -153,54 +153,76 @@ export default function NehsHospitalFinder() {
     }
   };
 
-  const filteredResults = useMemo(() => {
-    if (!hasDirectoryData || !directory) {
-      return { exactPin: [] as NehsHospitalRecord[], districtFallback: [] as NehsHospitalRecord[] };
-    }
-    const cleanPin = pinLookup.pin;
+  const scopedHospitals = useMemo(() => {
+    if (!hasDirectoryData || !directory) return [] as NehsHospitalRecord[];
     const normQuery = query.trim().toLowerCase();
-
-    const baseFilter = (h: NehsHospitalRecord) => {
-      if (typeFilter !== 'ALL' && h.type !== typeFilter) return false;
-      if (nabhOnly && !h.nabh) return false;
-      if (districtFilter !== 'ALL' && h.district.toLowerCase() !== districtFilter.toLowerCase()) {
-        return false;
+    return directory.hospitals.filter((h) => {
+      if (districtFilter !== 'ALL') {
+        if (h.district.toLowerCase() !== districtFilter.toLowerCase()) return false;
+      } else if (pinLookup.status === 'matched' && pinLookup.info) {
+        if (!pinLookup.info.districts.some((d) => d.toLowerCase() === h.district.toLowerCase())) {
+          return false;
+        }
       }
       if (normQuery) {
         const hay = `${h.name} ${h.district} ${h.address ?? ''} ${h.specialties ?? ''}`.toLowerCase();
         if (!hay.includes(normQuery)) return false;
       }
       return true;
+    });
+  }, [directory, hasDirectoryData, districtFilter, pinLookup, query]);
+
+  const filterPillCounts = useMemo(() => {
+    const all = scopedHospitals.length;
+    const priv = scopedHospitals.filter((h) => h.type === 'Private').length;
+    const govt = scopedHospitals.filter((h) => h.type === 'Govt').length;
+    const nabhBase = typeFilter === 'ALL' ? scopedHospitals : scopedHospitals.filter((h) => h.type === typeFilter);
+    const nabh = nabhBase.filter((h) => h.nabh).length;
+    return { all, priv, govt, nabh };
+  }, [scopedHospitals, typeFilter]);
+
+  const totalNabhStatewide = useMemo(
+    () => (directory?.hospitals ?? []).filter((h) => h.nabh).length,
+    [directory]
+  );
+
+  const hasActiveFilters =
+    pinInput.length > 0 ||
+    districtFilter !== 'ALL' ||
+    typeFilter !== 'ALL' ||
+    nabhOnly ||
+    query.trim().length > 0;
+
+  const resetAllFilters = () => {
+    setPinInput('');
+    setDistrictFilter('ALL');
+    setAutoDistrictPrefix(null);
+    setTypeFilter('ALL');
+    setNabhOnly(false);
+    setQuery('');
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const filteredResults = useMemo(() => {
+    if (!hasDirectoryData || !directory) {
+      return { exactPin: [] as NehsHospitalRecord[], districtFallback: [] as NehsHospitalRecord[] };
+    }
+    const cleanPin = pinLookup.pin;
+    const passesTypeNabh = (h: NehsHospitalRecord) => {
+      if (typeFilter !== 'ALL' && h.type !== typeFilter) return false;
+      if (nabhOnly && !h.nabh) return false;
+      return true;
     };
 
-    if (cleanPin.length === 6 && pinLookup.status === 'matched') {
-      const exactPin = directory.hospitals.filter((h) => h.pincode === cleanPin && baseFilter(h));
-      const matchedDistricts = new Set(
-        (pinLookup.info?.districts ?? []).map((d) => d.toLowerCase())
-      );
+    const matching = scopedHospitals.filter(passesTypeNabh);
+    if (cleanPin.length === 6 && pinLookup.status === 'matched' && hasStandalonePincodes) {
+      const exactPin = matching.filter((h) => h.pincode === cleanPin);
       const exactIds = new Set(exactPin.map((h) => h.id));
-      const districtFallback = directory.hospitals.filter(
-        (h) =>
-          !exactIds.has(h.id) &&
-          matchedDistricts.has(h.district.toLowerCase()) &&
-          baseFilter(h)
-      );
+      const districtFallback = matching.filter((h) => !exactIds.has(h.id));
       return { exactPin, districtFallback };
     }
-
-    if (pinLookup.status === 'matched' && pinLookup.info) {
-      const matchedDistricts = new Set(pinLookup.info.districts.map((d) => d.toLowerCase()));
-      const districtFallback = directory.hospitals.filter(
-        (h) => matchedDistricts.has(h.district.toLowerCase()) && baseFilter(h)
-      );
-      return { exactPin: [], districtFallback };
-    }
-
-    return {
-      exactPin: [],
-      districtFallback: directory.hospitals.filter(baseFilter),
-    };
-  }, [directory, hasDirectoryData, pinLookup, districtFilter, typeFilter, nabhOnly, query]);
+    return { exactPin: [], districtFallback: matching };
+  }, [directory, hasDirectoryData, scopedHospitals, pinLookup, typeFilter, nabhOnly, hasStandalonePincodes]);
 
   const totalMatches = filteredResults.exactPin.length + filteredResults.districtFallback.length;
   const shownFallback = filteredResults.districtFallback.slice(
@@ -300,7 +322,7 @@ export default function NehsHospitalFinder() {
 
         <label className="block">
           <span className="font-bold text-slate-700">
-            {lang === 'te' ? 'ఆసుపత్రి పేరు / స్పెషాలిటీ' : 'Hospital Name / Specialty'}
+            {lang === 'te' ? 'ఆసుపత్రి పేరు వెతకండి' : 'Hospital Name'}
           </span>
           <input
             type="text"
@@ -309,7 +331,7 @@ export default function NehsHospitalFinder() {
               setQuery(e.target.value);
               setVisibleCount(PAGE_SIZE);
             }}
-            placeholder={lang === 'te' ? 'ఉదా: కార్డియాలజీ, ఏరియా...' : 'e.g., Cardiology, Area...'}
+            placeholder={lang === 'te' ? 'ఉదా: Apollo, Care, Eye, Dental...' : 'e.g., Apollo, Care, Eye, Dental...'}
             disabled={!hasDirectoryData}
             className={`neu-inset mt-1 w-full rounded-xl px-3 py-2.5 min-h-[42px] text-sm ${
               !hasDirectoryData ? 'opacity-60 cursor-not-allowed' : ''
@@ -319,31 +341,39 @@ export default function NehsHospitalFinder() {
 
         <div className="space-y-1">
           <span className="font-bold text-slate-700 block">
-            {lang === 'te' ? 'రకం & NABH' : 'Type & NABH'}
+            {lang === 'te' ? 'రకం & NABH (లైవ్ సంఖ్య)' : 'Type & NABH (Live Count)'}
           </span>
           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            {(['ALL', 'Govt', 'Private'] as const).map((t) => (
+            {([
+              { id: 'ALL' as const, label: lang === 'te' ? 'అన్నీ' : 'All', count: filterPillCounts.all },
+              { id: 'Private' as const, label: 'Private', count: filterPillCounts.priv },
+              { id: 'Govt' as const, label: 'Govt', count: filterPillCounts.govt },
+            ]).map((opt) => (
               <button
-                key={t}
+                key={opt.id}
                 type="button"
+                aria-pressed={typeFilter === opt.id}
                 onClick={() => {
-                  setTypeFilter(t);
+                  setTypeFilter(opt.id);
                   setVisibleCount(PAGE_SIZE);
                 }}
                 disabled={!hasDirectoryData}
                 className={`rounded-lg px-2.5 py-2 min-h-[38px] text-[11px] font-bold transition ${
                   !hasDirectoryData
                     ? 'bg-slate-200/70 text-slate-400 cursor-not-allowed'
-                    : typeFilter === t
+                    : typeFilter === opt.id
                       ? 'bg-slate-900 text-white cursor-pointer'
-                      : 'neu-btn text-slate-700 cursor-pointer'
+                      : opt.id === 'Govt' && opt.count === 0
+                        ? 'bg-sky-50 border border-sky-200 text-sky-800 hover:bg-sky-100 cursor-pointer'
+                        : 'neu-btn text-slate-700 cursor-pointer'
                 }`}
               >
-                {t === 'ALL' ? (lang === 'te' ? 'అన్నీ' : 'All') : t}
+                {hasDirectoryData ? `${opt.label} (${opt.count})` : opt.label}
               </button>
             ))}
             <button
               type="button"
+              aria-pressed={nabhOnly}
               onClick={() => {
                 setNabhOnly((prev) => !prev);
                 setVisibleCount(PAGE_SIZE);
@@ -357,7 +387,7 @@ export default function NehsHospitalFinder() {
                     : 'neu-btn text-slate-700 cursor-pointer'
               }`}
             >
-              NABH
+              {hasDirectoryData ? `NABH (${filterPillCounts.nabh})` : 'NABH'}
             </button>
           </div>
         </div>
@@ -508,16 +538,25 @@ export default function NehsHospitalFinder() {
                   : `Found ${totalMatches} institutional hospital(s) (${filteredResults.exactPin.length} exact PIN match${filteredResults.exactPin.length === 1 ? '' : 'es'})`)
                 : districtFilter !== 'ALL'
                   ? (lang === 'te'
-                    ? `${districtFilter} జిల్లాలో ${totalMatches} ఆసుపత్రులు${pinLookup.pin ? ` (పిన్ ${pinLookup.pin} నుండి ఆటో-సెలెక్ట్)` : ''}`
-                    : `Showing ${totalMatches} hospital(s) in ${districtFilter}${pinLookup.pin ? ` (auto-assigned from PIN ${pinLookup.pin})` : ''}`)
+                    ? `${districtFilter} జిల్లాలో ${totalMatches}${nabhOnly ? ' NABH' : ''}${typeFilter !== 'ALL' ? ` ${typeFilter}` : ''} ఆసుపత్రులు${pinLookup.pin ? ` (పిన్ ${pinLookup.pin} నుండి ఆటో)` : ''}`
+                    : `Showing ${totalMatches}${nabhOnly ? ' NABH' : ''}${typeFilter !== 'ALL' ? ` ${typeFilter}` : ''} hospital(s) in ${districtFilter}${pinLookup.pin ? ` (auto-assigned from PIN ${pinLookup.pin})` : ''}`)
                   : pinLookup.status === 'matched' && pinLookup.info
                     ? (lang === 'te'
-                      ? `పిన్ ${pinLookup.info.prefix}xxx జిల్లాలన్నింటిలో ${totalMatches} ఆసుపత్రులు`
-                      : `Showing ${totalMatches} hospital(s) across all ${pinLookup.info.prefix}xxx districts`)
+                      ? `పిన్ ${pinLookup.info.prefix}xxx జిల్లాలన్నింటిలో ${totalMatches}${nabhOnly ? ' NABH' : ''} ఆసుపత్రులు`
+                      : `Showing ${totalMatches}${nabhOnly ? ' NABH' : ''}${typeFilter !== 'ALL' ? ` ${typeFilter}` : ''} hospital(s) across all ${pinLookup.info.prefix}xxx districts`)
                     : (lang === 'te'
-                      ? `మొత్తం ${totalMatches} ఎంప్యానెల్ ఆసుపత్రులు (వ్యక్తిగత వివరాలు లేవు)`
-                      : `Showing ${totalMatches} empanelled institutional hospital(s) (zero personal staff data)`)}
+                      ? `మొత్తం ${totalMatches}${nabhOnly ? ' NABH' : ''}${typeFilter !== 'ALL' ? ` ${typeFilter}` : ''} ఆసుపత్రులు (వ్యక్తిగత వివరాలు లేవు)`
+                      : `Showing ${totalMatches}${nabhOnly ? ' NABH' : ''}${typeFilter !== 'ALL' ? ` ${typeFilter}` : ''} hospital(s) (zero personal staff data)`)}
             </span>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="neu-btn rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-700 cursor-pointer"
+              >
+                {lang === 'te' ? 'ఫిల్టర్లు రీసెట్' : 'Reset Filters'}
+              </button>
+            )}
           </div>
 
           {filteredResults.exactPin.length > 0 && (
@@ -611,15 +650,104 @@ export default function NehsHospitalFinder() {
           )}
 
           {totalMatches === 0 && (
-            <p className="text-xs text-slate-600">
-              {typeFilter === 'Govt'
-                ? (lang === 'te'
-                  ? 'ఈ పబ్లిక్ ఎంప్యానెల్ జాబితాలో ప్రస్తుతం ప్రైవేట్ ఆసుపత్రులు (788) మాత్రమే ఉన్నాయి. ప్రభుత్వ ఆసుపత్రుల (NIMS, Gandhi, Osmania, ఏరియా/జిల్లా ఆసుపత్రులు) కోసం nehs.telangana.gov.in చూడండి.'
-                  : 'The public EHCT empanelled table currently lists 788 unique private hospitals only. Telangana Government hospitals (e.g., NIMS, Gandhi, Osmania, District & Area Hospitals) are covered separately — check nehs.telangana.gov.in.')
-                : (lang === 'te'
-                  ? 'ఈ ఫిల్టర్లకు సరిపోయే ఆసుపత్రులు లేవు. ఫిల్టర్లను సడలించండి లేదా nehs.telangana.gov.in లో తనిఖీ చేయండి.'
-                  : 'No matching entries for these filters. Broaden your search or verify live status on nehs.telangana.gov.in.')}
-            </p>
+            <div className={`rounded-2xl border p-4 space-y-2.5 text-xs sm:text-sm ${
+              typeFilter === 'Govt'
+                ? 'bg-sky-50 border-sky-200 text-sky-950'
+                : 'bg-amber-50/80 border-amber-200 text-amber-950'
+            }`}>
+              {typeFilter === 'Govt' ? (
+                <>
+                  <p className="font-extrabold">
+                    {lang === 'te'
+                      ? 'ప్రభుత్వ ఆసుపత్రుల జాబితా అధికారిక NEHS టేబుల్‌లోనే ప్రస్తుతం 0గా ఉంది'
+                      : 'The official NEHS public table currently returns 0 Government hospital rows'}
+                  </p>
+                  <p className="text-xs leading-relaxed">
+                    {lang === 'te'
+                      ? 'nehs.telangana.gov.in/hospitals/empanelled-list లో ప్రస్తుతం 788 ప్రైవేట్ ఆసుపత్రులు మాత్రమే ఉన్నాయి (Govt ఫిల్టర్ అక్కడ కూడా "No Hospitals Found" చూపిస్తుంది). NIMS, Gandhi, Osmania, Niloufer, MGM వరంగల్, జిల్లా & ఏరియా ఆసుపత్రులు వేరుగా కవర్ అవుతాయి.'
+                      : 'Even on nehs.telangana.gov.in/hospitals/empanelled-list, selecting "Govt" currently returns "No Hospitals Found" (788 unique Private entries only). Major Telangana Government hospitals — NIMS, Gandhi, Osmania, Niloufer, MGM Warangal, District & Area Hospitals — are covered separately.'}
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTypeFilter('Private');
+                        setVisibleCount(PAGE_SIZE);
+                      }}
+                      className="neu-btn-emerald rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer"
+                    >
+                      {lang === 'te'
+                        ? `ప్రైవేట్ ఆసుపత్రులు చూపించు (${filterPillCounts.priv})`
+                        : `Show Private Hospitals (${filterPillCounts.priv})`}
+                    </button>
+                    <a
+                      href="https://nehs.telangana.gov.in/hospitals/empanelled-list"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="neu-btn rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 inline-flex items-center"
+                    >
+                      {lang === 'te' ? 'అధికారిక NEHS పోర్టల్ ↗' : 'Check Official NEHS Portal ↗'}
+                    </a>
+                  </div>
+                </>
+              ) : nabhOnly ? (
+                <>
+                  <p className="font-extrabold">
+                    {lang === 'te'
+                      ? `${districtFilter !== 'ALL' ? `${districtFilter} జిల్లాలో ` : ''}NABH ఆసుపత్రులు 0 ఉన్నాయి (రాష్ట్రవ్యాప్తంగా మొత్తం ${totalNabhStatewide} మాత్రమే)`
+                      : `0 NABH-accredited listings${districtFilter !== 'ALL' ? ` in ${districtFilter}` : ''} (${totalNabhStatewide} statewide)`}
+                  </p>
+                  <p className="text-xs leading-relaxed">
+                    {lang === 'te'
+                      ? 'ప్రస్తుత అధికారిక జాబితాలో NABH ఆసుపత్రులు 6 జిల్లాల్లో మాత్రమే ఉన్నాయి: Hyderabad (21), Ranga Reddy (12), Medchal-Malkajgiri (2), Hanumakonda (1), Khammam (1), Siddipet (1).'
+                      : 'In the current official list, NABH hospitals appear in 6 districts: Hyderabad (21), Ranga Reddy (12), Medchal-Malkajgiri (2), Hanumakonda (1), Khammam (1), and Siddipet (1).'}
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDistrictFilter('ALL');
+                        setPinInput('');
+                        setAutoDistrictPrefix(null);
+                        setTypeFilter('ALL');
+                        setQuery('');
+                        setVisibleCount(PAGE_SIZE);
+                      }}
+                      className="neu-btn-emerald rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer"
+                    >
+                      {lang === 'te'
+                        ? `అన్ని ${totalNabhStatewide} NABH ఆసుపత్రులు చూపించు`
+                        : `Show all ${totalNabhStatewide} NABH hospitals`}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNabhOnly(false);
+                        setVisibleCount(PAGE_SIZE);
+                      }}
+                      className="neu-btn rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 cursor-pointer"
+                    >
+                      {lang === 'te' ? 'NABH ఫిల్టర్ తీసివేయి' : 'Clear NABH Filter'}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs">
+                    {lang === 'te'
+                      ? 'ఈ ఫిల్టర్లకు సరిపోయే ఆసుపత్రులు లేవు.'
+                      : 'No matching entries for these filters.'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={resetAllFilters}
+                    className="neu-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-800 cursor-pointer"
+                  >
+                    {lang === 'te' ? 'అన్నీ రీసెట్' : 'Reset All Filters'}
+                  </button>
+                </div>
+              )}
+            </div>
           )}
 
           {totalMatches > visibleCount && (
