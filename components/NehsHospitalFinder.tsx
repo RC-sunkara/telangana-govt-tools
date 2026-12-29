@@ -35,6 +35,7 @@ export interface NehsHospitalRecord {
   address?: string;
   pincode?: string;
   specialties?: string;
+  sourceTag?: 'govt-reference';
 }
 
 interface NehsDirectoryPayload {
@@ -74,7 +75,7 @@ export default function NehsHospitalFinder() {
     const loadDirectory = async () => {
       setLoading(true);
       try {
-        const res = await fetch('/data/nehs-hospitals.json?v=2026-12-28-788', {
+        const res = await fetch('/data/nehs-hospitals.json?v=2026-12-29-847', {
           cache: 'no-cache',
         });
         if (!res.ok) return;
@@ -558,6 +559,24 @@ export default function NehsHospitalFinder() {
               </button>
             )}
           </div>
+
+          {typeFilter === 'Govt' && totalMatches > 0 && (
+            <div className="rounded-2xl bg-sky-50 border border-sky-200 px-4 py-2.5 text-xs text-sky-950 flex flex-wrap items-center justify-between gap-2">
+              <span>
+                {lang === 'te'
+                  ? 'తెలంగాణ ప్రభుత్వ ఆసుపత్రులు (DME/TVVP రిఫరెన్స్ — 33 జిల్లాలు). అడ్మిషన్ ముందు NEHS క్యాష్‌లెస్ డెస్క్ ఉన్నదో లేదో నిర్ధారించుకోండి లేదా 104 కు కాల్ చేయండి.'
+                  : 'Telangana Govt public hospitals (DME/TVVP reference across 33 districts; nehs.telangana.gov.in lists Private rows separately). Confirm active NEHS desk on arrival or call 104.'}
+              </span>
+              <a
+                href="https://nehs.telangana.gov.in/hospitals/empanelled-list"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-extrabold text-sky-900 underline underline-offset-2 shrink-0"
+              >
+                {lang === 'te' ? 'అధికారిక పోర్టల్ ↗' : 'Official Portal ↗'}
+              </a>
+            </div>
+          )}
 
           {filteredResults.exactPin.length > 0 && (
             <div className="space-y-2">
