@@ -389,10 +389,10 @@ export default function NehsHospitalFinder() {
                   !hasDirectoryData
                     ? 'bg-slate-200/70 text-slate-400 cursor-not-allowed'
                     : typeFilter === opt.id
-                      ? 'bg-slate-900 text-white cursor-pointer'
+                      ? 'neu-btn-slate text-white cursor-pointer'
                       : opt.id === 'Govt' && opt.count === 0
                         ? 'bg-sky-50 border border-sky-200 text-sky-800 hover:bg-sky-100 cursor-pointer'
-                        : 'neu-btn text-slate-700 cursor-pointer'
+                        : 'neu-chip text-slate-700 cursor-pointer'
                 }`}
               >
                 {hasDirectoryData ? `${opt.label} (${opt.count})` : opt.label}
@@ -410,8 +410,8 @@ export default function NehsHospitalFinder() {
                 !hasDirectoryData
                   ? 'bg-slate-200/70 text-slate-400 cursor-not-allowed'
                   : nabhOnly
-                    ? 'bg-emerald-700 text-white cursor-pointer'
-                    : 'neu-btn text-slate-700 cursor-pointer'
+                    ? 'neu-pressed cursor-pointer'
+                    : 'neu-chip text-slate-700 cursor-pointer'
               }`}
             >
               {hasDirectoryData ? `NABH (${filterPillCounts.nabh})` : 'NABH'}
@@ -436,10 +436,10 @@ export default function NehsHospitalFinder() {
             key={sample.pin}
             type="button"
             onClick={() => handlePinChange(sample.pin)}
-            className={`rounded-lg border px-2.5 py-1 font-semibold cursor-pointer transition ${
+            className={`rounded-lg px-2.5 py-1 font-semibold cursor-pointer transition ${
               pinInput === sample.pin
-                ? 'bg-emerald-700 border-emerald-700 text-white'
-                : 'bg-white/70 hover:bg-white border-slate-200/90 text-slate-700'
+                ? 'neu-btn-emerald text-white'
+                : 'neu-chip text-slate-700'
             }`}
           >
             {sample.label}
@@ -488,10 +488,10 @@ export default function NehsHospitalFinder() {
                       setDistrictFilter(dist);
                       setVisibleCount(PAGE_SIZE);
                     }}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer transition border ${
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer transition ${
                       active
-                        ? 'bg-emerald-700 text-white border-emerald-700'
-                        : 'bg-white text-slate-800 border-slate-300 hover:bg-emerald-50'
+                        ? 'neu-pressed'
+                        : 'neu-chip'
                     }`}
                   >
                     {hasDirectoryData ? `${dist} (${cnt})` : dist}
@@ -505,10 +505,10 @@ export default function NehsHospitalFinder() {
                     setDistrictFilter('ALL');
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer transition border ${
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer transition ${
                     districtFilter === 'ALL'
-                      ? 'bg-slate-900 text-white border-slate-900'
-                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                      ? 'neu-btn-slate text-white'
+                      : 'neu-chip'
                   }`}
                 >
                   {lang === 'te'
@@ -536,7 +536,7 @@ export default function NehsHospitalFinder() {
                   href={buildGoogleMapsUrl(`NEHS Wellness Centre ${wc}`, wc)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg bg-white hover:bg-sky-50 border border-sky-200 px-2.5 py-1 text-xs font-bold text-sky-900 transition"
+                  className="neu-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-sky-900 transition"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                   <span>{wc}</span>
@@ -611,7 +611,7 @@ export default function NehsHospitalFinder() {
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {filteredResults.exactPin.map((h) => (
-                  <article key={h.id} className="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3.5 space-y-1.5 text-xs">
+                  <article key={h.id} className="neu-raised-sm rounded-2xl p-3.5 space-y-1.5 text-xs">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h4 className="font-extrabold text-slate-900">{h.name}</h4>
                       <div className="flex gap-1 shrink-0">
@@ -634,7 +634,7 @@ export default function NehsHospitalFinder() {
                         href={buildGoogleMapsUrl(h.name, h.district)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-300 px-2.5 py-1 text-[11px] font-bold text-emerald-900 transition shrink-0"
+                        className="neu-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold text-emerald-900 transition shrink-0"
                       >
                         <Navigation className="h-3 w-3" aria-hidden="true" />
                         <span>{lang === 'te' ? 'గూగుల్ మ్యాప్స్' : 'Google Maps'}</span>
@@ -657,7 +657,7 @@ export default function NehsHospitalFinder() {
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {shownFallback.map((h) => (
-                  <article key={h.id} className="neu-inset-sm rounded-2xl p-3.5 space-y-1.5 text-xs">
+                  <article key={h.id} className="neu-raised-sm rounded-2xl p-3.5 space-y-1.5 text-xs">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h4 className="font-extrabold text-slate-900">{h.name}</h4>
                       <div className="flex gap-1 shrink-0">
@@ -680,7 +680,7 @@ export default function NehsHospitalFinder() {
                         href={buildGoogleMapsUrl(h.name, h.district)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300/90 px-2.5 py-1 text-[11px] font-bold text-slate-800 transition shrink-0"
+                        className="neu-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-800 transition shrink-0"
                       >
                         <Navigation className="h-3 w-3 text-emerald-700" aria-hidden="true" />
                         <span>{lang === 'te' ? 'గూగుల్ మ్యాప్స్' : 'Google Maps'}</span>
@@ -905,7 +905,7 @@ export default function NehsHospitalFinder() {
               key={num}
               type="button"
               onClick={() => copyHelpline(num)}
-              className="inline-flex items-center gap-1 rounded-lg bg-white/90 hover:bg-white border border-amber-300 px-2.5 py-1 text-[11px] font-extrabold text-amber-950 cursor-pointer"
+              className="neu-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-extrabold text-amber-950 cursor-pointer"
             >
               {copiedPhone === num ? <Check className="h-3 w-3 text-emerald-700" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
               <span>{copiedPhone === num ? (lang === 'te' ? `${num} కాపీ అయింది` : `${num} Copied`) : num === '7042420033' ? '7042420033 (Press 5)' : '104'}</span>

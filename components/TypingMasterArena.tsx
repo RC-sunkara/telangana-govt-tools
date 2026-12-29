@@ -197,10 +197,10 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
               key={sec}
               type="button"
               onClick={() => resetArena(sec)}
-              className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold border transition cursor-pointer ${
+              className={`neu-btn px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold transition cursor-pointer ${
                 durationSec === sec
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400'
+                  ? 'neu-btn-slate text-white'
+                  : 'text-slate-700'
               }`}
             >
               {sec / 60}m ({sec}s)
@@ -221,10 +221,10 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
             key={m.id}
             type="button"
             onClick={() => resetArena(durationSec, m.id)}
-            className={`px-4 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
+            className={`neu-btn px-4 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
               mode === m.id
-                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-500'
+                ? 'neu-btn-emerald text-white'
+                : 'text-slate-700'
             }`}
           >
             {lang === 'te' ? m.te : m.en}
@@ -247,10 +247,10 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
               key={lvl.level}
               type="button"
               onClick={() => resetArena(durationSec, 'levels', i)}
-              className={`px-3 py-2 min-h-[44px] rounded-xl text-xs font-bold border cursor-pointer transition ${
+              className={`neu-btn px-3 py-2 min-h-[44px] rounded-xl text-xs font-bold cursor-pointer transition ${
                 levelIdx === i
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400'
+                  ? 'neu-btn-slate text-white'
+                  : 'text-slate-700'
               }`}
             >
               {lang === 'te' ? lvl.titleTE : lvl.title} ({lvl.targetWpm} WPM)
@@ -266,10 +266,10 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
               key={d.id}
               type="button"
               onClick={() => resetArena(durationSec, 'telugu', levelIdx, i)}
-              className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold border cursor-pointer transition ${
+              className={`neu-btn px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold cursor-pointer transition ${
                 teIdx === i
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400'
+                  ? 'neu-btn-slate text-white'
+                  : 'text-slate-700'
               }`}
             >
               {d.title}
@@ -298,7 +298,7 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
               setRunning(false);
               setFinished(false);
             }}
-            className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm"
+            className="neu-inset w-full rounded-xl px-3.5 py-2 text-xs sm:text-sm"
           />
         </div>
       )}
@@ -311,15 +311,15 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
           </p>
           <p className="text-xl font-extrabold">{timeLeft}s</p>
         </div>
-        <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+        <div className="neu-inset-sm rounded-xl p-3">
           <p className="text-[11px] font-semibold text-emerald-700">WPM</p>
           <p className="text-xl font-extrabold text-emerald-950">{wpm}</p>
         </div>
-        <div className="rounded-xl bg-sky-50 border border-sky-200 p-3">
+        <div className="neu-inset-sm rounded-xl p-3">
           <p className="text-[11px] font-semibold text-sky-700">CPM</p>
           <p className="text-xl font-extrabold text-sky-950">{cpm}</p>
         </div>
-        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+        <div className="neu-inset-sm rounded-xl p-3">
           <p className="text-[11px] font-semibold text-slate-600">
             {lang === 'te' ? 'ఖచ్చితత్వం' : 'Accuracy'}
           </p>
@@ -328,7 +328,7 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
             <span className="text-xs font-semibold text-rose-600">({errorCount})</span>
           </p>
         </div>
-        <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 col-span-2 sm:col-span-1">
+        <div className="neu-inset-sm rounded-xl p-3 col-span-2 sm:col-span-1">
           <p className="text-[11px] font-semibold text-amber-800">
             {lang === 'te' ? 'రేటింగ్' : 'Rating'}
           </p>
@@ -347,7 +347,7 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
       {/* Live Character-by-Character Target Passage */}
       <div
         onClick={() => inputRef.current?.focus()}
-        className="rounded-xl bg-slate-50 border border-slate-300 p-3.5 sm:p-5 text-sm sm:text-base lg:text-lg leading-relaxed font-mono break-words select-none cursor-text"
+        className="neu-inset rounded-xl p-3.5 sm:p-5 text-sm sm:text-base lg:text-lg leading-relaxed font-mono break-words select-none cursor-text"
         aria-label="Typing target passage"
       >
         {targetPassage.split('').map((ch, idx) => {
@@ -388,7 +388,7 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
             ? 'టైమర్ ప్రారంభించడానికి పై వాక్యాన్ని ఇక్కడ టైప్ చేయడం మొదలుపెట్టండి...'
             : 'Start typing the passage above to begin the timer automatically...'
         }
-        className="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-mono focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+        className="neu-inset w-full rounded-xl px-4 py-3 text-base font-mono"
       />
 
       {/* Result & Controls */}
@@ -405,7 +405,7 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
         <button
           type="button"
           onClick={() => resetArena(durationSec)}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold text-white cursor-pointer"
+          className="neu-btn-slate inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold text-white cursor-pointer"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
           <span>{finished ? (lang === 'te' ? 'మళ్ళీ సాధన చేయండి' : 'Practice Again') : lang === 'te' ? 'రీసెట్' : 'Reset'}</span>
@@ -425,7 +425,7 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
           <button
             type="button"
             onClick={() => resetArena(durationSec)}
-            className="px-4 py-2 min-h-[40px] rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer"
+            className="neu-btn-emerald px-4 py-2 min-h-[40px] rounded-lg text-xs font-bold cursor-pointer"
           >
             {lang === 'te' ? 'కొత్త రౌండ్' : 'Start New Round'}
           </button>
@@ -434,7 +434,7 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
 
       {/* Next-Key Visual Keyboard Guide (hidden in compact mode or Telugu script) */}
       {!compact && mode !== 'telugu' && (
-        <div className="hidden sm:block rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+        <div className="neu-inset-sm hidden sm:block rounded-xl p-4 space-y-2">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 text-center">
             {lang === 'te' ? 'తదుపరి కీ సూచిక (Next Key Guide)' : 'Next-Key Visual Guide'}
           </p>
@@ -448,8 +448,8 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
                       key={k}
                       className={`h-9 w-9 rounded-lg border flex items-center justify-center text-xs font-bold uppercase transition ${
                         isNext
-                          ? 'bg-amber-400 border-amber-500 text-slate-950 scale-110 shadow-sm'
-                          : 'bg-white border-slate-200 text-slate-600'
+                          ? 'bg-amber-400 border-amber-500 text-slate-950 scale-110'
+                          : 'neu-chip text-slate-600'
                       }`}
                     >
                       {k}
@@ -462,8 +462,8 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
               <div
                 className={`h-9 w-64 rounded-lg border flex items-center justify-center text-xs font-bold uppercase transition ${
                   !finished && nextChar === ' '
-                    ? 'bg-amber-400 border-amber-500 text-slate-950 shadow-sm'
-                    : 'bg-white border-slate-200 text-slate-500'
+                    ? 'bg-amber-400 border-amber-500 text-slate-950'
+                    : 'neu-chip text-slate-500'
                 }`}
               >
                 SPACE
@@ -475,7 +475,7 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
 
       {/* Daily Practice Routine (Session-only) */}
       {!compact && (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+        <div className="neu-inset-sm rounded-xl p-4 space-y-2.5">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
             {lang === 'te'
               ? 'రోజువారీ 10-నిమిషాల టైపింగ్ రొటీన్ (ఈ సెషన్ మాత్రమే)'
@@ -491,10 +491,10 @@ export default function TypingMasterArena({ compact = false }: TypingMasterArena
                   onClick={() =>
                     setDailyChecks((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
                   }
-                  className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 text-left text-xs min-h-[44px] transition cursor-pointer ${
+                  className={`flex items-start gap-2 rounded-xl px-3 py-2.5 text-left text-xs min-h-[44px] transition cursor-pointer ${
                     checked
-                      ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold'
-                      : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-400'
+                      ? 'neu-pressed text-emerald-950 font-semibold'
+                      : 'neu-chip text-slate-700'
                   }`}
                 >
                   {checked ? (

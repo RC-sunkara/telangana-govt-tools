@@ -66,7 +66,7 @@ export default function PdfReaderModal({ pdf, onClose }: PdfReaderModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex flex-col w-full max-w-2xl max-h-[90vh] rounded-3xl border border-slate-700 bg-white shadow-2xl overflow-hidden">
+      <div className="flex flex-col w-full max-w-2xl max-h-[90vh] rounded-3xl neu-surface border border-white/70 shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="flex items-start justify-between gap-3 bg-slate-900 px-5 py-4 text-white shrink-0">
           <div className="min-w-0 flex-1 space-y-1.5">
@@ -123,7 +123,7 @@ export default function PdfReaderModal({ pdf, onClose }: PdfReaderModalProps) {
             </div>
           )}
 
-          <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm space-y-1.5">
+          <div className="neu-inset-sm rounded-2xl p-4 text-xs sm:text-sm space-y-1.5">
             <p>
               <strong>{lang === 'te' ? 'పరీక్ష కోడ్‌లు / ఉపయోగం: ' : 'Useful For: '}</strong>
               {pdf.usedForTests}
@@ -151,7 +151,7 @@ export default function PdfReaderModal({ pdf, onClose }: PdfReaderModalProps) {
               href={pdf.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 min-h-[46px] text-xs sm:text-sm font-extrabold transition"
+              className="neu-btn-emerald flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 min-h-[46px] text-xs sm:text-sm font-extrabold"
             >
               <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
@@ -163,7 +163,7 @@ export default function PdfReaderModal({ pdf, onClose }: PdfReaderModalProps) {
             <button
               type="button"
               onClick={handleCopyUrl}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 px-4 py-3 min-h-[46px] text-xs font-bold cursor-pointer transition"
+              className="neu-btn inline-flex items-center justify-center gap-1.5 rounded-xl text-slate-800 px-4 py-3 min-h-[46px] text-xs font-bold cursor-pointer"
             >
               {copied ? (
                 <>

@@ -17,7 +17,7 @@ export default function AnonymousQuizPanel() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="neu-raised flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl p-5">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-800 shrink-0">
             <Award className="h-6 w-6" aria-hidden="true" />
@@ -46,7 +46,7 @@ export default function AnonymousQuizPanel() {
           <button
             type="button"
             onClick={() => setAnswers({})}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-900 hover:text-white min-h-[44px] transition-colors cursor-pointer"
+            className="neu-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 min-h-[44px] transition-colors cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             <span>{lang === 'te' ? 'రీసెట్' : 'Reset'}</span>
@@ -63,7 +63,7 @@ export default function AnonymousQuizPanel() {
           return (
             <article
               key={q.id}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4"
+              className="neu-raised rounded-2xl p-5 space-y-4"
             >
               <div className="flex items-start gap-2.5">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white">
@@ -92,7 +92,7 @@ export default function AnonymousQuizPanel() {
                           ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold'
                           : showWrong
                           ? 'border-rose-400 bg-rose-50 text-rose-900 font-bold'
-                          : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-emerald-500'
+                          : 'neu-raised-sm text-slate-800 hover:border-emerald-500'
                       }`}
                     >
                       <span>{lang === 'te' ? opt.te : opt.en}</span>

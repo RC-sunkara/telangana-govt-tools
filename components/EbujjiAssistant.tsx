@@ -376,9 +376,7 @@ export default function EbujjiAssistant() {
       onClick={onClick}
       aria-pressed={active}
       className={`min-h-[30px] rounded-full px-3 text-xs font-semibold transition-colors ${
-        active
-          ? 'bg-emerald-600 text-white shadow-sm'
-          : 'bg-white text-slate-600 hover:bg-slate-100'
+        active ? 'bg-emerald-600 text-white shadow-sm' : 'neu-chip'
       }`}
     >
       {label}
@@ -406,7 +404,7 @@ export default function EbujjiAssistant() {
           role="dialog"
           aria-modal="false"
           aria-label="e-bujji assistant"
-          className="no-print fixed bottom-20 lg:bottom-6 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[75vh] sm:max-h-[600px] flex flex-col rounded-3xl neu-raised overflow-hidden border border-white/90 bg-slate-50"
+          className="no-print fixed bottom-20 lg:bottom-6 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[75vh] sm:max-h-[600px] flex flex-col rounded-3xl neu-surface overflow-hidden border border-white/90 shadow-2xl"
         >
           <header className="neu-hero-dark text-white px-4 py-3 flex items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/20">
@@ -455,17 +453,17 @@ export default function EbujjiAssistant() {
             </button>
           </header>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-200 bg-white px-3 py-1.5">
+          <div className="neu-surface flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-white/70 px-3 py-1.5">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Voice in:</span>
-              <div className="flex gap-1 rounded-full bg-slate-100 p-0.5">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-600">Voice in:</span>
+              <div className="neu-inset-sm flex gap-1 rounded-full p-0.5">
                 {langButton(voiceInputLang === 'en-IN', () => setVoiceInputLang('en-IN'), 'EN-IN')}
                 {langButton(voiceInputLang === 'te-IN', () => setVoiceInputLang('te-IN'), 'తెలుగు')}
               </div>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Reply:</span>
-              <div className="flex gap-1 rounded-full bg-slate-100 p-0.5">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-600">Reply:</span>
+              <div className="neu-inset-sm flex gap-1 rounded-full p-0.5">
                 {langButton(replyPref === 'auto', () => setReplyPref('auto'), 'Auto')}
                 {langButton(replyPref === 'en', () => setReplyPref('en'), 'EN')}
                 {langButton(replyPref === 'te', () => setReplyPref('te'), 'తెలుగు')}
@@ -491,7 +489,7 @@ export default function EbujjiAssistant() {
           )}
 
           <div ref={listRef} className="flex-1 min-h-[220px] overflow-y-auto px-3 py-3 space-y-3">
-            <div className="max-w-[92%] rounded-2xl rounded-bl-md border border-slate-100 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm">
+            <div className="neu-raised-sm max-w-[92%] rounded-2xl rounded-bl-md px-3.5 py-2.5 text-sm text-slate-800">
               <p className="whitespace-pre-line leading-relaxed">{siteLang === 'te' ? welcomeTe : welcomeEn}</p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {prompts.map((p) => {
@@ -502,7 +500,7 @@ export default function EbujjiAssistant() {
                       type="button"
                       onClick={() => void runQuery(label, false)}
                       disabled={loading}
-                      className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 disabled:opacity-50 transition-colors"
+                      className="neu-chip rounded-full px-3 py-1 text-xs font-medium disabled:opacity-50"
                     >
                       {label}
                     </button>
@@ -522,7 +520,7 @@ export default function EbujjiAssistant() {
               ) : (
                 <div
                   key={msg.id}
-                  className="max-w-[92%] rounded-2xl rounded-bl-md border border-slate-100 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm"
+                  className="neu-raised-sm max-w-[92%] rounded-2xl rounded-bl-md px-3.5 py-2.5 text-sm text-slate-800"
                 >
                   {msg.reply.badge && (
                     <span className="mb-2 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
@@ -557,13 +555,13 @@ export default function EbujjiAssistant() {
             )}
 
             {loading && (
-              <div className="max-w-[92%] rounded-2xl rounded-bl-md border border-slate-100 bg-white px-3.5 py-2.5 text-xs text-slate-500 shadow-sm">
+              <div className="neu-raised-sm max-w-[92%] rounded-2xl rounded-bl-md px-3.5 py-2.5 text-xs text-slate-600">
                 {t('e-bujji is thinking…', 'ఈ-బుజ్జి ఆలోచిస్తోంది…')}
               </div>
             )}
           </div>
 
-          <form onSubmit={handleSubmit} className="border-t border-slate-200 bg-white p-3">
+          <form onSubmit={handleSubmit} className="neu-surface border-t border-white/70 p-3">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -588,7 +586,7 @@ export default function EbujjiAssistant() {
                     : 'Ask or tap the mic…'
                 }
                 aria-label={t('Ask e-bujji', 'ఈ-బుజ్జిని అడగండి')}
-                className="neu-inset min-h-[44px] min-w-0 flex-1 rounded-full bg-slate-50 px-4 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                className="neu-inset min-h-[44px] min-w-0 flex-1 rounded-full px-4 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400"
               />
               <button
                 type="submit"
@@ -600,7 +598,7 @@ export default function EbujjiAssistant() {
                 <Send size={18} aria-hidden="true" />
               </button>
             </div>
-            <p className="mt-2 truncate whitespace-nowrap text-center text-[10px] text-slate-500">
+            <p className="mt-2 truncate whitespace-nowrap text-center text-[10px] text-slate-600">
               100% browser-local • Zero login • Nothing saved
             </p>
           </form>

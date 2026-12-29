@@ -311,25 +311,25 @@ export default function PayFixationAndArrearsStudio() {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <label className="space-y-1 text-xs font-bold text-slate-700">
               {te ? 'ప్రస్తుత బేసిక్ పే' : 'Current Basic Pay'}
-              <select value={basic} onChange={(event) => setBasic(Number(event.target.value))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+              <select value={basic} onChange={(event) => setBasic(Number(event.target.value))} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm">
                 {TG_MASTER_SCALE_STAGES.map((stage) => <option key={stage} value={stage}>{money(stage)}</option>)}
               </select>
             </label>
             <label className="space-y-1 text-xs font-bold text-slate-700">
               {te ? 'ప్రమోట్ స్కేల్ కనిష్ఠం' : 'Promoted Scale Minimum'}
-              <select value={promotedMin} onChange={(event) => setPromotedMin(Number(event.target.value))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+              <select value={promotedMin} onChange={(event) => setPromotedMin(Number(event.target.value))} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm">
                 {TG_MASTER_SCALE_STAGES.map((stage) => <option key={stage} value={stage}>{money(stage)}</option>)}
               </select>
             </label>
             <label className="space-y-1 text-xs font-bold text-slate-700">
               {te ? 'తదుపరి DNI వరకు నెలలు (0–11)' : 'Months until next DNI (0–11)'}
-              <select value={monthsToDni} onChange={(event) => setMonthsToDni(Number(event.target.value))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+              <select value={monthsToDni} onChange={(event) => setMonthsToDni(Number(event.target.value))} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm">
                 {Array.from({ length: 12 }, (_, value) => <option key={value} value={value}>{value}</option>)}
               </select>
             </label>
             <label className="space-y-1 text-xs font-bold text-slate-700">
               {te ? 'పథకం' : 'Scheme'}
-              <select value={scheme} onChange={(event) => setScheme(event.target.value as Scheme)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+              <select value={scheme} onChange={(event) => setScheme(event.target.value as Scheme)} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm">
                 <option value="CPS">CPS</option><option value="GPF">GPF</option>
               </select>
             </label>
@@ -393,30 +393,30 @@ export default function PayFixationAndArrearsStudio() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <label className="space-y-1 text-xs font-bold text-slate-700">{te ? 'బేసిక్ పే' : 'Basic Pay'}
-              <select value={basic} onChange={(event) => setBasic(Number(event.target.value))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+              <select value={basic} onChange={(event) => setBasic(Number(event.target.value))} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm">
                 {TG_MASTER_SCALE_STAGES.map((stage) => <option key={stage} value={stage}>{money(stage)}</option>)}
               </select>
             </label>
             <label className="space-y-1 text-xs font-bold text-slate-700">{te ? 'పాత DA %' : 'Old DA %'}
-              <select value={oldDa} onChange={(event) => setOldDa(Number(event.target.value))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+              <select value={oldDa} onChange={(event) => setOldDa(Number(event.target.value))} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm">
                 {TG_DA_SLABS.map((slab) => <option key={slab.ratePercent} value={slab.ratePercent}>{slab.label}</option>)}
               </select>
             </label>
             <label className="space-y-1 text-xs font-bold text-slate-700">{te ? 'కొత్త DA %' : 'New DA %'}
-              <select value={newDa} onChange={(event) => setNewDa(Number(event.target.value))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+              <select value={newDa} onChange={(event) => setNewDa(Number(event.target.value))} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm">
                 {TG_DA_SLABS.map((slab) => <option key={slab.ratePercent} value={slab.ratePercent}>{slab.label}</option>)}
               </select>
             </label>
             <label className="space-y-1 text-xs font-bold text-slate-700">{te ? 'నెలల సంఖ్య (1–36)' : 'Number of Months (1–36)'}
-              <input type="number" min={1} max={36} value={months} onChange={(event) => setMonths(Math.max(1, Math.min(36, Number(event.target.value) || 1)))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+              <input type="number" min={1} max={36} value={months} onChange={(event) => setMonths(Math.max(1, Math.min(36, Number(event.target.value) || 1)))} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm" />
             </label>
             <label className="space-y-1 text-xs font-bold text-slate-700">{te ? 'HRA % (సమాచారం మాత్రమే)' : 'HRA % (info only)'}
-              <select value={hraPct} onChange={(event) => setHraPct(Number(event.target.value))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+              <select value={hraPct} onChange={(event) => setHraPct(Number(event.target.value))} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm">
                 {TG_HRA_SLABS.map((slab) => <option key={slab.pct} value={slab.pct}>{te ? slab.labelTe : slab.labelEn}</option>)}
               </select>
             </label>
             <label className="space-y-1 text-xs font-bold text-slate-700">{te ? 'పథకం' : 'Scheme'}
-              <select value={scheme} onChange={(event) => setScheme(event.target.value as Scheme)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"><option value="CPS">CPS</option><option value="GPF">GPF</option></select>
+              <select value={scheme} onChange={(event) => setScheme(event.target.value as Scheme)} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm"><option value="CPS">CPS</option><option value="GPF">GPF</option></select>
             </label>
           </div>
           <div className="neu-inset-sm rounded-2xl p-3 text-xs text-slate-600">
@@ -424,19 +424,19 @@ export default function PayFixationAndArrearsStudio() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="space-y-1 text-xs font-bold text-slate-700">{te ? 'ఇన్‌స్టాల్‌మెంట్ విభజన' : 'Installment Split'}
-              <select value={splitMode === 'custom' ? 'custom' : String(installmentCount)} onChange={(event) => event.target.value === 'custom' ? setSplitMode('custom') : (setSplitMode('equal'), setInstallmentCount(Number(event.target.value)))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+              <select value={splitMode === 'custom' ? 'custom' : String(installmentCount)} onChange={(event) => event.target.value === 'custom' ? setSplitMode('custom') : (setSplitMode('equal'), setInstallmentCount(Number(event.target.value)))} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm">
                 <option value="1">1 equal installment</option><option value="2">2 equal installments</option><option value="3">3 equal installments</option><option value="4">4 equal installments</option><option value="custom">Custom percentages</option>
               </select>
             </label>
             {splitMode === 'custom' && (
               <div className="space-y-2">
                 <label className="space-y-1 text-xs font-bold text-slate-700">{te ? 'కస్టమ్ విడతల సంఖ్య' : 'Custom installment count'}
-                  <select value={installmentCount} onChange={(event) => setInstallmentCount(Number(event.target.value))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">{[1, 2, 3, 4].map((count) => <option key={count} value={count}>{count}</option>)}</select>
+                  <select value={installmentCount} onChange={(event) => setInstallmentCount(Number(event.target.value))} className="neu-inset w-full rounded-xl px-3 py-2.5 text-sm">{[1, 2, 3, 4].map((count) => <option key={count} value={count}>{count}</option>)}</select>
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {customSplit.slice(0, installmentCount).map((percent, index) => (
                     <label key={index} className="text-xs font-bold text-slate-700">{te ? `విడత ${index + 1} %` : `Installment ${index + 1} %`}
-                      <input type="number" min={0} max={100} value={percent} onChange={(event) => setCustomSplit((current) => current.map((value, i) => i === index ? Math.max(0, Math.min(100, Number(event.target.value) || 0)) : value))} className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+                      <input type="number" min={0} max={100} value={percent} onChange={(event) => setCustomSplit((current) => current.map((value, i) => i === index ? Math.max(0, Math.min(100, Number(event.target.value) || 0)) : value))} className="neu-inset mt-1 w-full rounded-xl px-3 py-2 text-sm" />
                     </label>
                   ))}
                 </div>
@@ -449,9 +449,9 @@ export default function PayFixationAndArrearsStudio() {
             <div className="neu-inset-sm rounded-2xl p-3"><p className="text-xs text-slate-500">{te ? 'మొత్తం DA బకాయి' : 'Total DA arrears'}</p><p className="text-lg font-extrabold text-slate-900">{money(arrearGross)}</p></div>
             <div className="neu-inset-sm rounded-2xl p-3"><p className="text-xs text-slate-500">{te ? 'మొత్తం అంచనా నెట్' : 'Estimated total net'}</p><p className="text-lg font-extrabold text-emerald-800">{money(arrearNet)}</p></div>
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-slate-200">
+          <div className="neu-inset-sm overflow-x-auto rounded-2xl">
             <table className="w-full min-w-[690px] text-left text-xs">
-              <thead className="bg-slate-100 text-slate-700"><tr><th className="p-3">{te ? 'నెల' : 'Month'}</th><th className="p-3">{te ? 'పాత DA' : 'Old DA'}</th><th className="p-3">{te ? 'కొత్త DA' : 'New DA'}</th><th className="p-3">{te ? 'తేడా' : 'DA Diff'}</th><th className="p-3">{scheme === 'CPS' ? 'CPS 10% Δ' : 'GPF note'}</th><th className="p-3">{te ? 'నెట్ / నగదు' : 'Cash / Net'}</th></tr></thead>
+              <thead className="text-slate-800"><tr><th className="p-3">{te ? 'నెల' : 'Month'}</th><th className="p-3">{te ? 'పాత DA' : 'Old DA'}</th><th className="p-3">{te ? 'కొత్త DA' : 'New DA'}</th><th className="p-3">{te ? 'తేడా' : 'DA Diff'}</th><th className="p-3">{scheme === 'CPS' ? 'CPS 10% Δ' : 'GPF note'}</th><th className="p-3">{te ? 'నెట్ / నగదు' : 'Cash / Net'}</th></tr></thead>
               <tbody>{monthRows.map((row) => <tr key={row.month} className="border-t border-slate-100"><td className="p-3">{te ? `నెల ${row.month}` : `Month ${row.month}`}</td><td className="p-3">{money(row.old)}</td><td className="p-3">{money(row.next)}</td><td className="p-3">{money(row.diff)}</td><td className="p-3">{scheme === 'CPS' ? money(row.cps) : (te ? 'సబ్‌స్క్రిప్షన్‌ను బట్టి' : 'Depends on subscription')}</td><td className="p-3 font-bold">{money(row.net)}</td></tr>)}</tbody>
             </table>
           </div>
@@ -512,9 +512,9 @@ export default function PayFixationAndArrearsStudio() {
             </div>
             {csvError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800">{te ? `CSV లోపం: ${csvError}` : `CSV error: ${csvError}`}</p>}
             {beforeSlip && afterSlip && (
-              <div className="overflow-x-auto rounded-2xl border border-slate-200">
+              <div className="neu-inset-sm overflow-x-auto rounded-2xl">
                 <table className="w-full min-w-[540px] text-left text-xs">
-                  <thead className="bg-slate-100 text-slate-700"><tr><th className="p-3">{te ? 'పే లైన్ ఐటమ్' : 'Line item'}</th><th className="p-3">{te ? 'ముందు' : 'Before'}</th><th className="p-3">{te ? 'తర్వాత' : 'After'}</th><th className="p-3">{te ? 'తేడా ₹' : 'Delta ₹'}</th></tr></thead>
+                  <thead className="text-slate-800"><tr><th className="p-3">{te ? 'పే లైన్ ఐటమ్' : 'Line item'}</th><th className="p-3">{te ? 'ముందు' : 'Before'}</th><th className="p-3">{te ? 'తర్వాత' : 'After'}</th><th className="p-3">{te ? 'తేడా ₹' : 'Delta ₹'}</th></tr></thead>
                   <tbody>
                     {Array.from(new Set([...beforeSlip.items.map((item) => item.name), ...afterSlip.items.map((item) => item.name)])).map((name) => {
                       const before = beforeSlip.items.find((item) => item.name === name)?.amount ?? 0;

@@ -60,7 +60,7 @@ export default function GoDeskHub({
 
       <nav
         aria-label={lang === 'te' ? 'అధికారిక పోర్టల్ మరియు భద్రతా లింకులు' : 'Official directory and safety tools'}
-        className="flex flex-wrap items-center gap-2 rounded-2xl border border-emerald-200/70 bg-emerald-50/50 p-2.5"
+        className="neu-inset-sm flex flex-wrap items-center gap-2 rounded-2xl p-2.5"
       >
         <span className="px-2 text-[11px] font-bold uppercase tracking-wide text-emerald-900">
           {lang === 'te' ? 'డైరెక్టరీ & భద్రత:' : 'Directory & Safety:'}
@@ -77,7 +77,7 @@ export default function GoDeskHub({
             <Link
               key={item.href}
               href={item.href}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 min-h-[36px] text-xs font-bold text-slate-800 border border-slate-200 hover:border-emerald-400 hover:text-emerald-900 transition"
+              className="neu-chip inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 min-h-[36px] text-xs font-bold"
             >
               <Icon className="h-3.5 w-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
               <span>{lang === 'te' ? item.te : item.en}</span>

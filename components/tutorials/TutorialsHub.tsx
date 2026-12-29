@@ -74,7 +74,7 @@ export default function TutorialsHub() {
       {activeDeck && (
         <section
           id="inline-presentation-stage"
-          className="rounded-2xl border-2 border-emerald-500/50 bg-slate-50 p-4 sm:p-6 shadow-md space-y-4 scroll-mt-24"
+          className="neu-raised rounded-2xl border-2 border-emerald-500/50 p-4 sm:p-6 space-y-4 scroll-mt-24"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2 text-sm font-bold text-emerald-800">
@@ -85,7 +85,7 @@ export default function TutorialsHub() {
               <button
                 type="button"
                 onClick={() => router.push(`/tutorials/${activeDeck.slug}`)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-900 hover:text-white transition-colors min-h-[38px] cursor-pointer"
+                className="neu-btn inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors min-h-[38px] cursor-pointer"
               >
                 <span>{lang === 'te' ? 'ప్రత్యేక పేజీ' : 'Full Page View'}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -93,7 +93,7 @@ export default function TutorialsHub() {
               <button
                 type="button"
                 onClick={() => setActiveDeckSlug(null)}
-                className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-700 min-h-[38px] cursor-pointer"
+                className="neu-btn-slate inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold min-h-[38px] cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{lang === 'te' ? 'మూసివేయండి' : 'Close'}</span>
@@ -109,7 +109,7 @@ export default function TutorialsHub() {
       )}
 
       {/* Quick Bill-Type Finder */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
+      <section className="neu-raised rounded-2xl p-5 sm:p-6">
         <div className="flex items-center gap-2.5 mb-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
             <Compass className="h-5 w-5" aria-hidden="true" />
@@ -134,7 +134,7 @@ export default function TutorialsHub() {
               key={opt.slug}
               type="button"
               onClick={() => handleOpenDeck(opt.slug)}
-              className="group text-left rounded-xl border border-slate-200 bg-slate-50 p-3 hover:border-emerald-500 hover:bg-emerald-50/70 transition-colors min-h-[44px] cursor-pointer"
+              className="neu-raised-sm group text-left rounded-xl p-3 hover:border-emerald-500 transition-colors min-h-[44px] cursor-pointer"
             >
               <div className="text-xs font-bold text-slate-900 group-hover:text-emerald-900 leading-snug">
                 {lang === 'te' ? opt.situationTe : opt.situationEn}
@@ -164,7 +164,7 @@ export default function TutorialsHub() {
                   ? 'శోధించండి: Form-47, e-Sign, AAS, Legal Heir, Works, Pension...'
                   : 'Search decks: Form-47, e-Sign, AAS, Legal Heir, Works, Pension...'
               }
-              className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 min-h-[44px]"
+              className="neu-inset w-full rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 min-h-[44px]"
             />
           </div>
           <div className="text-sm font-semibold text-slate-600">
@@ -182,10 +182,10 @@ export default function TutorialsHub() {
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-bold border transition-colors min-h-[44px] cursor-pointer ${
+                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-colors min-h-[44px] cursor-pointer ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                    : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-500 hover:text-emerald-800'
+                    ? 'neu-btn-slate text-white'
+                    : 'neu-chip text-slate-800'
                 }`}
               >
                 {lang === 'te' ? cat.labelTe : cat.labelEn}
@@ -197,7 +197,7 @@ export default function TutorialsHub() {
 
       {/* Tutorials Grid (Zero Hyperlinks) */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-600">
+        <div className="neu-raised rounded-2xl p-10 text-center text-slate-700">
           <p className="text-base font-bold text-slate-800">
             {lang === 'te' ? 'సరిపోయే ట్యుటోరియల్స్ కనిపించలేదు.' : 'No matching presentations found.'}
           </p>
@@ -207,7 +207,7 @@ export default function TutorialsHub() {
               setQuery('');
               setActiveCategory('all');
             }}
-            className="mt-3 inline-flex items-center rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700 min-h-[44px] cursor-pointer"
+            className="neu-btn-emerald mt-3 inline-flex items-center rounded-xl px-4 py-2 text-sm font-bold min-h-[44px] cursor-pointer"
           >
             {lang === 'te' ? 'ఫిల్టర్లు క్లియర్ చేయండి' : 'Clear Filters'}
           </button>
@@ -217,7 +217,7 @@ export default function TutorialsHub() {
           {filtered.map((item) => (
             <article
               key={item.slug}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all"
+              className="neu-raised flex flex-col justify-between rounded-2xl p-5 hover:border-emerald-400 transition-all"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -251,7 +251,7 @@ export default function TutorialsHub() {
                     <FileSpreadsheet className="h-3 w-3" aria-hidden="true" />
                     {item.formCode}
                   </span>
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-700">
+                  <span className="neu-inset-sm rounded-md px-2 py-0.5 text-slate-800">
                     {item.slides.length} {lang === 'te' ? 'స్లైడ్‌లు' : 'slides'}
                   </span>
                   <span className="rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-amber-800">
@@ -264,7 +264,7 @@ export default function TutorialsHub() {
                 <button
                   type="button"
                   onClick={() => handleOpenDeck(item.slug)}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors min-h-[44px] cursor-pointer"
+                  className="neu-btn-emerald flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-bold transition-colors min-h-[44px] cursor-pointer"
                 >
                   <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{lang === 'te' ? 'ఇక్కడే చూడండి' : 'Present Here'}</span>
@@ -272,7 +272,7 @@ export default function TutorialsHub() {
                 <button
                   type="button"
                   onClick={() => router.push(`/tutorials/${item.slug}`)}
-                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-colors min-h-[44px] cursor-pointer"
+                  className="neu-btn inline-flex items-center justify-center gap-1 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-800 transition-colors min-h-[44px] cursor-pointer"
                   title={lang === 'te' ? 'ప్రత్యేక పేజీలో తెరవండి' : 'Open full page'}
                 >
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

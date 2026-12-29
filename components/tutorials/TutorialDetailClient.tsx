@@ -30,7 +30,7 @@ export default function TutorialDetailClient({
         <button
           type="button"
           onClick={() => router.push('/')}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-colors min-h-[44px] cursor-pointer"
+          className="neu-btn inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-slate-800 transition-colors min-h-[44px] cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>{lang === 'te' ? 'వర్క్‌స్పేస్‌కు తిరిగి' : 'Back to Workspace'}</span>
@@ -57,7 +57,7 @@ export default function TutorialDetailClient({
           <button
             type="button"
             onClick={() => router.push(`/tutorials/${prevTutorial.slug}`)}
-            className="flex items-center gap-3 text-left rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:border-emerald-500 transition-colors cursor-pointer"
+            className="neu-raised-sm flex items-center gap-3 text-left rounded-2xl p-4 hover:border-emerald-500 transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5 text-emerald-600 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
@@ -77,7 +77,7 @@ export default function TutorialDetailClient({
           <button
             type="button"
             onClick={() => router.push(`/tutorials/${nextTutorial.slug}`)}
-            className="flex items-center justify-end gap-3 text-right rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:border-emerald-500 transition-colors cursor-pointer"
+            className="neu-raised-sm flex items-center justify-end gap-3 text-right rounded-2xl p-4 hover:border-emerald-500 transition-colors cursor-pointer"
           >
             <div className="min-w-0">
               <div className="text-xs font-bold uppercase text-slate-500">

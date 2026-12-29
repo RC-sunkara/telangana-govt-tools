@@ -63,7 +63,7 @@ export default function Footer() {
                   <Link
                     key={item.path}
                     href={item.path}
-                    className="rounded-lg bg-white/50 hover:bg-white px-3 py-1.5 min-h-[36px] inline-flex items-center text-xs font-semibold text-slate-700 border border-slate-200/80 transition"
+                    className="neu-chip rounded-lg px-3 py-1.5 min-h-[36px] inline-flex items-center text-xs font-semibold"
                   >
                     {lang === 'te' ? item.te : item.en}
                   </Link>

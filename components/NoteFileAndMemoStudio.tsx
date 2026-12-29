@@ -56,12 +56,12 @@ export default function NoteFileAndMemoStudio() {
             </p>
           </div>
         </div>
-        <div className="flex rounded-xl bg-slate-100 p-1">
+        <div className="neu-inset-sm flex rounded-xl p-1">
           <button
             type="button"
             onClick={() => setMode('NOTE_FILE')}
             className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs font-bold cursor-pointer transition ${
-              mode === 'NOTE_FILE' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600'
+              mode === 'NOTE_FILE' ? 'neu-btn-slate text-white' : 'neu-chip text-slate-800'
             }`}
           >
             {lang === 'te' ? 'నోట్-ఫైల్' : 'DOM Note-File'}
@@ -70,7 +70,7 @@ export default function NoteFileAndMemoStudio() {
             type="button"
             onClick={() => setMode('MEMO_REPLY')}
             className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs font-bold cursor-pointer transition ${
-              mode === 'MEMO_REPLY' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600'
+              mode === 'MEMO_REPLY' ? 'neu-btn-slate text-white' : 'neu-chip text-slate-800'
             }`}
           >
             {lang === 'te' ? 'మెమో రిప్లై' : 'Memo Reply'}
@@ -84,14 +84,14 @@ export default function NoteFileAndMemoStudio() {
           value={officeName}
           onChange={(e) => setOfficeName(e.target.value)}
           placeholder={lang === 'te' ? 'కార్యాలయం పేరు (ఐచ్ఛికం)' : 'Office Name (optional, local only)'}
-          className="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px]"
+          className="neu-inset rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 min-h-[44px]"
         />
         <input
           type="text"
           value={fileNo}
           onChange={(e) => setFileNo(e.target.value)}
           placeholder={lang === 'te' ? 'ఫైల్ / Rc.No. (ఐచ్ఛికం)' : 'File / Rc.No. (optional)'}
-          className="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px]"
+          className="neu-inset rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 min-h-[44px]"
         />
       </div>
 
@@ -100,7 +100,7 @@ export default function NoteFileAndMemoStudio() {
         value={subject}
         onChange={(e) => setSubject(e.target.value)}
         placeholder={lang === 'te' ? 'విషయం' : 'Subject'}
-        className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px]"
+        className="neu-inset w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 min-h-[44px]"
       />
 
       <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-start">
@@ -113,14 +113,14 @@ export default function NoteFileAndMemoStudio() {
               ? 'సంక్షిప్త వివరాలు టైప్ చేయండి లేదా మాట్లాడండి...'
               : 'Enter brief facts or use local voice dictation...'
           }
-          className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+          className="neu-inset flex-1 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
         />
         <VoiceMicButton
           onTranscript={(spoken) => setFacts((prev) => `${prev} ${spoken}`.trim())}
         />
       </div>
 
-      <div className="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap border border-slate-800">
+      <div className="neu-inset rounded-xl p-4 font-mono text-xs sm:text-sm text-slate-900 leading-relaxed whitespace-pre-wrap">
         {generatedDraft}
       </div>
 
@@ -128,7 +128,7 @@ export default function NoteFileAndMemoStudio() {
         <button
           type="button"
           onClick={copyDraft}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+          className="neu-btn-emerald inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer"
         >
           {copied ? (
             <>

@@ -73,6 +73,41 @@ body {
   box-shadow:
     inset 2px 2px 5px #d0d8e3,
     inset -2px -2px 5px #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.neu-pressed {
+  background: #e4eaf2;
+  color: #065f46;
+  box-shadow:
+    inset 3px 3px 6px #c8d1dd,
+    inset -3px -3px 6px #ffffff;
+  border: 1px solid rgba(5, 150, 105, 0.28);
+}
+
+.neu-chip {
+  background: #f3f6fa;
+  color: #1e293b;
+  box-shadow:
+    2px 2px 5px #d4dce7,
+    -2px -2px 5px #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  transition: box-shadow 150ms ease, background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.neu-chip:hover:not(:disabled) {
+  background: #f8fafd;
+  border-color: rgba(5, 150, 105, 0.32);
+  color: #065f46;
+}
+
+.neu-btn:focus-visible,
+.neu-btn-emerald:focus-visible,
+.neu-btn-slate:focus-visible,
+.neu-chip:focus-visible,
+.neu-pressed:focus-visible {
+  outline: 2px solid rgba(5, 150, 105, 0.65);
+  outline-offset: 2px;
 }
 
 .neu-btn {
@@ -197,7 +232,9 @@ textarea {
   .neu-raised,
   .neu-raised-sm,
   .neu-inset,
-  .neu-inset-sm {
+  .neu-inset-sm,
+  .neu-pressed,
+  .neu-chip {
     box-shadow: none !important;
     background: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
